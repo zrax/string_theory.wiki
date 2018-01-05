@@ -46,4 +46,4 @@ Note:  These options may come in any order
 | `E` | Format floating-point numbers in exponential format using an upper-case `'E'` separator |
 | *&lt;number&gt;* | Specifies the minimum width of the formatted output.  If the formatted text is shorter than this, it will be padded according to the specified pad character and alignment. |
 | `.` *&lt;number&gt;* | Specifies the precision of the formatted floating point number, or the maximum number of characters to print from string formatters. |
-| `&` *&lt;number&gt;* | Reference a specific argument rather than the next in the list.  The first argument is `{&1}`. |
+| `&` *&lt;number&gt;* | Reference a specific argument rather than the next in the list.  The first argument is `{&1}`.<br>**Since** string_theory 2.0. |
