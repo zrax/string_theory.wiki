@@ -5,7 +5,7 @@
 string_theory format strings use curly braces (`{` and `}`) to specify
 placeholders for formatted objects.  By default, arguments will be parsed
 in the order they are passed.  To reorder or re-use arguments, use the
-`{&amp;1}` syntax to reference specific arguments by number (starting at 1).
+`{&1}` syntax to reference specific arguments by number (starting at 1).
 
 Within the curly braces, it is possible to specify additional formatting
 options (see below).  If only `{}` is specified, the default options (no
@@ -46,4 +46,4 @@ Note:  These options may come in any order
 | `E` | Format floating-point numbers in exponential format using an upper-case `'E'` separator |
 | *&lt;number&gt;* | Specifies the minimum width of the formatted output.  If the formatted text is shorter than this, it will be padded according to the specified pad character and alignment. |
 | `.` *&lt;number&gt;* | Specifies the precision of the formatted floating point number, or the maximum number of characters to print from string formatters. |
-| `&amp;` *&lt;number&gt;* | Reference a specific argument rather than the next in the list.  The first argument is `{&amp;1}`. |
+| `&` *&lt;number&gt;* | Reference a specific argument rather than the next in the list.  The first argument is `{&1}`. |
