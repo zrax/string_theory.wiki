@@ -77,20 +77,20 @@
 ## Details
 
 The `ST::buffer<char_T>` class provides basic storage for a contiguous
-sequence of characters.  This is used internally by [ST::string](st_string.md),
+sequence of characters.  This is used internally by [ST::string](ST::string),
 as well as a storage area for the various UTF conversion results.  It can also
 be used by itself as a way to store characters in various encodings; for
 example, [ST::wchar_buffer](#public-types) objects may provide convenient
 storage for Win32 APIs which use the `wchar_t` variants.
 
 Note that `ST::buffer` objects are meant to be used primarily as storage, not
-for string manipulation.  You should convert the buffer to an [ST::string](st_string.md)
+for string manipulation.  You should convert the buffer to an [ST::string](ST::string)
 in order to use the normal string methods on the data.  However, when constructing
 strings from various sources (such as reading from a file), it may be more
 convenient to create the buffer with the [allocate](#allocate)() method, and then
-fill in the data directly before passing it off to an [ST::string](st_string.md).
+fill in the data directly before passing it off to an [ST::string](ST::string).
 
-Unlike [ST::string](st_string.md), `ST::buffer` objects are not necessarily
+Unlike [ST::string](ST::string), `ST::buffer` objects are not necessarily
 immutable or re-entrant.  It is not recommended to share buffer objects across
 multiple threads without locking.
 
@@ -146,6 +146,8 @@ Returns a reference to the character at position `index` with bounds checking.
 If the provided `index` is &gt;= the buffer's `size()`, a `std::out_of_range`
 exception will be thrown.
 
+**Since** string_theory 2.0.
+
 ------
 
 <a name="allocate"></a>
@@ -190,6 +192,36 @@ ST::string read_string(FILE *stream)
 
 ------
 
+<a name="back"></a>
+### ST::buffer::back
+~~~c++
+char_T &back() noexcept
+const char_T &back() const noexcept
+~~~
+
+Returns a reference to the last character in the buffer.  If the buffer is
+empty, this will be a reference to the terminating nul character.
+
+**Since** string_theory 2.0.
+
+------
+
+<a name="begin"></a>
+### ST::buffer::begin
+~~~c++
+iterator begin() noexcept
+const_iterator begin() const noexcept
+const_iterator cbegin() const noexcept
+~~~
+
+Return an iterator to the beginning of the buffer.
+
+**Since** string_theory 2.0.
+
+**See also** [end](#end)()
+
+------
+
 <a name="create_writable_buffer"></a>
 ### ST::buffer::create_writable_buffer
 ~~~c++
@@ -213,6 +245,8 @@ const char_T *data() const noexcept
 
 Returns a pointer to the first stored character in the buffer.
 
+**Changed in 2.0**: Added non-const method.
+
 ------
 
 <a name="empty"></a>
@@ -225,10 +259,41 @@ bool is_empty() const noexcept  // [2]
 1. Returns true if this buffer is empty (has no characters).  Note that even
    for an empty buffer, the first character pointed to by [data](#data)() can
    be accessed, and should be the nul character (`'\0'`).
-2. Synonym for `empty()`.  Note that `is_empty` is deprecated as of
-   string_theory 2.0 and should not be used in new code.
+2. Deprecated synonym for `empty()`.
+
+**Changed in 2.0**:  Added `empty()` and deprecated `is_empty()`.
 
 **See also** [size](#size)()
+
+------
+
+<a name="end"></a>
+### ST::buffer::end
+~~~c++
+iterator end() noexcept
+const_iterator end() const noexcept
+const_iterator cend() const noexcept
+~~~
+
+Return an iterator to the end of the buffer.
+
+**Since** string_theory 2.0.
+
+**See also** [begin](#begin)()
+
+------
+
+<a name="front"></a>
+### ST::buffer::front
+~~~c++
+char_T &front() noexcept
+const char_T &front() const noexcept
+~~~
+
+Returns a reference to the first character in the buffer.  If the buffer is
+empty, this will be a reference to the terminating nul character.
+
+**Since** string_theory 2.0.
 
 ------
 
@@ -291,6 +356,53 @@ const char_T &operator[](size_t index) const noexcept
 
 Returns a reference to the character at position `index` with NO bounds checking.
 
+**Since** string_theory 2.0.
+
+------
+
+<a name="operator_string_view"></a>
+### ST::buffer::operator std::basic_string_view<char_T>
+~~~c++
+operator std::basic_string_view<char_T>() const
+~~~
+
+This operator overload allows implicit conversion of a `ST::buffer` to a
+`std::string_view` into the entire contents of the buffer.
+
+**Since** string_theory 2.0.
+
+------
+
+<a name="rbegin"></a>
+### ST::buffer::rbegin
+~~~c++
+reverse_iterator rbegin() noexcept
+const_reverse_iterator rbegin() const noexcept
+const_reverse_iterator crbegin() const noexcept
+~~~
+
+Return a reverse iterator to the reverse-start of the buffer.
+
+**Since** string_theory 2.0.
+
+**See also** [rend](#rend)()
+
+------
+
+<a name="rend"></a>
+### ST::buffer::rend
+~~~c++
+reverse_iterator rend() noexcept
+const_reverse_iterator rend() const noexcept
+const_reverse_iterator crend() const noexcept
+~~~
+
+Return a reverse iterator to the reverse-end of the buffer.
+
+**Since** string_theory 2.0.
+
+**See also** [rbegin](#rbegin)()
+
 ------
 
 <a name="size"></a>
@@ -316,6 +428,32 @@ function `strlen()`, except that it works on arbitrary character types.
 
 ------
 
+<a name="to_std_string"></a>
+### ST::buffer::to_std_string
+~~~c++
+std::basic_string<char_T> to_std_string() const
+~~~
+
+Convert this buffer to a `std::basic_string` type compatible with the buffer's
+`char_T` character type.  Note that this conversion uses the buffer as-is; that
+is, it does no encoding or conversion on the buffer data.
+
+**Since** string_theory 2.0.
+
+------
+
+<a name="view"></a>
+### ST::buffer::view
+~~~c++
+std::basic_string_view<char_T> view(size_t start = 0, size_t length = ST_AUTO_SIZE)
+~~~
+
+Return a `std::basic_string_view` into the buffer's character data.
+
+**Since** string_theory 2.0.
+
+------
+
 
 ## Related Non-Member Documentation
 
@@ -332,7 +470,7 @@ namespace ST
 This is a special type designed to provide a clean and efficient way to
 construct (or default) empty strings and buffers.  Using it is equivalent
 to using the default constructor, but may be shorter to type or more clear
-in some situations.  Note that for [ST::string](st_string.md) objects,
+in some situations.  Note that for [ST::string](ST::string) objects,
 defaulting to `ST::null` or `ST::string{}` will often produce a faster
 construction than defaulting to `""`.
 
