@@ -5,6 +5,12 @@
 #include <string_theory/char_buffer>
 ~~~
 
+## Macros
+
+| Name | Summary |
+|------|---------|
+| [ST_AUTO_SIZE](#ST_AUTO_SIZE) | Special value to indicate that a size should be calculated automatically |
+
 ## Template Parameters
 
 | Type | Description |
@@ -99,6 +105,20 @@ This means that buffers smaller than the buffer size (currently 15 `char_T`
 code units, plus one for the nul-terminator) will exist purely on the stack
 with no associated heap data.
 
+
+## Macro Documentation
+
+<a name="ST_AUTO_SIZE"></a>
+### ST_AUTO_SIZE
+~~~c++
+#define ST_AUTO_SIZE (static_cast<size_t>(-1))
+~~~
+
+This value is used specially by a variety of string_theory functions to
+indicate that a size should be determined automatically instead of by the
+caller.  For example, when passing arguments to functions that take a
+C-style string, the `ST_AUTO_SIZE` parameter will instruct the function
+to determine the length of the string with `::strlen` or equivalent.
 
 ## Member Documentation
 
@@ -471,7 +491,7 @@ the buffer data.
 
 | Signature |
 |-----------|
-| <tt>[std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;char_T&gt; view([size_t](http://en.cppreference.com/w/cpp/types/size_t) start = 0, [size_t](http://en.cppreference.com/w/cpp/types/size_t) length = ST_AUTO_SIZE)</tt> |
+| <tt>[std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;char_T&gt; view([size_t](http://en.cppreference.com/w/cpp/types/size_t) start = 0, [size_t](http://en.cppreference.com/w/cpp/types/size_t) length = [ST_AUTO_SIZE](#ST_AUTO_SIZE))</tt> |
 
 Return a [std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)
 into the buffer's character data.
