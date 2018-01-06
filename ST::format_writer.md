@@ -73,7 +73,7 @@ is provided in case a subclass needs to do work in the destructor.
 
 | Signature |
 |-----------|
-| <tt>**virtual** *format_writer* &amp;append(**const char** \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = ST_AUTO_SIZE) = 0</tt> |
+| <tt>**virtual** *format_writer* &amp;append(**const char** \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE)) = 0</tt> |
 
 Called by the formatters to write `size` bytes of data starting from `data`
 to the output.  If `size` is `ST_SIZE_AUTO`, the implementation should compute
