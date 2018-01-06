@@ -57,7 +57,7 @@ For details on creating custom formatters, see the
 ## Macro Documentation
 
 <a name="ST_DECL_FORMAT_TYPE"></a>
-### ST_DECL_FORMAT_TYPE(type_T)
+### ST_DECL_FORMAT_TYPE
 ~~~c++
 #define ST_DECL_FORMAT_TYPE(type_T) ...
 ~~~
