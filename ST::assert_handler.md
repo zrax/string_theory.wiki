@@ -23,14 +23,10 @@
 
 <a name="assert_handler_t"></a>
 ### ST::assert_handler_t
-~~~c++
-namespace ST
-{
-    typedef std::function<void (const char *condition_str,
-                                const char *filename, int line,
-                                const char *message)> assert_handler_t
-}
-~~~
+
+| Definition |
+|------------|
+| <tt>**typedef** [std::function](http://en.cppreference.com/w/cpp/utility/functional/function)&lt;**void** (**const char** \*condition_str, **const char** \*filename, **int** line, **const char** \*message)&gt; ST::assert_handler_t</tt> |
 
 C++ function object to be called when the string_theory assert handler is
 called for a failed assertion.  This may either hold a function pointer or
@@ -55,12 +51,10 @@ even unusual and unexpected results.
 
 <a name="set_assert_handler"></a>
 ### ST::set_assert_handler
-~~~c++
-namespace ST
-{
-    set_assert_handler(assert_handler_t handler) noexcept;
-}
-~~~
+
+| Signature |
+|-----------|
+| <tt>**void** ST::set_assert_handler([assert_handler_t](#assert_handler_t) handler) **noexcept**</tt> |
 
 Sets the assert handler to `handler`.  This function will be called whenever a
 string_theory assertion fails for any reason.
@@ -80,12 +74,10 @@ and unexpected results.
 
 <a name="set_default_assert_handler"></a>
 ### ST::set_default_assert_handler
-~~~c++
-namespace ST
-{
-    set_default_assert_handler() noexcept;
-}
-~~~
+
+| Signature |
+|-----------|
+| <tt>**void** ST::set_default_assert_handler() **noexcept**</tt> |
 
 Reset the string_theory assert handler back to its default implementation.
 The default implementation simply writes the filename, line number, and
