@@ -14,7 +14,7 @@
 
 ## Function Documentation
 
-<a name="printf_1"></a>
+<a name="printf"></a>
 ### ST::printf
 
 | Signature |   |
