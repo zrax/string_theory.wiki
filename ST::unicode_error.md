@@ -17,7 +17,7 @@
 # Details
 
 The `ST::unicode_error` exception is thrown when an error occurs during string
-data conversions when using the [ST::check_validity](ST%3A%3A#utf_validation_t)
+data conversions when using the [ST::check_validity](ST%3A%3Astring#utf_validation_t)
 validation option.  This exception can be caught to report invalid data to
 the user, or retry the conversion from Latin-1, for example.
 
