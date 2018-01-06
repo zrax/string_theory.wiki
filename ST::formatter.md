@@ -1,4 +1,4 @@
-# string_theory formatter functions
+# string_theory formatter macros and definitions
 
 ## Headers
 ~~~c++
@@ -104,11 +104,11 @@ should not include the variable name.
 
 When writing a custom formatter using this header, the following parameters
 are available for use:
-- const [ST::format_spec](ST%3A%3Aformat_spec) &format:  The format spec to
-  be used for formatting the object.
-- [ST::format_writer](ST%3A%3Aformat_writer) &output:  The output object for
-  writing formatted text data.
-- `type_T` value:  The value object to format.
+- <tt>**const** [ST::format_spec](ST%3A%3Aformat_spec) &amp;format</tt>:  The
+  format spec to be used for formatting the object.
+- <tt>[ST::format_writer](ST%3A%3Aformat_writer) &amp;output</tt>:  The output
+  object for writing formatted text data.
+- <tt>*type_T* value</tt>:  The value object to format.
 
 If this macro is used in a source file, there should be a matching
 [ST_DECL_FORMAT_TYPE](#ST_DECL_FORMAT_TYPE)(type_T) in a header somewhere
