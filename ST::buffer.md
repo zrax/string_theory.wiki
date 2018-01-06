@@ -116,9 +116,14 @@ with no associated heap data.
 
 This value is used specially by a variety of string_theory functions to
 indicate that a size should be determined automatically instead of by the
-caller.  For example, when passing arguments to functions that take a
-C-style string, the `ST_AUTO_SIZE` parameter will instruct the function
-to determine the length of the string with `::strlen` or equivalent.
+caller.
+
+For example, when passing arguments to functions that take a C-style
+string, the `ST_AUTO_SIZE` parameter will instruct the function to
+determine the length of the string with `::strlen` or equivalent.  For
+functions that take a range of characters, this may indicate to use the
+remainder of the string after the specified start point rather than the
+requiring the caller to determine the length.
 
 ## Member Documentation
 
