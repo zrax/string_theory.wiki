@@ -131,7 +131,7 @@ with no associated heap data.
 
 | Signature |
 |-----------|
-| <tt>~buffer() **noexcept**</tt> |
+| <tt>~buffer&lt;char_T&gt;() **noexcept**</tt> |
 
 Destroys the buffer, freeing any associated memory.
 
