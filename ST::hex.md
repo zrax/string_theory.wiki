@@ -21,7 +21,7 @@
 | Signature |   |
 |-----------|---|
 | <tt>[ST::char_buffer](ST%3A%3Abuffer) ST::hex_decode(**const** [ST::string](ST%3A%3Astring) &amp;hex)</tt> | (1) |
-| <tt>ST_ssize_t ST::hex_decode(**const** [ST::string](ST%3A%3Astring) &amp;hex, **void** \*output, [size_t](http://en.cppreference.com/w/cpp/types/size_t) output_size) **noexcept**</tt> | (2) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) ST::hex_decode(**const** [ST::string](ST%3A%3Astring) &amp;hex, **void** \*output, [size_t](http://en.cppreference.com/w/cpp/types/size_t) output_size) **noexcept**</tt> | (2) |
 
 1. Decode the hexadecimal string (upper or lower case) in `hex` to a buffer.  If
    the input string contains invalid hex data, an
