@@ -49,6 +49,7 @@ in string_theory 2.1, this value would be `201`.
 ------
 
 <a name="ST_VERSION_STR"></a>
+### ST_VERSION_STR
 ~~~c++
 #define ST_VERSION_STR ...
 ~~~
