@@ -71,8 +71,8 @@
 | Name | Summary |
 |------|---------|
 | [struct null_t](#null_t) | Null type for constructing empty objects efficiently |
-| [operator==](#operator_iseq) | Comparison operator overload |
-| [operator!=](#operator_isneq) | Comparison operator overload |
+| [operator==](#operator_iseq_nm) | Comparison operator overload |
+| [operator!=](#operator_isneq_nm) | Comparison operator overload |
 
 ## Details
 
@@ -109,8 +109,8 @@ with no associated heap data.
 |-----------|---|
 | <tt>buffer() **noexcept**</tt> | (1) |
 | <tt>buffer(**const** [ST::null_t](#null_t) &amp;) **noexcept**</tt> | (2) |
-| <tt>buffer(**const** buffer&lt;char_T&gt; &amp;copy)</tt> | (3) |
-| <tt>buffer(buffer&lt;char_T&gt; &amp;&amp;move) **noexcept**</tt> | (4) |
+| <tt>buffer(**const** *buffer*&lt;char_T&gt; &amp;copy)</tt> | (3) |
+| <tt>buffer(*buffer*&lt;char_T&gt; &amp;&amp;move) **noexcept**</tt> | (4) |
 | <tt>buffer(**const** char_T \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (5) |
 
 1. Default constructor for character buffers.  Creates an empty buffer.
@@ -314,9 +314,9 @@ empty, this will be a reference to the terminating nul character.
 
 | Signature |   |
 |-----------|---|
-| <tt>buffer&lt;char_T&gt; &amp;**operator**=(**const** [null_t](#null_t) &amp;) **noexcept**</tt> | (1) |
-| <tt>buffer&lt;char_T&gt; &amp;**operator**=(**const** buffer&lt;char_T&gt; &amp;copy)</tt> | (2) |
-| <tt>buffer&lt;char_T&gt; &amp;**operator**=(buffer&lt;char_T&gt; &amp;&amp;) **noexcept**</tt> | (3) |
+| <tt>*buffer*&lt;char_T&gt; &amp;**operator**=(**const** [null_t](#null_t) &amp;) **noexcept**</tt> | (1) |
+| <tt>*buffer*&lt;char_T&gt; &amp;**operator**=(**const** *buffer*&lt;char_T&gt; &amp;copy)</tt> | (2) |
+| <tt>*buffer*&lt;char_T&gt; &amp;**operator**=(*buffer*&lt;char_T&gt; &amp;&amp;) **noexcept**</tt> | (3) |
 
 1. Assigns an empty buffer to this object.  Equivalent to:
    ~~~c++
@@ -335,14 +335,12 @@ empty, this will be a reference to the terminating nul character.
 
 | Signature |   |
 |-----------|---|
-| <tt>**bool** ST::buffer::**operator**==(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (1) |
-| <tt>**bool** ST::buffer::**operator**==(**const** buffer&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (2) |
-| <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** buffer&lt;char_T&gt; &amp;right) **noexcept**</tt> | (3) |
+| <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (1) |
+| <tt>**bool** **operator**==(**const** *buffer*&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (2) |
 
 1. Returns true if this buffer is empty.
 2. Returns true if the contents of this buffer are identical to the contents of
    `other`.  This comparison is safe on buffers with embedded nul characters.
-3. Returns true if `right` is empty.
 
 ------
 
@@ -352,13 +350,11 @@ empty, this will be a reference to the terminating nul character.
 | Signature |   |
 |-----------|---|
 | <tt>**bool** ST::buffer::**operator**!=(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (1) |
-| <tt>**bool** ST::buffer::**operator**!=(**const** buffer&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (2) |
-| <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** buffer&lt;char_T&gt; &amp;right) **noexcept**</tt> | (3) |
+| <tt>**bool** ST::buffer::**operator**!=(**const** *ST::buffer*&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (2) |
 
 1. Returns true if this buffer is not empty.
 2. Returns true if the contents of this buffer are different from the contents of
    `other`.  This comparison is safe on buffers with embedded nul characters.
-3. Returns true if `right` is not empty.
 
 ------
 
@@ -508,3 +504,25 @@ ST::string foo;
 
 void bar(const ST::string &s = ST::null);
 ~~~
+
+------
+
+<a href="operator_iseq_nm"></a>
+### ST::operator==
+
+| Signature |
+|-----------|
+| | <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> |
+
+Returns true if `right` is empty.
+
+------
+
+<a href="operator_isneq_nm"></a>
+### ST::operator!=
+
+| Signature |
+|-----------|
+| | <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> |
+
+Returns true if `right` is not empty.
