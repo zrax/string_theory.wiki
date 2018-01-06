@@ -342,6 +342,8 @@ empty, this will be a reference to the terminating nul character.
 2. Returns true if the contents of this buffer are identical to the contents of
    `other`.  This comparison is safe on buffers with embedded nul characters.
 
+**See also** [operator==](#operator_iseq_nm)()
+
 ------
 
 <a name="operator_isneq"></a>
@@ -355,6 +357,8 @@ empty, this will be a reference to the terminating nul character.
 1. Returns true if this buffer is not empty.
 2. Returns true if the contents of this buffer are different from the contents of
    `other`.  This comparison is safe on buffers with embedded nul characters.
+
+**See also** [operator!=](#operator_isneq_nm)()
 
 ------
 
@@ -507,22 +511,26 @@ void bar(const ST::string &s = ST::null);
 
 ------
 
-<a href="operator_iseq_nm"></a>
+<a name="operator_iseq_nm"></a>
 ### ST::operator==
 
 | Signature |
 |-----------|
-| | <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> |
+| <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> |
 
 Returns true if `right` is empty.
 
+**See also** [operator==](#operator_iseq)()
+
 ------
 
-<a href="operator_isneq_nm"></a>
+<a name="operator_isneq_nm"></a>
 ### ST::operator!=
 
 | Signature |
 |-----------|
-| | <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> |
+| <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> |
 
 Returns true if `right` is not empty.
+
+**See also** [operator!=](#operator_isneq)()
