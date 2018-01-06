@@ -21,7 +21,7 @@
 | Signature |   |
 |-----------|---|
 | <tt>[ST::char_buffer](ST%3A%3Abuffer) ST::base64_decode(**const** [ST::string](ST%3A%3Astring) &amp;base64)</tt> | (1) |
-| <tt>ST_ssize_t ST::base64_decode(**const** [ST::string](ST%3A%3Astring) &amp;base64, **void** \*output, [size_t](http://en.cppreference.com/w/cpp/types/size_t) output_size) **noexcept**</tt> | (2) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) ST::base64_decode(**const** [ST::string](ST%3A%3Astring) &amp;base64, **void** \*output, [size_t](http://en.cppreference.com/w/cpp/types/size_t) output_size) **noexcept**</tt> | (2) |
 
 1. Decode the base64 string in `base64` to a buffer.  If the input string contains
    invalid base64 data, an [ST::codec_error](ST%3A%3Acodec_error) is thrown with
