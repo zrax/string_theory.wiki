@@ -63,8 +63,8 @@ For details on creating custom formatters, see the
 ~~~
 
 Forward-declare a custom formatter.  Note that this macro should be in the
-include chain AFTER `&lt;string_theory/formatter&gt;` is included, but BEFORE
-any format implementations (like `&lt;string_theory/format`) are included.
+include chain AFTER `<string_theory/formatter>` is included, but BEFORE
+any format implementations (like `<string_theory/format>`) are included.
 However, it only needs to appear in the include chain if a caller needs to
 format the specified `type_T`.
 
