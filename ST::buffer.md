@@ -15,24 +15,24 @@
 
 | Member Type | Definition |
 |-------------|------------|
-| `size_type` | `size_t` |
-| `difference_type` | `ptrdiff_t` |
-| `value_type` | `char_T` |
-| `pointer` | `value_type *` |
-| `const_pointer` | `const value_type *` |
-| `reference` | `value_type &` |
-| `const_reference` | `const value_type &` |
-| `iterator` | `value_type *` |
-| `const_iterator` | `const value_type *` |
-| `reverse_iterator` | `std::reverse_iterator<iterator>` |
-| `const_reverse_iterator` | `std::reverse_iterator<const_iterator>` |
+| `size_type` | <tt>[size_t](http://en.cppreference.com/w/cpp/types/size_t)</tt> |
+| `difference_type` | <tt>[ptrdiff_t](http://en.cppreference.com/w/cpp/types/ptrdiff_t)</tt> |
+| `value_type` | <tt>char_T</tt> |
+| `pointer` | <tt>value_type \*</tt> |
+| `const_pointer` | <tt>**const** value_type \*</tt> |
+| `reference` | <tt>value_type &amp;</tt> |
+| `const_reference` | <tt>**const** value_type &amp;</tt> |
+| `iterator` | <tt>value_type \*</tt> |
+| `const_iterator` | <tt>**const** value_type \*</tt> |
+| `reverse_iterator` | <tt>[std::reverse_iterator](http://en.cppreference.com/w/cpp/iterator/reverse_iterator)&lt;iterator&gt;</tt> |
+| `const_reverse_iterator` | <tt>[std::reverse_iterator](http://en.cppreference.com/w/cpp/iterator/reverse_iterator)&lt;const_iterator&gt;</tt> |
 
 | Type | Definition |
 |------|------------|
-| `ST::char_buffer` | `ST::buffer<char>` |
-| `ST::wchar_buffer` | `ST::buffer<wchar_t>` |
-| `ST::utf16_buffer` | `ST::buffer<char16_t>` |
-| `ST::utf32_buffer` | `ST::buffer<char32_t>` |
+| `ST::char_buffer` | <tt>ST::buffer&lt;**char**&gt;</tt> |
+| `ST::wchar_buffer` | <tt>ST::buffer&lt;**wchar_t**&gt;</tt> |
+| `ST::utf16_buffer` | <tt>ST::buffer&lt;**char16_t**&gt;</tt> |
+| `ST::utf32_buffer` | <tt>ST::buffer&lt;**char32_t**&gt;</tt> |
 
 ## Public Functions
 
@@ -77,20 +77,20 @@
 ## Details
 
 The `ST::buffer<char_T>` class provides basic storage for a contiguous
-sequence of characters.  This is used internally by [ST::string](ST::string),
+sequence of characters.  This is used internally by [ST::string](ST%3A%3Astring),
 as well as a storage area for the various UTF conversion results.  It can also
 be used by itself as a way to store characters in various encodings; for
 example, [ST::wchar_buffer](#public-types) objects may provide convenient
 storage for Win32 APIs which use the `wchar_t` variants.
 
 Note that `ST::buffer` objects are meant to be used primarily as storage, not
-for string manipulation.  You should convert the buffer to an [ST::string](ST::string)
+for string manipulation.  You should convert the buffer to an [ST::string](ST%3A%3Astring)
 in order to use the normal string methods on the data.  However, when constructing
 strings from various sources (such as reading from a file), it may be more
 convenient to create the buffer with the [allocate](#allocate)() method, and then
-fill in the data directly before passing it off to an [ST::string](ST::string).
+fill in the data directly before passing it off to an [ST::string](ST%3A%3Astring).
 
-Unlike [ST::string](ST::string), `ST::buffer` objects are not necessarily
+Unlike [ST::string](ST%3A%3Astring), `ST::buffer` objects are not necessarily
 immutable or re-entrant.  It is not recommended to share buffer objects across
 multiple threads without locking.
 
@@ -104,13 +104,14 @@ with no associated heap data.
 
 <a name="ctor"></a>
 ### ST::buffer Constructors
-~~~c++
-buffer() noexcept                       // [1]
-buffer(const null_t &) noexcept         // [2]
-buffer(const buffer<char_T> &copy)      // [3]
-buffer(buffer<char_T> &&move)           // [4]
-buffer(const char_T *data, size_t size) // [5]
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>buffer() **noexcept**</tt> | (1) |
+| <tt>buffer(**const** [ST::null_t](#null_t) &amp;) **noexcept**</tt> | (2) |
+| <tt>buffer(**const** buffer&lt;char_T&gt; &amp;copy)</tt> | (3) |
+| <tt>buffer(buffer&lt;char_T&gt; &amp;&amp;move) **noexcept**</tt> | (4) |
+| <tt>buffer(**const** char_T \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (5) |
 
 1. Default constructor for character buffers.  Creates an empty buffer.
 2. Shortcut constructor for empty character buffers.  This is equivalent to the
@@ -127,9 +128,10 @@ buffer(const char_T *data, size_t size) // [5]
 
 <a name="dtor"></a>
 ### ST::buffer Destructor
-~~~c++
-~buffer() noexcept
-~~~
+
+| Signature |
+|-----------|
+| <tt>~buffer() **noexcept**</tt> |
 
 Destroys the buffer, freeing any associated memory.
 
@@ -137,13 +139,15 @@ Destroys the buffer, freeing any associated memory.
 
 <a name="at"></a>
 ### ST::buffer::at
-~~~c++
-char_T &at(size_t index)
-const char_T &at(size_t index) const
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>char_T &amp;at([size_t](http://en.cppreference.com/w/cpp/types/size_t) index)</tt> | (1) |
+| <tt>**const** char_T &amp;at([size_t](http://en.cppreference.com/w/cpp/types/size_t) index) **const**</tt> | (2) |
 
 Returns a reference to the character at position `index` with bounds checking.
-If the provided `index` is &gt;= the buffer's `size()`, a `std::out_of_range`
+If the provided `index` is &gt;= the buffer's `size()`, a
+<tt>[std::out_of_range](http://en.cppreference.com/w/cpp/error/out_of_range)</tt>
 exception will be thrown.
 
 **Since** string_theory 2.0.
@@ -152,10 +156,11 @@ exception will be thrown.
 
 <a name="allocate"></a>
 ### ST::buffer::allocate
-~~~c++
-void allocate(size_t size)              // [1]
-void allocate(size_t size, int fill)    // [2]
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (1) |
+| <tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size, **int** fill)</tt> | (2) |
 
 1. Allocate (uninitialized) storage for `size` + 1 `char_T` characters.
 2. Allocate storage for `size` + 1 `char_T` characters and initialize it with
@@ -167,7 +172,7 @@ the buffer already had any existing content, that content will be destroyed.
 
 This is primarily useful in constructing buffers that can be populated from
 external sources more efficiently than storing the data elsewhere and then
-converting it to a `ST::buffer` or `ST::string`.
+converting it to a `ST::buffer` or [ST::string](ST%3A%3Astring).
 
 Note that unlike `create_writable_buffer` from string_theory 1.0, this method
 will nul-terminate the internal buffer, even if the rest of the buffer is left
@@ -194,10 +199,11 @@ ST::string read_string(FILE *stream)
 
 <a name="back"></a>
 ### ST::buffer::back
-~~~c++
-char_T &back() noexcept
-const char_T &back() const noexcept
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>char_T &amp;back() **noexcept**</tt> | (1) |
+| <tt>**const** char_T &amp;back() **const** **noexcept**</tt> | (2) |
 
 Returns a reference to the last character in the buffer.  If the buffer is
 empty, this will be a reference to the terminating nul character.
@@ -208,11 +214,12 @@ empty, this will be a reference to the terminating nul character.
 
 <a name="begin"></a>
 ### ST::buffer::begin
-~~~c++
-iterator begin() noexcept
-const_iterator begin() const noexcept
-const_iterator cbegin() const noexcept
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>[iterator](#public-types) begin() **noexcept**</tt> | (1) |
+| <tt>[const_iterator](#public-types) begin() **const** **noexcept**</tt> | (2) |
+| <tt>[const_iterator](#public-types) cbegin() **const** **noexcept**</tt> | (3) |
 
 Return an iterator to the beginning of the buffer.
 
@@ -224,9 +231,10 @@ Return an iterator to the beginning of the buffer.
 
 <a name="create_writable_buffer"></a>
 ### ST::buffer::create_writable_buffer
-~~~c++
-char_T *create_writable_buffer(size_t size)
-~~~
+
+| Signature |
+|-----------|
+| <tt>char_T \*create_writable_buffer([size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> |
 
 **NOTE: This method is deprecated in 2.0 and should not be used in new code.
 Instead, use [allocate](#allocate)() and directly fill in the buffer
@@ -238,10 +246,11 @@ with the provided accessors.**
 
 <a name="data"></a>
 ### ST::buffer::data()
-~~~c++
-char_T *data() noexcept
-const char_T *data() const noexcept
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>char_T \*data() **noexcept**</tt> | (1) |
+| <tt>**const** char_T \*data() **const** **noexcept**</tt> | (2) |
 
 Returns a pointer to the first stored character in the buffer.
 
@@ -251,10 +260,11 @@ Returns a pointer to the first stored character in the buffer.
 
 <a name="empty"></a>
 ### ST::buffer::empty()
-~~~c++
-bool empty() const noexcept     // [1]
-bool is_empty() const noexcept  // [2]
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>**bool** empty() **const** **noexcept**</tt> | (1) |
+| <tt>**bool** is_empty() **const** **noexcept**</tt> | (2) |
 
 1. Returns true if this buffer is empty (has no characters).  Note that even
    for an empty buffer, the first character pointed to by [data](#data)() can
@@ -269,11 +279,12 @@ bool is_empty() const noexcept  // [2]
 
 <a name="end"></a>
 ### ST::buffer::end
-~~~c++
-iterator end() noexcept
-const_iterator end() const noexcept
-const_iterator cend() const noexcept
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>[iterator](#public-types) end() **noexcept**</tt> | (1) |
+| <tt>[const_iterator](#public-types) end() **const** **noexcept**</tt> | (2) |
+| <tt>[const_iterator](#public-types) cend() **const** **noexcept**</tt> | (3) |
 
 Return an iterator to the end of the buffer.
 
@@ -285,10 +296,11 @@ Return an iterator to the end of the buffer.
 
 <a name="front"></a>
 ### ST::buffer::front
-~~~c++
-char_T &front() noexcept
-const char_T &front() const noexcept
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>char_T &amp;front() **noexcept**</tt> | (1) |
+| <tt>**const** char_T &amp;front() **const** **noexcept**</tt> | (2) |
 
 Returns a reference to the first character in the buffer.  If the buffer is
 empty, this will be a reference to the terminating nul character.
@@ -299,11 +311,12 @@ empty, this will be a reference to the terminating nul character.
 
 <a name="operator_eq"></a>
 ### ST::buffer::operator=
-~~~c++
-buffer<char_T> &operator=(const null_t &) noexcept
-buffer<char_T> &operator=(const buffer<char_T> &copy)
-buffer<char_T> &operator=(buffer<char_T> &&move) noexcept
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>buffer&lt;char_T&gt; &amp;**operator**=(**const** [null_t](#null_t) &amp;) **noexcept**</tt> | (1) |
+| <tt>buffer&lt;char_T&gt; &amp;**operator**=(**const** buffer&lt;char_T&gt; &amp;copy)</tt> | (2) |
+| <tt>buffer&lt;char_T&gt; &amp;**operator**=(buffer&lt;char_T&gt; &amp;&amp;) **noexcept**</tt> | (3) |
 
 1. Assigns an empty buffer to this object.  Equivalent to:
    ~~~c++
@@ -319,11 +332,12 @@ buffer<char_T> &operator=(buffer<char_T> &&move) noexcept
 
 <a name="operator_iseq"></a>
 ### ST::buffer::operator==
-~~~c++
-bool operator==(const null_t &) const noexcept                          // [1]
-bool operator==(const buffer<char_T> &other) const noexcept             // [2]
-bool operator==(const null_t &, const buffer<char_T> &right) noexcept   // [3]
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>**bool** ST::buffer::**operator**==(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (1) |
+| <tt>**bool** ST::buffer::**operator**==(**const** buffer&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (2) |
+| <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** buffer&lt;char_T&gt; &amp;right) **noexcept**</tt> | (3) |
 
 1. Returns true if this buffer is empty.
 2. Returns true if the contents of this buffer are identical to the contents of
@@ -334,11 +348,12 @@ bool operator==(const null_t &, const buffer<char_T> &right) noexcept   // [3]
 
 <a name="operator_isneq"></a>
 ### ST::buffer::operator!=
-~~~c++
-bool operator!=(const null_t &) const noexcept
-bool operator!=(const buffer<char_T> &other) const noexcept
-bool operator!=(const null_t &, const buffer<char_T> &right) noexcept
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>**bool** ST::buffer::**operator**!=(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (1) |
+| <tt>**bool** ST::buffer::**operator**!=(**const** buffer&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (2) |
+| <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** buffer&lt;char_T&gt; &amp;right) **noexcept**</tt> | (3) |
 
 1. Returns true if this buffer is not empty.
 2. Returns true if the contents of this buffer are different from the contents of
@@ -349,10 +364,11 @@ bool operator!=(const null_t &, const buffer<char_T> &right) noexcept
 
 <a name="operator_index"></a>
 ### ST::buffer::operator\[\]
-~~~c++
-char_T &operator[](size_t index) noexcept
-const char_T &operator[](size_t index) const noexcept
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>char_T &amp;**operator**\[\]([size_t](http://en.cppreference.com/w/cpp/types/size_t) index) **noexcept**</tt> | (1) |
+| <tt>**const** char_T &amp;**operator**\[\]([size_t](http://en.cppreference.com/w/cpp/types/size_t) index) **const** **noexcept**</tt> | (2) |
 
 Returns a reference to the character at position `index` with NO bounds checking.
 
@@ -362,12 +378,14 @@ Returns a reference to the character at position `index` with NO bounds checking
 
 <a name="operator_string_view"></a>
 ### ST::buffer::operator std::basic_string_view<char_T>
-~~~c++
-operator std::basic_string_view<char_T>() const
-~~~
+
+| Signature |
+|-----------|
+| <tt>**operator** [std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;char_T&gt;() **const**</tt> |
 
 This operator overload allows implicit conversion of a `ST::buffer` to a
-`std::string_view` into the entire contents of the buffer.
+[std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) into
+the entire contents of the buffer.
 
 **Since** string_theory 2.0.
 
@@ -375,11 +393,12 @@ This operator overload allows implicit conversion of a `ST::buffer` to a
 
 <a name="rbegin"></a>
 ### ST::buffer::rbegin
-~~~c++
-reverse_iterator rbegin() noexcept
-const_reverse_iterator rbegin() const noexcept
-const_reverse_iterator crbegin() const noexcept
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>[reverse_iterator](#public-types) rbegin() **noexcept**</tt> | (1) |
+| <tt>[const_reverse_iterator](#public-types) rbegin() **const** **noexcept**</tt> | (2) |
+| <tt>[const_reverse_iterator](#public-types) crbegin() **const** **noexcept**</tt> | (3) |
 
 Return a reverse iterator to the reverse-start of the buffer.
 
@@ -391,11 +410,12 @@ Return a reverse iterator to the reverse-start of the buffer.
 
 <a name="rend"></a>
 ### ST::buffer::rend
-~~~c++
-reverse_iterator rend() noexcept
-const_reverse_iterator rend() const noexcept
-const_reverse_iterator crend() const noexcept
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>[reverse_iterator](#public-types) rend() **noexcept**</tt> | (1) |
+| <tt>[const_reverse_iterator](#public-types) rend() **const** **noexcept**</tt> | (2) |
+| <tt>[const_reverse_iterator](#public-types) crend() **const** **noexcept**</tt> | (3) |
 
 Return a reverse iterator to the reverse-end of the buffer.
 
@@ -407,9 +427,10 @@ Return a reverse iterator to the reverse-end of the buffer.
 
 <a name="size"></a>
 ### ST::buffer::size
-~~~c++
-size_t size() const noexcept
-~~~
+
+| Signature |
+|-----------|
+| <tt>[size_t](http://en.cppreference.com/w/cpp/types/size_t) size() **const** **noexcept**</tt> |
 
 Returns the number of `char_T` character units stored in the buffer, not
 including the terminating nul (`'\0'`) character.
@@ -418,9 +439,10 @@ including the terminating nul (`'\0'`) character.
 
 <a name="strlen"></a>
 ### ST::buffer::strlen [static]
-~~~c++
-static size_t strlen(const char_T *buffer)
-~~~
+
+| Signature |
+|-----------|
+| <tt>**static** [size_t](http://en.cppreference.com/w/cpp/types/size_t) strlen(**const** char_T \*buffer)</tt> |
 
 Returns the number of characters up to but not including the first
 nul-terminator pointed to by `buffer`.  This is equivalent to the C standard
@@ -430,13 +452,15 @@ function `strlen()`, except that it works on arbitrary character types.
 
 <a name="to_std_string"></a>
 ### ST::buffer::to_std_string
-~~~c++
-std::basic_string<char_T> to_std_string() const
-~~~
 
-Convert this buffer to a `std::basic_string` type compatible with the buffer's
-`char_T` character type.  Note that this conversion uses the buffer as-is; that
-is, it does no encoding or conversion on the buffer data.
+| Signature |
+|-----------|
+| <tt>[std::basic_string](http://en.cppreference.com/w/cpp/string/basic_string)&lt;char_T&gt; to_std_string() **const**</tt> |
+
+Convert this buffer to a [std::basic_string](http://en.cppreference.com/w/cpp/string/basic_string)
+type compatible with the buffer's `char_T` character type.  Note that this
+conversion uses the buffer as-is; that is, it does no encoding or conversion on
+the buffer data.
 
 **Since** string_theory 2.0.
 
@@ -444,11 +468,13 @@ is, it does no encoding or conversion on the buffer data.
 
 <a name="view"></a>
 ### ST::buffer::view
-~~~c++
-std::basic_string_view<char_T> view(size_t start = 0, size_t length = ST_AUTO_SIZE)
-~~~
 
-Return a `std::basic_string_view` into the buffer's character data.
+| Signature |
+|-----------|
+| <tt>[std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;char_T&gt; view([size_t](http://en.cppreference.com/w/cpp/types/size_t) start = 0, [size_t](http://en.cppreference.com/w/cpp/types/size_t) length = ST_AUTO_SIZE)</tt> |
+
+Return a [std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)
+into the buffer's character data.
 
 **Since** string_theory 2.0.
 
@@ -470,7 +496,7 @@ namespace ST
 This is a special type designed to provide a clean and efficient way to
 construct (or default) empty strings and buffers.  Using it is equivalent
 to using the default constructor, but may be shorter to type or more clear
-in some situations.  Note that for [ST::string](ST::string) objects,
+in some situations.  Note that for [ST::string](ST%3A%3Astring) objects,
 defaulting to `ST::null` or `ST::string{}` will often produce a faster
 construction than defaulting to `""`.
 
