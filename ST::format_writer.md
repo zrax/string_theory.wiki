@@ -73,7 +73,7 @@ is provided in case a subclass needs to do work in the destructor.
 
 | Signature |
 |-----------|
-| <tt>**virtual** format_writer &amp;append(**const char** \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = ST_AUTO_SIZE) = 0</tt> |
+| <tt>**virtual** *format_writer* &amp;append(**const char** \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = ST_AUTO_SIZE) = 0</tt> |
 
 Called by the formatters to write `size` bytes of data starting from `data`
 to the output.  If `size` is `ST_SIZE_AUTO`, the implementation should compute
@@ -89,7 +89,7 @@ after handling the input data.
 
 | Signature |
 |-----------|
-| <tt>**virtual** format_writer &amp;append_char(**char** ch, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count = 1) = 0</tt> |
+| <tt>**virtual** *format_writer* &amp;append_char(**char** ch, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count = 1) = 0</tt> |
 
 Called by formatters to write `count` copies of the 7-bit ASCII character
 `ch` to the output.
@@ -142,8 +142,8 @@ returns `true`.
 
 | Signature |   |
 |-----------|---|
-| <tt>**template** &lt;**typename** arg0_T, **typename**... args_T&gt;</tt><br /><tt>**void** apply_format(ST::format_writer &amp;data, arg0_T &amp;&amp;arg0, args_T &amp;&amp;...args)</tt> | (1) |
-| <tt>**void** apply_format(ST::format_writer &amp;data)</tt> | (2) |
+| <tt>**template** &lt;**typename** arg0_T, **typename**... args_T&gt;</tt><br /><tt>**void** apply_format(*ST::format_writer* &amp;data, arg0_T &amp;&amp;arg0, args_T &amp;&amp;...args)</tt> | (1) |
+| <tt>**void** apply_format(*ST::format_writer* &amp;data)</tt> | (2) |
 
 This should be called to apply a format string and its parameters to a
 `ST::format_writer` for output.  It will do all the work of fetching arguments,
@@ -161,7 +161,7 @@ explicitly) that is not in the range of the arguments provided.
 
 | Signature |
 |-----------|
-| <tt>**void** ST::format_string(**const** [ST::format_spec](ST%3A%3Aformat_spec) &amp;format, [ST::format_writer](ST%3A%3Aformat_writer) &amp;output, **const char** \*text, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size, [ST::alignment_t](ST%3A%3Aformat_spec#alignment_t) default_alignment = [ST::align_left](ST%3A%3Aformat_spec#alignment_t))</tt> |
+| <tt>**void** ST::format_string(**const** [ST::format_spec](ST%3A%3Aformat_spec) &amp;format, *ST::format_writer* &amp;output, **const char** \*text, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size, [ST::alignment_t](ST%3A%3Aformat_spec#alignment_t) default_alignment = [ST::align_left](ST%3A%3Aformat_spec#alignment_t))</tt> |
 
 This is a helper for formatting pre-constructed string data without having to do
 the additional work of padding and alignment yourself.  It may be called by other
