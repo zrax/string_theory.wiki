@@ -17,16 +17,14 @@
 
 <a name="base64_decode"></a>
 ### ST::base64_decode
-~~~c++
-namespace ST
-{
-    char_buffer base64_decode(const string &base64);    // [1]
-    ST_ssize_t base64_decode(const string &base64, void *output, size_t output_size) noexcept;  // [2]
-}
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>[ST::char_buffer](ST%3A%3Abuffer) ST::base64_decode(**const** [ST::string](ST%3A%3Astring) &amp;base64)</tt> | (1) |
+| <tt>ST_ssize_t ST::base64_decode(**const** [ST::string](ST%3A%3Astring) &amp;base64, **void** \*output, [size_t](http://en.cppreference.com/w/cpp/types/size_t) output_size) **noexcept**</tt> | (2) |
 
 1. Decode the base64 string in `base64` to a buffer.  If the input string contains
-   invalid base64 data, an [ST::codec_error](ST::codec_error) is thrown with
+   invalid base64 data, an [ST::codec_error](ST%3A%3Acodec_error) is thrown with
    a message indicating the type of failure.
 2. If `output` is NULL, this function ignores `output_size` and returns the
    necessary size to store the entire decoded data from `base64`.  If the data
@@ -42,13 +40,11 @@ namespace ST
 
 <a name="base64_encode"></a>
 ### ST::base64_encode
-~~~c++
-namespace ST
-{
-    string base64_encode(const void *data, size_t size);    // [1]
-    string base64_encode(const char_buffer &data);          // [2]
-}
-~~~
+
+| Signature |   |
+|-----------|---|
+| <tt>[ST::string](ST%3A%3Astring) ST::base64_encode(**const void** \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (1) |
+| <tt>[ST::string](ST%3A%3Astring) ST::base64_encode(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;data)</tt> | (2) |
 
 1. Encode the first `size` bytes of `data` to a Base64 string representation.
    If `size` is `0`, data may be NULL; otherwise, `data` must be non-NULL.
