@@ -163,7 +163,7 @@ explicitly) that is not in the range of the arguments provided.
 |-----------|
 | <tt>**void** ST::format_string(**const** [ST::format_spec](ST%3A%3Aformat_spec) &amp;format, *ST::format_writer* &amp;output, **const char** \*text, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size, [ST::alignment_t](ST%3A%3Aformat_spec#alignment_t) default_alignment = [ST::align_left](ST%3A%3Aformat_spec#alignment_t))</tt> |
 
-Helper function for writing string data to a [format_writer](st_format_writer.md).
+Helper function for writing string data to a `ST::format_writer`.
 This can be called directly by formatters to handle properties like alignment
 and padding for string data formatted through other means.  If the `size` and
 `default_alignment` parameters are set to defaults, this is essentially
