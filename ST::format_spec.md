@@ -25,6 +25,7 @@
 |------|---------|
 | [minimum_length](#minimum_length) | Minimum width for formatted output |
 | [precision](#precision) | Number of digits of precision for numeric formats |
+| [arg_index](#arg_index) | Index of the argument to format |
 | [alignment](#alignment) | Formatted alignment |
 | [digit_class](#digit_class) | Requested digit classification |
 | [float_class](#float_class) | Requested floating point classification |
@@ -161,6 +162,21 @@ used, since numeric padding is always on the left side of the number.
 
 If this property is `true`, then a `'+'` should be added to the left of numeric
 formats for positive and unsigned values.
+
+------
+
+<a name="arg_index"></a>
+### ST::format_spec::arg_index
+
+| Signature |
+|-----------|
+| <tt>**int** arg_index</tt> |
+
+If this parameter is greater than zero, then it specifies which format argument
+should be used for the format.  If it is less than zero (the default), then the
+next argument in order should be used for formatting.
+
+**Since** string_theory 2.0.
 
 ------
 
