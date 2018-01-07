@@ -482,7 +482,7 @@ the buffer data.
 
 | Signature |
 |-----------|
-| <tt>[std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;char_T&gt; view([size_t](http://en.cppreference.com/w/cpp/types/size_t) start = 0, [size_t](http://en.cppreference.com/w/cpp/types/size_t) length = [ST_AUTO_SIZE](#ST_AUTO_SIZE))</tt> |
+| <tt>[std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;char_T&gt; view([size_t](http://en.cppreference.com/w/cpp/types/size_t) start = 0, [size_t](http://en.cppreference.com/w/cpp/types/size_t) length = [ST_AUTO_SIZE](#ST_AUTO_SIZE)) **const**</tt> |
 
 Return a [std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)
 into the buffer's character data.
