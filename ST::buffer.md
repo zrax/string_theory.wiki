@@ -47,8 +47,7 @@
 | [*(constructor)*](#ctor) | Constructor for character buffers |
 | [*(destructor)*](#dtor) | Destructor for character buffers |
 | [operator=](#operator_eq) | Assignment operator |
-| [operator==](#operator_iseq) | Comparison operator |
-| [operator!=](#operator_isneq) | Comparison operator |
+| [operator==<br />operator!=](#operator_cmp) | Comparison operators |
 | [data](#data) | Access the character buffer data |
 | [size](#size) | Return the number of characters stored in the buffer |
 | [empty<br>~~is_empty~~](#empty) | Determine if the buffer is empty (`size() == 0`) |
@@ -77,8 +76,7 @@
 | Name | Summary |
 |------|---------|
 | [struct null_t](#null_t) | Null type for constructing empty objects efficiently |
-| [operator==](#operator_iseq_nm) | Comparison operator overload |
-| [operator!=](#operator_isneq_nm) | Comparison operator overload |
+| [operator==<br />operator!=](#operator_cmp_nm) | Comparison operator overloads |
 
 ## Details
 
@@ -291,10 +289,9 @@ Returns a pointer to the first stored character in the buffer.
 | <tt>**bool** empty() **const** **noexcept**</tt> | (1) |
 | <tt>**bool** is_empty() **const** **noexcept**</tt> | (2) |
 
-1. Returns true if this buffer is empty (has no characters).  Note that even
-   for an empty buffer, the first character pointed to by [data](#data)() can
-   be accessed, and should be the nul character (`'\0'`).
-2. Deprecated synonym for `empty()`.
+Returns true if this buffer is empty (has no characters).  Note that even
+for an empty buffer, the first character pointed to by [data](#data)() can
+be accessed, and should be the nul character (`'\0'`).
 
 **Changed in 2.0**:  Added `empty()` and deprecated `is_empty()`.
 
@@ -355,35 +352,24 @@ empty, this will be a reference to the terminating nul character.
 
 ------
 
-<a name="operator_iseq"></a>
-### ST::buffer::operator==
+<a name="operator_cmp"></a>
+### ST::buffer comparison operators
 
 | Signature |   |
 |-----------|---|
 | <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (1) |
 | <tt>**bool** **operator**==(**const** *buffer*&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (2) |
+| <tt>**bool** ST::buffer::**operator**!=(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (3) |
+| <tt>**bool** ST::buffer::**operator**!=(**const** *ST::buffer*&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (4) |
 
 1. Returns true if this buffer is empty.
 2. Returns true if the contents of this buffer are identical to the contents of
    `other`.  This comparison is safe on buffers with embedded nul characters.
-
-**See also** [operator==](#operator_iseq_nm)()
-
-------
-
-<a name="operator_isneq"></a>
-### ST::buffer::operator!=
-
-| Signature |   |
-|-----------|---|
-| <tt>**bool** ST::buffer::**operator**!=(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (1) |
-| <tt>**bool** ST::buffer::**operator**!=(**const** *ST::buffer*&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (2) |
-
-1. Returns true if this buffer is not empty.
-2. Returns true if the contents of this buffer are different from the contents of
+3. Returns true if this buffer is not empty.
+4. Returns true if the contents of this buffer are different from the contents of
    `other`.  This comparison is safe on buffers with embedded nul characters.
 
-**See also** [operator!=](#operator_isneq_nm)()
+**See also** [operator==](#operator_cmp_nm)(), [operator!=](#operator_cmp_nm)
 
 ------
 
@@ -536,26 +522,15 @@ void bar(const ST::string &s = ST::null);
 
 ------
 
-<a name="operator_iseq_nm"></a>
-### ST::operator==
+<a name="operator_cmp_nm"></a>
+### Non-member comparison operators for ST::buffer
 
-| Signature |
-|-----------|
-| <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> |
+| Signature |   |
+|-----------|---|
+| <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> | (1) |
+| <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> | (2) |
 
-Returns true if `right` is empty.
+1. Returns true if `right` is empty.
+2. Returns true if `right` is not empty.
 
-**See also** [operator==](#operator_iseq)()
-
-------
-
-<a name="operator_isneq_nm"></a>
-### ST::operator!=
-
-| Signature |
-|-----------|
-| <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> |
-
-Returns true if `right` is not empty.
-
-**See also** [operator!=](#operator_isneq)()
+**See also** [operator==](#operator_cmp)(), [operator!=](#operator_cmp)()
