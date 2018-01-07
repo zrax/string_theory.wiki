@@ -369,7 +369,7 @@ empty, this will be a reference to the terminating nul character.
 4. Returns true if the contents of this buffer are different from the contents of
    `other`.  This comparison is safe on buffers with embedded nul characters.
 
-**See also** [operator==](#operator_cmp_nm)(), [operator!=](#operator_cmp_nm)
+**See also** [operator==](#operator_cmp_nm)(), [operator!=](#operator_cmp_nm)()
 
 ------
 
