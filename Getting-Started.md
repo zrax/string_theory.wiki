@@ -35,10 +35,9 @@ If your project is built using CMake, it should be easy to add string_theory:
 # CMakeLists.txt
 # ...
 find_package(string_theory REQUIRED)
-include_directories("${STRING_THEORY_INCLUDE_DIRS}")
 # ...
-add_executable(myapp ${SOURCES} ${HEADERS})
-target_link_libraries(myapp ${STRING_THEORY_LIBRARIES})
+add_executable(myapp ...)
+target_link_libraries(myapp PUBLIC string_theory)
 ~~~
 
 Then be sure to specify or locate the cmake module path when configuring your
@@ -81,7 +80,7 @@ int main(int argc, char *argv[])
             // ST::string::from_utf8(argv[1], ST_SIZE_AUTO, ST::substitute_invalid)
             // The above method will also avoid throwing any exceptions.
             name = ST::string::from_utf8(argv[1]);
-        } catch (ST::unicode_error) {
+        } catch (const ST::unicode_error &) {
             name = ST::string::from_latin_1(argv[1]);
         }
     }
