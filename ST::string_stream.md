@@ -154,8 +154,8 @@ Move operator.  Moves the string content from `move` into this string_stream.
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned int** num)</tt> | (3) |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**long** num)</tt> | (4) |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned long** num)</tt> | (5) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**int64_t** num)</tt> | (6) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**uint64_t** num)</tt> | (7) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**long long** num)</tt> | (6) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned long long** num)</tt> | (7) |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**float** num)</tt> | (8) |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**double** num)</tt> | (9) |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**char** num)</tt> | (10) |
