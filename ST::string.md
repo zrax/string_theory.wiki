@@ -28,9 +28,11 @@
 |------|---------|
 | [*(constructor)*](#ctor) | ST::string constructors |
 | [set](#set) | Set a string's content |
+| [set_validated](#set_validated) | Set a string's content from pre-validated UTF-8 data |
 | [operator=](#operator_eq) | Set a string's content with an overloaded `=` operator |
 | [operator+=](#operator_pluseq) | Append additional content to a string |
 | [c_str](#c_str) | Get a C-style string pointer to the string's internal UTF-8 data |
+| [u8_str](#u8_str) | Get a C-style string pointer to the string's internal UTF-8 data |
 | [at](#at) | Return a reference to a specific byte in the string |
 | [operator\[\]](#operator_index) | Return a reference to a specific byte in the string |
 | [~~char_at~~](#char_at) | Return a specific byte in the string |
@@ -45,7 +47,7 @@
 | [to_utf32](#to_utf32) | Convert a string to UTF-32 |
 | [to_wchar](#to_wchar) | Convert a string to a platform's wchar_t buffer type |
 | [to_latin_1](#to_latin_1) | Convert a string to Latin-1 |
-| [to_std_string<br />to_std_wstring<br />to_std_u16string<br />to_std_u32string](#to_std_string) | Get a `std::string` copy of the string data |
+| [to_std_string<br />to_std_wstring<br />to_std_u16string<br />to_std_u32string<br />to_std_u8string](#to_std_string) | Get a `std::string` copy of the string data |
 | [to_path](#to_path) | Convert a string to a `std::filesystem::path` object |
 | [view](#view) | Create a `std::string_view` of all or part of this string |
 | [operator std::string_view](#operator_string_view) | Implicit cast to `std::string_view` of this string |
@@ -83,6 +85,7 @@
 
 | Name | Summary |
 |------|---------|
+| [from_validated](#from_validated) | Convert pre-validated UTF-8 data to an ST::string |
 | [from_utf8](#from_utf8) | Convert UTF-8 data to an ST::string |
 | [from_utf16](#from_utf16) | Convert UTF-16 data to an ST::string |
 | [from_utf32](#from_utf32) | Convert UTF-32 data to an ST::string |
@@ -254,67 +257,72 @@ operations.
 | <tt>string() **noexcept**</tt> | (1) |
 | <tt>string(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **noexcept**</tt> | (2) |
 | <tt>string(**const char** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (3) |
-| <tt>string(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (4) |
-| <tt>string(**const char16_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (5) |
-| <tt>string(**const char32_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (6) |
-| <tt>string(**const** *string* &amp;copy)</tt> | (7) |
-| <tt>string(*string* &amp;&amp;move) **noexcept**</tt> | (8) |
-| <tt>string(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (9) |
-| <tt>string([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (10) |
-| <tt>string(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (11) |
-| <tt>string(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (12) |
-| <tt>string(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (13) |
-| <tt>string(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (14) |
-| <tt>string(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (15) |
-| <tt>string(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (16) |
-| <tt>string(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (17) |
-| <tt>string(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (18) |
-| <tt>string(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (19) |
-| <tt>string(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (20) |
-| <tt>string(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (21) |
-| <tt>string(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;init)</tt> | (22) |
+| <tt>string(**const char8_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (4) |
+| <tt>string(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (5) |
+| <tt>string(**const char16_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (6) |
+| <tt>string(**const char32_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (7) |
+| <tt>string(**const** *string* &amp;copy)</tt> | (8) |
+| <tt>string(*string* &amp;&amp;move) **noexcept**</tt> | (9) |
+| <tt>string(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (10) |
+| <tt>string([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (11) |
+| <tt>string(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (12) |
+| <tt>string(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (13) |
+| <tt>string(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (14) |
+| <tt>string(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (15) |
+| <tt>string(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (16) |
+| <tt>string(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (17) |
+| <tt>string(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (18) |
+| <tt>string(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (19) |
+| <tt>string(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (20) |
+| <tt>string(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (21) |
+| <tt>string(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (22) |
+| <tt>string(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (23) |
+| <tt>string(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (24) |
+| <tt>string(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;init)</tt> | (25) |
 
 1. Default constructor for strings.  Creates an empty string.
 2. Shortcut constructor for empty strings.  This is equivalent to the empty
    constructor (1).
 3. Construct a string from the first `size` bytes of the string pointed to by
    `cstr`.  The data is expected to be encoded as UTF-8.
-4. Construct a string from the first `size` wide characters of the string pointed
+4. Construct a string from the first `size` bytes of the UTF-8 string pointed to
+   by `cstr`.
+5. Construct a string from the first `size` wide characters of the string pointed
    to by `wstr`.  The data is expected to be encoded as either UTF-16 or
    UTF-32, depending on your platform's wchar_t support.
-5. Construct a string from the first `size` characters of the UTF-16 string
+6. Construct a string from the first `size` characters of the UTF-16 string
    pointed to by `cstr`.
-6. Construct a string from the first `size` characters of the UTF-32 string
+7. Construct a string from the first `size` characters of the UTF-32 string
    pointed to by `cstr`.
-7. Construct a string whose contents are a copy of `copy`.
-8. Move the contents of `move` into this string object.
-9. Construct a string from the contents of `init`.  The data stored in `init` is
+8. Construct a string whose contents are a copy of `copy`.
+9. Move the contents of `move` into this string object.
+10. Construct a string from the contents of `init`.  The data stored in `init` is
    expected to be encoded as UTF-8.
-10. Move the contents of `init` into this string's internal UTF-8 buffer. The data
+11. Move the contents of `init` into this string's internal UTF-8 buffer. The data
    stored in `init` will still be checked according to `validation`, and is
    expected to be encoded as UTF-8.
-11. Construct a string from the wide character data provided in `init`.  The data
+12. Construct a string from the wide character data provided in `init`.  The data
    provided in `init` is expected to be encoded as either UTF-16 or UTF-32,
    depending on your platform's wchar_t support.
-12. Construct a string from the UTF-16 data provided in `init`.
-13. Construct a string from the UTF-32 / UCS-4 data provided in `init`.
-14. Construct a string from the contents of `init`.  The string data is
+13. Construct a string from the UTF-16 data provided in `init`.
+14. Construct a string from the UTF-32 data provided in `init`.
+15. Construct a string from the contents of `init`.  The string data is
    expected to be encoded as UTF-8.
-15. Construct a string from the contents of `init`.  The string data
+16. Construct a string from the contents of `init`.  The string data
    in `init` is expected to be encoded as either UTF-16 or UTF-32, depending
    on your platform's wchar_t support.
-16. Construct a string from the contents of `init`.  The string data is
-   expected to be encoded as UTF-16.
-17. Construct a string from the contents of `init`.  The string data is
-   expected to be encoded as UTF-32.
-18. Construct a string from the string view captured by `view`.  The string data
+17. Construct a string from the contents of the UTF-16 string in `init`.
+18. Construct a string from the contents of the UTF-32 string in `init`.
+19. Construct a string from the contents of the UTF-8 string in `init`.
+20. Construct a string from the string view captured by `view`.  The string data
    is expected to be encoded as UTF-8.
-19. Construct a string from the string view captured by `view`.  The string data
+21. Construct a string from the string view captured by `view`.  The string data
    in `view` is expected to be encoded as either UTF-16 or UTF-32, depending
    on your platform's wchar_t support.
-20. Construct a string from the UTF-16 string view captured by `view`.
-21. Construct a string from the UTF-32 string view captured by `view`.
-22. Construct a string from the filesystem path in `init`.
+22. Construct a string from the UTF-16 string view captured by `view`.
+23. Construct a string from the UTF-32 string view captured by `view`.
+24. Construct a string from the UTF-8 string view captured by `view`.
+25. Construct a string from the filesystem path in `init`.
 
 For the variants which take a size, if `size` is `ST_AUTO_SIZE`, the length of
 the input will be determined as if with `strlen()` or equivalent.  
@@ -326,6 +334,8 @@ constructors.
 and `std::u32string` constructors.
 
 **Changed in 2.0:** Added `std::*string_view` constructors.
+
+**Changed in 2.2:** Added `const char8_t *` and `std::u8string*` overloads.
 
 **See also** [operator=](#operator_eq)(), [set](#set)(), [from_utf8](#from_utf8)(),
 [from_utf16](#from_utf16)(), [from_utf32](#from_utf32)(), [from_wchar](#from_wchar)(),
@@ -340,11 +350,14 @@ and `std::u32string` constructors.
 |-----------|---|
 | <tt>*string* after_first(**char** sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (1) |
 | <tt>*string* after_first(**const char** \*sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (2) |
-| <tt>*string* after_first(**const** *string* &amp;sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (3) |
+| <tt>*string* after_first(**const char8_t** \*sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (3) |
+| <tt>*string* after_first(**const** *string* &amp;sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (4) |
 
 Returns the part of this string after the first instance of `sep` found
 within the string.  If `sep` is not found in the string, an empty string
 is returned.
+
+**Changed in 2.2:** Added `const char8_t *` overload.
 
 ------
 
@@ -355,11 +368,14 @@ is returned.
 |-----------|---|
 | <tt>*string* after_last(**char** sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (1) |
 | <tt>*string* after_last(**const char** \*sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (2) |
-| <tt>*string* after_last(**const** *string* &amp;sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (3) |
+| <tt>*string* after_last(**const char8_t** \*sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (3) |
+| <tt>*string* after_last(**const** *string* &amp;sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (4) |
 
 Returns the part of this string after the last instance of `sep` found
 within the string.  If `sep` is not found in the string, the whole string
 is returned.
+
+**Changed in 2.2:** Added `const char8_t *` overload.
 
 ------
 
@@ -402,11 +418,14 @@ is empty, this returns a reference to the terminating nul character.
 |-----------|---|
 | <tt>*string* before_first(**char** sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (1) |
 | <tt>*string* before_first(**const char** \*sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (2) |
-| <tt>*string* before_first(**const** *string* &amp;sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (3) |
+| <tt>*string* before_first(**const char8_t** \*sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (3) |
+| <tt>*string* before_first(**const** *string* &amp;sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (4) |
 
 Returns the part of this string before the first instance of `sep` found
 within the string.  If `sep` is not found in the string, the whole string
 is returned.
+
+**Changed in 2.2:** Added `const char8_t *` overload.
 
 ------
 
@@ -418,11 +437,14 @@ is returned.
 |-----------|---|
 | <tt>*string* before_last(**char** sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (1) |
 | <tt>*string* before_last(**const char** \*sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (2) |
-| <tt>*string* before_last(**const** *string* &amp;sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (3) |
+| <tt>*string* before_last(**const char8_t** \*sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (3) |
+| <tt>*string* before_last(**const** *string* &amp;sep, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (4) |
 
 Returns the part of this string before the last instance of `sep` found
 within the string.  If `sep` is not found in the string, an empty string
 is returned.
+
+**Changed in 2.2:** Added `const char8_t *` overload.
 
 ------
 
@@ -491,8 +513,10 @@ position is not bounds-checked, so accessing positions outside the range
 |-----------|---|
 | <tt>**int** compare(**const** *string* &amp;str, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (1) |
 | <tt>**int** compare(**const char** \*str, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (2) |
-| <tt>**int** compare_i(**const** *string* &amp;str) **const** **noexcept**</tt> | (3) |
-| <tt>**int** compare_i(**const char** \*str) **const** **noexcept**</tt> | (4) |
+| <tt>**int** compare(**const char8_t** \*str, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (3) |
+| <tt>**int** compare_i(**const** *string* &amp;str) **const** **noexcept**</tt> | (4) |
+| <tt>**int** compare_i(**const char** \*str) **const** **noexcept**</tt> | (5) |
+| <tt>**int** compare_i(**const char8_t** \*str) **const** **noexcept**</tt> | (6) |
 
 Compare this string to `str` lexicographically, in a manner similar to
 `strcmp`.  If this string is "less than" (or "before") `str`, this
@@ -503,8 +527,10 @@ are considered equal, this returns `0`.
 Set `cs` to [case_insensitive](#case_sensitivity_t) in order to perform
 a case-insensitive comparison.
 
-The `compare_i()` variants (3-4) are provided as convenience shortcuts for
+The `compare_i()` variants (4-6) are provided as convenience shortcuts for
 `compare(str, case_insensitive)`
+
+**Changed in 2.2:** Added the `const char8_t *` overloads.
 
 **See also** [operator==](#operator_cmp)(), [operator&lt;](#operator_cmp)()
 
@@ -517,8 +543,10 @@ The `compare_i()` variants (3-4) are provided as convenience shortcuts for
 |-----------|---|
 | <tt>**int** compare_n(**const** *string* &amp;str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (1) |
 | <tt>**int** compare_n(**const char** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (2) |
-| <tt>**int** compare_ni(**const** *string* &amp;str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count) **const** **noexcept**</tt> | (3) |
-| <tt>**int** compare_ni(**const char** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count) **const** **noexcept**</tt> | (4) |
+| <tt>**int** compare_n(**const char8_t** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (3) |
+| <tt>**int** compare_ni(**const** *string* &amp;str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count) **const** **noexcept**</tt> | (4) |
+| <tt>**int** compare_ni(**const char** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count) **const** **noexcept**</tt> | (5) |
+| <tt>**int** compare_ni(**const char8_t** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count) **const** **noexcept**</tt> | (6) |
 
 Compare up to the first `count` bytes of this string to `str`, in a manner
 similar to `strncmp`.
@@ -526,8 +554,10 @@ similar to `strncmp`.
 Set `cs` to [case_insensitive](#case_sensitivity_t) in order to perform
 a case-insensitive comparison.
 
-The `compare_ni()` variants (3-4) are provided as convenience shortcuts for
+The `compare_ni()` variants (4-6) are provided as convenience shortcuts for
 `compare_n(str, count, case_insensitive)`
+
+**Changed in 2.2:** Added the `const char8_t *` overloads.
 
 **See also** [compare](#compare)()
 
@@ -540,9 +570,12 @@ The `compare_ni()` variants (3-4) are provided as convenience shortcuts for
 |-----------|---|
 | <tt>**bool** contains(**char** ch, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (1) |
 | <tt>**bool** contains(**const char** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (2) |
-| <tt>**bool** contains(**const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (3) |
+| <tt>**bool** contains(**const char8_t** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (3) |
+| <tt>**bool** contains(**const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (4) |
 
-Returns `true` if `ch` (1) or `substr` (2-3) is contained anywhere in this string.
+Returns `true` if `ch` (1) or `substr` (2-4) is contained anywhere in this string.
+
+**Changed in 2.2:** Added `const char8_t *` overload.
 
 **See also** [find](#find)()
 
@@ -589,10 +622,13 @@ Return an iterator to the end of the string.
 |-----------|---|
 | <tt>**bool** ends_with(**const** *string* &amp;suffix, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (1) |
 | <tt>**bool** ends_with(**const char** \*suffix, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (2) |
+| <tt>**bool** ends_with(**const char8_t** \*suffix, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (3) |
 
 Return `true` if this string ends with `suffix`.
 
 **Changed in 2.0:** Marked these functions `noexcept`.
+
+**Changed in 2.2:** Added `const char8_t *` overload.
 
 ------
 
@@ -615,18 +651,22 @@ character in `c`.
 |-----------|---|
 | <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find(**char** ch, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (1) |
 | <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find(**const char** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (2) |
-| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find(**const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (3) |
-| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **char** ch, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (4) |
-| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **const char** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (5) |
-| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (6) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find(**const char8_t** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (3) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find(**const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (4) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **char** ch, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (5) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **const char** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (6) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **const char8_t** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (7) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (8) |
 
-Find the first instance of `ch` (1, 4) or `substr` (2-3, 5-6) within
+Find the first instance of `ch` (1, 5) or `substr` (2-4, 6-8) within
 the string, and return its byte position.  If `ch` or `substr` isn't
 found, returns `-1`.
 
-For variants 4-6, searching starts at byte position `start`.
+For variants 5-8, searching starts at byte position `start`.
 
-**Changed in 1.6:** Added overloads 4-6 to start at a specific position.
+**Changed in 1.6:** Added overloads 5, 6 and 8 to start at a specific position.
+
+**Changed in 2.2:** Added `const char8_t *` overloads.
 
 ------
 
@@ -637,19 +677,23 @@ For variants 4-6, searching starts at byte position `start`.
 |-----------|---|
 | <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last(**char** ch, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (1) |
 | <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last(**const char** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (2) |
-| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last(**const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (3) |
-| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **char** ch, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (4) |
-| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **const char** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (5) |
-| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (6) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last(**const char8_t** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (3) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last(**const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (4) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **char** ch, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (5) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **const char** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (6) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **const char8_t** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (7) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (8) |
 
-Find the last instance of `ch` (1, 4) or `substr` (2-3, 5-6) within
+Find the last instance of `ch` (1, 5) or `substr` (2-4, 6-8) within
 the string, and return its byte position.  If `ch` or `substr` isn't
 found, returns `-1`.
 
-For variants 4-6, searching looks only within the first `max` bytes
+For variants 5-8, searching looks only within the first `max` bytes
 of the string.
 
-**Changed in 1.6:** Added overloads 4-6 to search within the first `max` bytes.
+**Changed in 1.6:** Added overloads 5, 6 and 8 to search within the first `max` bytes.
+
+**Changed in 2.2:** Added `const char8_t *` overloads.
 
 ------
 
@@ -727,11 +771,13 @@ Create a string representation of the 64-bit integer in `value`.
 | <tt>**static** *string* from_std_wstring(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;wstr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (3) |
 | <tt>**static** *string* from_std_string(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;ustr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (4) |
 | <tt>**static** *string* from_std_string(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;ustr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (5) |
-| <tt>**static** *string* from_std_string(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (6) |
-| <tt>**static** *string* from_std_string(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (7) |
-| <tt>**static** *string* from_std_wstring(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (8) |
-| <tt>**static** *string* from_std_string(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (9) |
-| <tt>**static** *string* from_std_string(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (10) |
+| <tt>**static** *string* from_std_string(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;ustr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (6) |
+| <tt>**static** *string* from_std_string(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (7) |
+| <tt>**static** *string* from_std_string(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (8) |
+| <tt>**static** *string* from_std_wstring(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (9) |
+| <tt>**static** *string* from_std_string(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (10) |
+| <tt>**static** *string* from_std_string(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (11) |
+| <tt>**static** *string* from_std_string(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (12) |
 
 Construct a string from a `std::string` or `std::string_view`.  The string
 is expected to be encoded as the appropriate UTF encoding for the string type
@@ -742,6 +788,8 @@ is expected to be encoded as the appropriate UTF encoding for the string type
 **Changed in 1.7:** Added `std::u16string` and `std::u32string` overloads.
 
 **Changed in 2.0:** Added `std::*string_view` overloads.
+
+**Changed in 2.2:** Added `std::u8string*` overloads.
 
 **See also** [*(constructor)*](#ctor), [set](#set)()
 
@@ -766,12 +814,18 @@ Construct a string from a filesystem path, using the system's default encoding.
 | Signature |   |
 |-----------|---|
 | <tt>**static** *string* from_utf8(**const char** \*utf8, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (1) |
-| <tt>**static** *string* from_utf8(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;utf8, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (2) |
+| <tt>**static** *string* from_utf8(**const char8_t** \*utf8, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (2) |
+| <tt>**static** *string* from_utf8(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;utf8, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (3) |
 
 1. Construct a string from the first `size` bytes of the UTF-8 string data in
    `utf8`.  If `size` is `ST_AUTO_SIZE`, the length of the input will be
-   determined with `strlen()`.
-2. Construct a string from the UTF-8 string data in `utf8`.
+   determined as if with `strlen()`.
+2. Construct a string from the first `size` bytes of the UTF-8 string data in
+   `utf8`.  If `size` is `ST_AUTO_SIZE`, the length of the input will be
+   determined as if with `strlen()`.
+3. Construct a string from the UTF-8 string data in `utf8`.
+
+**Changed in 2.2:** Added `const char8_t *` overload.
 
 ------
 
@@ -802,6 +856,27 @@ Construct a string from a filesystem path, using the system's default encoding.
    in `utf32`.  If `size` is `ST_AUTO_SIZE`, the length of the input will be
    determined with the equivalent of `strlen()`.
 2. Construct a string from the UTF-32 string data in `utf32`.
+
+------
+
+<a name="from_validated"></a>
+### ST::string::from_validated
+
+| Signature |   |
+|-----------|---|
+| <tt>**static** *string* from_validated(**const char** \*text, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (1) |
+| <tt>**static** *string* from_validated(**const char8_t** \*text, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (2) |
+| <tt>**static** *string* from_validated(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;buffer)</tt> | (3) |
+| <tt>**static** *string* from_validated([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;buffer)</tt> | (4) |
+
+1. Construct a string from the validated UTF-8 data pointed to by `text`.
+2. Construct a string from the validated UTF-8 data pointed to by `text`.
+3. Construct a string from the validated UTF-8 buffer in `buffer`.
+4. Construct a string owning the validated UTF-8 buffer in `buffer`.
+
+**Since** string_theory 2.2.
+
+**See also** [set_validated](#set_validated)()
 
 ------
 
@@ -858,62 +933,69 @@ This is equivalent to [substr](#substr)(0, size).
 |-----------|---|
 | <tt>*string* &amp;**operator**=(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **noexcept**</tt> | (1) |
 | <tt>*string* &amp;**operator**=(**const char** \*cstr)</tt> | (2) |
-| <tt>*string* &amp;**operator**=(**const wchar_t** \*wstr)</tt> | (3) |
-| <tt>*string* &amp;**operator**=(**const char16_t** \*cstr)</tt> | (4) |
-| <tt>*string* &amp;**operator**=(**const char32_t** \*cstr)</tt> | (5) |
-| <tt>*string* &amp;**operator**=(**const** *string* &amp;copy)</tt> | (6) |
-| <tt>*string* &amp;**operator**=(*string* &amp;&amp;move) **noexcept**</tt> | (7) |
-| <tt>*string* &amp;**operator**=(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;init)</tt> | (8) |
-| <tt>*string* &amp;**operator**=([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;init)</tt> | (9) |
-| <tt>*string* &amp;**operator**=(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;init)</tt> | (10) |
-| <tt>*string* &amp;**operator**=(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;init)</tt> | (11) |
-| <tt>*string* &amp;**operator**=(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;init)</tt> | (12) |
-| <tt>*string* &amp;**operator**=(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init)</tt> | (13) |
-| <tt>*string* &amp;**operator**=(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init)</tt> | (14) |
-| <tt>*string* &amp;**operator**=(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init)</tt> | (15) |
-| <tt>*string* &amp;**operator**=(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init)</tt> | (16) |
-| <tt>*string* &amp;**operator**=(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init)</tt> | (17) |
-| <tt>*string* &amp;**operator**=(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init)</tt> | (18) |
-| <tt>*string* &amp;**operator**=(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init)</tt> | (19) |
-| <tt>*string* &amp;**operator**=(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init)</tt> | (20) |
-| <tt>*string* &amp;**operator**=(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;init)</tt> | (21) |
+| <tt>*string* &amp;**operator**=(**const char8_t** \*cstr)</tt> | (3) |
+| <tt>*string* &amp;**operator**=(**const wchar_t** \*wstr)</tt> | (4) |
+| <tt>*string* &amp;**operator**=(**const char16_t** \*cstr)</tt> | (5) |
+| <tt>*string* &amp;**operator**=(**const char32_t** \*cstr)</tt> | (6) |
+| <tt>*string* &amp;**operator**=(**const** *string* &amp;copy)</tt> | (7) |
+| <tt>*string* &amp;**operator**=(*string* &amp;&amp;move) **noexcept**</tt> | (8) |
+| <tt>*string* &amp;**operator**=(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;init)</tt> | (9) |
+| <tt>*string* &amp;**operator**=([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;init)</tt> | (10) |
+| <tt>*string* &amp;**operator**=(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;init)</tt> | (11) |
+| <tt>*string* &amp;**operator**=(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;init)</tt> | (12) |
+| <tt>*string* &amp;**operator**=(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;init)</tt> | (13) |
+| <tt>*string* &amp;**operator**=(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init)</tt> | (14) |
+| <tt>*string* &amp;**operator**=(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init)</tt> | (15) |
+| <tt>*string* &amp;**operator**=(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init)</tt> | (16) |
+| <tt>*string* &amp;**operator**=(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init)</tt> | (17) |
+| <tt>*string* &amp;**operator**=(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init)</tt> | (18) |
+| <tt>*string* &amp;**operator**=(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init)</tt> | (19) |
+| <tt>*string* &amp;**operator**=(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init)</tt> | (20) |
+| <tt>*string* &amp;**operator**=(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init)</tt> | (21) |
+| <tt>*string* &amp;**operator**=(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init)</tt> | (22) |
+| <tt>*string* &amp;**operator**=(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init)</tt> | (23) |
+| <tt>*string* &amp;**operator**=(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;init)</tt> | (24) |
 
 1. Shortcut operator=() overload to reset the string to the empty string.
 2. Set the string content to the contents of the string pointed to by `cstr`.
    This is equivalent to [set](#set)(cstr).
-3. Set the string content from the wide string pointed to by `wstr`.  This is
+3. Set the string content to the contents of the string pointed to by `cstr`.
+   This is equivalent to [set](#set)(cstr).
+4. Set the string content from the wide string pointed to by `wstr`.  This is
    equivalent to [set](#set)(wstr).
-4. Set the string content from the UTF-16 string pointed to by `cstr`.  This is
+5. Set the string content from the UTF-16 string pointed to by `cstr`.  This is
    equivalent to [set](#set)(cstr).
-5. Set the string content from the UTF-32 string pointed to by `cstr`.  This is
+6. Set the string content from the UTF-32 string pointed to by `cstr`.  This is
    equivalent to [set](#set)(cstr).
-6. Set the string to the same value as `copy`.
-7. Move the contents of `move` into this string object.
-8. Set the string from the contents of `init`.  The data stored in `init` is
+7. Set the string to the same value as `copy`.
+8. Move the contents of `move` into this string object.
+9. Set the string from the contents of `init`.  The data stored in `init` is
    expected to be encoded as UTF-8.
-9. Move the contents of `init` into this string's internal UTF-8 buffer. The data
+10. Move the contents of `init` into this string's internal UTF-8 buffer. The data
    stored in `init` will still be checked according to `validation`, and is
    expected to be encoded as UTF-8.
-10. Set the string content from the wide character data provided in `init`.
+11. Set the string content from the wide character data provided in `init`.
    The data provided in `init` is expected to be encoded as either UTF-16 or
    UTF-32, depending on your platform's wchar_t support.
-11. Set the string content from the UTF-16 data provided in `init`.
-12. Set the string content from the UTF-32 / UCS-4 data provided in `init`.
-13. Set the string content from the string in `init`.  The string data is
+12. Set the string content from the UTF-16 data provided in `init`.
+13. Set the string content from the UTF-32 data provided in `init`.
+14. Set the string content from the string in `init`.  The string data is
    expected to be encoded as UTF-8.
-14. Set the string content from the wide string in `init`. The string data is
+15. Set the string content from the wide string in `init`. The string data is
    expected to be encoded as either UTF-16 or UTF-32, depending on your
    platform's wchar_t support.
-15. Set the string content from the UTF-16 string in `init`.
-16. Set the string content from the UTF-32 string in `init`.
-17. Set the string content from the string view contained in `view`.  The string
+16. Set the string content from the UTF-16 string in `init`.
+17. Set the string content from the UTF-32 string in `init`.
+18. Set the string content from the UTF-8 string in `init`.
+19. Set the string content from the string view contained in `view`.  The string
    data is expected to be encoded as UTF-8.
-18. Set the string content from the wide string view contained in `init`. The
+20. Set the string content from the wide string view contained in `init`. The
    string data is expected to be encoded as either UTF-16 or UTF-32, depending
    on your platform's wchar_t support.
-19. Set the string content from the UTF-16 string view contained in `init`.
-20. Set the string content from the UTF-32 string view contained in `init`.
-21. Set the string content from the filesystem path in `init`.
+21. Set the string content from the UTF-16 string view contained in `init`.
+22. Set the string content from the UTF-32 string view contained in `init`.
+23. Set the string content from the UTF-8 string view contained in `init`.
+24. Set the string content from the filesystem path in `init`.
 
 **Changed in 1.1:** Added `std::string`, `std::wstring`, and `std::filesystem::path`
 overloads.
@@ -922,6 +1004,8 @@ overloads.
 and `std::u32string` overloads.
 
 **Changed in 2.0:** Added `std::*string_view` overloads.
+
+**Changed in 2.2:** Added `const char8_t *` and `std::u8string*` overloads.
 
 **See also** [*(constructor)*](#ctor), [set](#set)()
 
@@ -936,11 +1020,12 @@ and `std::u32string` overloads.
 | <tt>*string* &amp;**operator**+=(**const wchar_t** \*wstr)</tt> | (2) |
 | <tt>*string* &amp;**operator**+=(**const char16_t** \*cstr)</tt> | (3) |
 | <tt>*string* &amp;**operator**+=(**const char32_t** \*cstr)</tt> | (4) |
-| <tt>*string* &amp;**operator**+=(**const** *string* &amp;other)</tt> | (5) |
-| <tt>*string* &amp;**operator**+=(**char** ch)</tt> | (6) |
-| <tt>*string* &amp;**operator**+=(**wchar_t** ch)</tt> | (7) |
-| <tt>*string* &amp;**operator**+=(**char16_t** ch)</tt> | (8) |
-| <tt>*string* &amp;**operator**+=(**char32_t** ch)</tt> | (9) |
+| <tt>*string* &amp;**operator**+=(**const char8_t** \*cstr)</tt> | (5) |
+| <tt>*string* &amp;**operator**+=(**const** *string* &amp;other)</tt> | (6) |
+| <tt>*string* &amp;**operator**+=(**char** ch)</tt> | (7) |
+| <tt>*string* &amp;**operator**+=(**wchar_t** ch)</tt> | (8) |
+| <tt>*string* &amp;**operator**+=(**char16_t** ch)</tt> | (9) |
+| <tt>*string* &amp;**operator**+=(**char32_t** ch)</tt> | (10) |
 
 1. Append the contents of `cstr` to the end of this string.  The input is
    expected to be encoded as UTF-8.
@@ -950,15 +1035,18 @@ and `std::u32string` overloads.
    converted to UTF-8 in the same manner as [from_utf16](#from_utf16)().
 4. Append the contents of `cstr` to the end of this string.  The input is
    converted to UTF-8 in the same manner as [from_utf32](#from_utf32)().
-5. Append the contents of `other` to the end of this string.
-6. Append the ASCII character `ch` to the end of this string.
-7. Append the wide character `ch` to the end of this string.
-8. Append the unicode character `ch` to the end of this string.
+5. Append the contents of `cstr` to the end of this string.
+6. Append the contents of `other` to the end of this string.
+7. Append the ASCII character `ch` to the end of this string.
+8. Append the wide character `ch` to the end of this string.
 9. Append the unicode character `ch` to the end of this string.
+10. Append the unicode character `ch` to the end of this string.
 
 **Changed in 1.6:** Added overloads 6-9 to append individual characters.
 
 **Changed in 1.7:** Added `const char16_t *` and `const char32_t *` overloads.
+
+**Changed in 2.2:** Added `const char8_t *` and `std::u8string*` overloads.
 
 ------
 
@@ -970,26 +1058,34 @@ and `std::u32string` overloads.
 | <tt>**bool** **operator**==(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **const** **noexcept**</tt> | (1) |
 | <tt>**bool** **operator**==(**const** *string* &amp;other) **const** **noexcept**</tt> | (2) |
 | <tt>**bool** **operator**==(**const char** \*other) **const** **noexcept**</tt> | (3) |
-| <tt>**bool** **operator**!=(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **const** **noexcept**</tt> | (4) |
-| <tt>**bool** **operator**!=(**const** *string* &amp;other) **const** **noexcept**</tt> | (5) |
-| <tt>**bool** **operator**!=(**const char** \*other) **const** **noexcept**</tt> | (6) |
-| <tt>**bool** **operator**&lt;(**const** *string* &amp;other) **const** **noexcept**</tt> | (7) |
+| <tt>**bool** **operator**==(**const char8_t** \*other) **const** **noexcept**</tt> | (4) |
+| <tt>**bool** **operator**!=(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **const** **noexcept**</tt> | (5) |
+| <tt>**bool** **operator**!=(**const** *string* &amp;other) **const** **noexcept**</tt> | (6) |
+| <tt>**bool** **operator**!=(**const char** \*other) **const** **noexcept**</tt> | (7) |
+| <tt>**bool** **operator**!=(**const char8_t** \*other) **const** **noexcept**</tt> | (8) |
+| <tt>**bool** **operator**&lt;(**const** *string* &amp;other) **const** **noexcept**</tt> | (9) |
 
 1. Returns true if this string is empty.
 2. Convenience operator.  This is equivalent to checking
    [compare](#compare)(other, ST::case_sensitive) == `0`
 3. Convenience operator.  This is equivalent to checking
    [compare](#compare)(other, ST::case_sensitive) == `0`
-4. Returns true if this string is not empty.
-5. Convenience operator.  This is equivalent to checking
-   [compare](#compare)(other, ST::case_sensitive) != `0`
+4. Convenience operator.  This is equivalent to checking
+   [compare](#compare)(other, ST::case_sensitive) == `0`
+5. Returns true if this string is not empty.
 6. Convenience operator.  This is equivalent to checking
    [compare](#compare)(other, ST::case_sensitive) != `0`
-7. Convenience operator.  This is provided to work with `std::less` for
+7. Convenience operator.  This is equivalent to checking
+   [compare](#compare)(other, ST::case_sensitive) != `0`
+8. Convenience operator.  This is equivalent to checking
+   [compare](#compare)(other, ST::case_sensitive) != `0`
+9. Convenience operator.  This is provided to work with `std::less` for
    STL-style containers.
 
 For more control over string comparisons, see the [compare](#compare)()
 family of functions.
+
+**Changed in 2.2:** Added `const char8_t *` overloads.
 
 **See also** [compare](#compare)(), struct [less_i](#less_i)
 
@@ -1069,9 +1165,14 @@ Return a reverse iterator to the reverse-end of the buffer.
 | <tt>*string* replace(**const** *string* &amp;from, **const char** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (2) |
 | <tt>*string* replace(**const char** \*from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (3) |
 | <tt>*string* replace(**const** *string* &amp;from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (4) |
+| <tt>*string* replace(**const char8_t** \*from, **const char8_t** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (5) |
+| <tt>*string* replace(**const** *string* &amp;from, **const char8_t** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (6) |
+| <tt>*string* replace(**const char8_t** \*from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (7) |
 
 Return a string which has all instances of the string `from` replaced with
 the string in `to`.
+
+**Changed in 2.2:** Added `const char8_t *` overloads.
 
 ------
 
@@ -1099,22 +1200,25 @@ This is equivalent to [substr](#substr)(-size).
 | <tt>**void** set(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (3) |
 | <tt>**void** set(**const char16_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (4) |
 | <tt>**void** set(**const char32_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (5) |
-| <tt>**void** set(**const** *string* &amp;copy)</tt> | (6) |
-| <tt>**void** set(*string* &amp;&amp;move) **noexcept**</tt> | (7) |
-| <tt>**void** set(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (8) |
-| <tt>**void** set([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (9) |
-| <tt>**void** set(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (10) |
-| <tt>**void** set(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (11) |
-| <tt>**void** set(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (12) |
-| <tt>**void** set(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (13) |
-| <tt>**void** set(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (14) |
-| <tt>**void** set(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (15) |
-| <tt>**void** set(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (16) |
-| <tt>**void** set(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (17) |
-| <tt>**void** set(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (18) |
-| <tt>**void** set(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (19) |
-| <tt>**void** set(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (20) |
-| <tt>**void** set(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;init)</tt> | (21) |
+| <tt>**void** set(**const char8_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (6) |
+| <tt>**void** set(**const** *string* &amp;copy)</tt> | (7) |
+| <tt>**void** set(*string* &amp;&amp;move) **noexcept**</tt> | (8) |
+| <tt>**void** set(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (9) |
+| <tt>**void** set([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (10) |
+| <tt>**void** set(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (11) |
+| <tt>**void** set(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (12) |
+| <tt>**void** set(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (13) |
+| <tt>**void** set(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (14) |
+| <tt>**void** set(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (15) |
+| <tt>**void** set(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (16) |
+| <tt>**void** set(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (17) |
+| <tt>**void** set(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (18) |
+| <tt>**void** set(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (19) |
+| <tt>**void** set(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (20) |
+| <tt>**void** set(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (21) |
+| <tt>**void** set(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (22) |
+| <tt>**void** set(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (23) |
+| <tt>**void** set(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;init)</tt> | (24) |
 
 1. Shortcut set() overload to reset the string to the empty string.
 2. Set the string content to the first `size` bytes of the string pointed to by
@@ -1123,39 +1227,41 @@ This is equivalent to [substr](#substr)(-size).
    pointed to by `wstr`.  The data pointed to by `wstr` is expected to be
    encoded as either UTF-16 or UTF-32, depending on your platform's wchar_t
    support.
-4. Set the string content from the first `size` characters of the string
-   pointed to by `cstr`.  The data pointed to by `cstr` is expected to be
-   encoded as UTF-16.
-5. Set the string content from the first `size` characters of the string
-   pointed to by `cstr`.  The data pointed to by `cstr` is expected to be
-   encoded as UTF-32.
-6. Set the string to the same value as `copy`.
-7. Move the contents of `move` into this string object.
-8. Set the string from the contents of `init`.  The data stored in `init` is
+4. Set the string content from the first `size` characters of the UTF-16
+   string pointed to by `cstr`.
+5. Set the string content from the first `size` characters of the UTF-32
+   string pointed to by `cstr`.
+6. Set the string content from the first `size` bytes of the UTF-8 string
+   pointed to by `cstr`.
+7. Set the string to the same value as `copy`.
+8. Move the contents of `move` into this string object.
+9. Set the string from the contents of `init`.  The data stored in `init` is
    expected to be encoded as UTF-8.
-9. Move the contents of `init` into this string's internal UTF-8 buffer. The data
+10. Move the contents of `init` into this string's internal UTF-8 buffer. The data
    stored in `init` will still be checked according to `validation`, and is
    expected to be encoded as UTF-8.
-10. Set the string content from the wide character data provided in `init`.
+11. Set the string content from the wide character data provided in `init`.
    The data provided in `init` is expected to be encoded as either UTF-16 or
    UTF-32, depending on your platform's wchar_t support.
-11. Set the string content from the UTF-16 data provided in `init`.
-12. Set the string content from the UTF-32 / UCS-4 data provided in `init`.
-13. Set the string content from the string provided in `init`.  The string is
+12. Set the string content from the UTF-16 data provided in `init`.
+13. Set the string content from the UTF-32 data provided in `init`.
+14. Set the string content from the string provided in `init`.  The string is
    expected to be encoded as UTF-8.
-14. Set the string content from the wide string data provided in `init`.
+15. Set the string content from the wide string data provided in `init`.
    The string is expected to be encoded as either UTF-16 or UTF-32, depending
    on your platform's wchar_t support.
-15. Set the string content from the UTF-16 string provided in `init`.
-16. Set the string content from the UTF-32 / UCS-4 string provided in `init`.
-17. Set the string content from the string view captured in `view`.  The string is
+16. Set the string content from the UTF-16 string provided in `init`.
+17. Set the string content from the UTF-32 string provided in `init`.
+18. Set the string content from the UTF-8 string provided in `init`.
+19. Set the string content from the string view captured in `view`.  The string is
    expected to be encoded as UTF-8.
-18. Set the string content from the wide string view captured in `view`.
+20. Set the string content from the wide string view captured in `view`.
    The string is expected to be encoded as either UTF-16 or UTF-32, depending
    on your platform's wchar_t support.
-19. Set the string content from the UTF-16 string view captured in `view`.
-20. Set the string content from the UTF-32 stirng view captured in `view`.
-21. Set the string content from the filesystem path in `init`.
+21. Set the string content from the UTF-16 string view captured in `view`.
+22. Set the string content from the UTF-32 stirng view captured in `view`.
+23. Set the string content from the UTF-8 stirng view captured in `view`.
+24. Set the string content from the filesystem path in `init`.
 
 For the variants which take a size, if `size` is `ST_AUTO_SIZE`, the length of
 the input will be determined as if with `strlen()` or equivalent.  
@@ -1168,9 +1274,32 @@ and `std::u32string` overloads.
 
 **Changed in 2.0:** Added `std::*string_view` overloads.
 
-**See also** [*(constructor)*](#ctor)(), [operator=](#operator_eq)(),
+**Changed in 2.2:** Added `const char8_t *` and `std::u8string*` overloads.
+
+**See also** [*(constructor)*](#ctor)(), [set_validated](#set_validated)(), [operator=](#operator_eq)(),
 [from_utf8](#from_utf8)(), [from_utf16](#from_utf16)(), [from_utf32](#from_utf32)(),
 [from_std_string](#from_std_string)(), [from_path](#from_path)()
+
+------
+
+<a name="set_validated"></a>
+### ST::string::set_validated
+
+| Signature |   |
+|-----------|---|
+| <tt>**void** set_validated(**const char** \*text, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (1) |
+| <tt>**void** set_validated(**const char8_t** \*text, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (2) |
+| <tt>**void** set_validated(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;buffer)</tt> | (3) |
+| <tt>**void** set_validated([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;buffer)</tt> | (4) |
+
+1. Set the string content from the validated UTF-8 data pointed to by `text`.
+2. Set the string content from the validated UTF-8 data pointed to by `text`.
+3. Set the string content from the validated UTF-8 buffer in `buffer`.
+4. Move the validated UTF-8 buffer in `buffer` into the string's internal buffer.
+
+**Since** string_theory 2.2.
+
+**See also** [set](#set)(), [from_validated](#from_validated)()
 
 ------
 
@@ -1195,6 +1324,7 @@ nul-terminator.
 | <tt>[std::vector](http://en.cppreference.com/w/cpp/container/vector)&lt;*string*&gt; split(**char** split_char, [size_t](http://en.cppreference.com/w/cpp/types/size_t) max_splits = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t) **const**</tt> | (1) |
 | <tt>[std::vector](http://en.cppreference.com/w/cpp/container/vector)&lt;*string*&gt; split(**const char** \*splitter, [size_t](http://en.cppreference.com/w/cpp/types/size_t) max_splits = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t) **const**</tt> | (2) |
 | <tt>[std::vector](http://en.cppreference.com/w/cpp/container/vector)&lt;*string*&gt; split(**const** *string* &amp;splitter, [size_t](http://en.cppreference.com/w/cpp/types/size_t) max_splits = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t) **const**</tt> | (3) |
+| <tt>[std::vector](http://en.cppreference.com/w/cpp/container/vector)&lt;*string*&gt; split(**const char8_t** \*splitter, [size_t](http://en.cppreference.com/w/cpp/types/size_t) max_splits = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t) **const**</tt> | (4) |
 
 Split the string into pieces separated by `split_char` or `splitter`.  If
 `max_splits` is not `ST_AUTO_SIZE` and there are more than `max_splits`
@@ -1206,6 +1336,8 @@ Note that adjacent separators are treated individually:  Two instances of
 `split_char` or `splitter` next to each other will result in an empty
 string in the result.  If this string is empty, a vector with a single
 empty string element will be returned.
+
+**Changed in 2.2:** Added `const char8_t *` overload.
 
 **See also** [tokenize](#tokenize)()
 
@@ -1234,11 +1366,14 @@ string is empty, an empty vector will be returned.
 |-----------|---|
 | <tt>**bool** starts_with(**const** *string* &amp;prefix, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (1) |
 | <tt>**bool** starts_with(**const char** \*prefix, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (2) |
+| <tt>**bool** starts_with(**const char8_t** \*prefix, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (3) |
 
 Return `true` if this string starts with `prefix`.  Equivalent to
 [compare_n](#compare_n)(prefix, prefix.size(), cs) == `0`.
 
 **Changed in 2.0:** Marked these functions `noexcept`.
+
+**Changed in 2.2:** Added `const char8_t *` overload.
 
 **See also** [compare_n](#compare_n)()
 
@@ -1373,29 +1508,34 @@ to lower-case.
 | <tt>[std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) to_std_wstring() **const**</tt> | (2) |
 | <tt>[std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u16string() **const**</tt> | (3) |
 | <tt>[std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u32string() **const**</tt> | (4) |
-| <tt>**void** to_std_string([std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result, **bool** utf8 = **true**, [ST::utf_validation_t](#utf_validation_t) validation = [substitute_invalid](#utf_validation_t)) **const**</tt> | (5) |
-| <tt>**void** to_std_string([std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (6) |
-| <tt>**void** to_std_string([std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (7) |
-| <tt>**void** to_std_string([std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (8) |
+| <tt>[std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u8string() **const**</tt> | (5) |
+| <tt>**void** to_std_string([std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result, **bool** utf8 = **true**, [ST::utf_validation_t](#utf_validation_t) validation = [substitute_invalid](#utf_validation_t)) **const**</tt> | (6) |
+| <tt>**void** to_std_string([std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (7) |
+| <tt>**void** to_std_string([std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (8) |
+| <tt>**void** to_std_string([std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (9) |
+| <tt>**void** to_std_string([std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (10) |
 
 1. Convert the string content to a `std::string`.  If `utf8` is true, the data will
    be converted as UTF-8; otherwise, it will be converted as Latin-1.
 2. Convert the string content to a `std::wstring`.  The string will be encoded
-   as either UTF-16 or UTF-32 / UCS-4 depending on your platform's wchar_t
-   support.
+   as either UTF-16 or UTF-32 depending on your platform's wchar_t support.
 3. Convert the string content to a UTF-16 encoded `std::u16string`.
 4. Convert the string content to a UTF-32 encoded `std::u32string`.
-5. Convenience wrapper for #1 for easier use in templates.
-6. Convenience wrapper for #2 for easier use in templates.
-7. Convenience wrapper for #3 for easier use in templates.
-8. Convenience wrapper for #4 for easier use in templates.
+5. Convert the string content to a UTF-8 encoded `std::u8string`.
+6. Convenience wrapper for #1 for easier use in templates.
+7. Convenience wrapper for #2 for easier use in templates.
+8. Convenience wrapper for #3 for easier use in templates.
+9. Convenience wrapper for #4 for easier use in templates.
+10. Convenience wrapper for #5 for easier use in templates.
 
 **Since** string_theory 1.1.
 
 **Changed in 1.7:** Added `std::u16string` and `std::u32string` variants.
 
-**Changed in 2.0:** Added variants 5-8 for easier use within templates and
+**Changed in 2.0:** Added variants 6-9 for easier use within templates and
 other generic code.
+
+**Changed in 2.2:** Added `std::u8string` variants.
 
 ------
 
@@ -1454,7 +1594,7 @@ Convert the string content to UTF-16.
 |-----------|
 | <tt>[ST::utf32_buffer](ST%3A%3Abuffer) to_utf32() **const**</tt> |
 
-Convert the string content to UTF-32 / UCS-4.
+Convert the string content to UTF-32.
 
 ------
 
@@ -1466,7 +1606,7 @@ Convert the string content to UTF-32 / UCS-4.
 | <tt>[ST::wchar_buffer](ST%3A%3Abuffer) to_wchar() **const**</tt> |
 
 Convert the string content to a wchar_t buffer.  The buffer is encoded either
-as UTF-16 or UTF-32 / UCS-4, depending on your platform's wchar_t support.
+as UTF-16 or UTF-32, depending on your platform's wchar_t support.
 
 ------
 
@@ -1509,6 +1649,25 @@ Return a string which has any characters found in `charset` removed from the
 right side of the string.
 
 **See also** [trim](#trim)()
+
+------
+
+<a name="u8_str"></a>
+### ST::string::u8_str
+
+| Signature |   |
+|-----------|---|
+| <tt>**const char8_t** \*u8_str() **const** **noexcept**</tt> | (1) |
+| <tt>**const char8_t** \*u8_str(**const char8_t** \*substitute) **const** **noexcept**</tt> | (2) |
+
+Returns a pointer to the stored UTF-8 string data.  This buffer should always
+be nul-terminated, so it's safe to use in functions which require C-style
+string buffers.
+
+For variant #2, If this string is empty, the pointer provided in `substitute`
+will be returned instead.
+
+**Since** string_theory 2.2.
 
 ------
 
@@ -1629,20 +1788,24 @@ struct [equal_i](#equal_i), [operator&lt;](#operator_cmp)()
 | <tt>*string* **operator**+(**const char16_t** \*left, **const** *string* &amp;right)</tt> | (7) |
 | <tt>*string* **operator**+(**const** *string* &amp;left, **const char32_t** \*right)</tt> | (8) |
 | <tt>*string* **operator**+(**const char32_t** \*left, **const** *string* &amp;right)</tt> | (9) |
-| <tt>*string* **operator**+(**const** *string* &amp;left, **char** right)</tt> | (10) |
-| <tt>*string* **operator**+(**const** *string* &amp;left, **wchar_t** right)</tt> | (11) |
-| <tt>*string* **operator**+(**const** *string* &amp;left, **char16_t** right)</tt> | (12) |
-| <tt>*string* **operator**+(**const** *string* &amp;left, **char32_t** right)</tt> | (13) |
-| <tt>*string* **operator**+(**char** left, **const** *string* &amp;right)</tt> | (14) |
-| <tt>*string* **operator**+(**wchar_t** left, **const** *string* &amp;right)</tt> | (15) |
-| <tt>*string* **operator**+(**char16_t** left, **const** *string* &amp;right)</tt> | (16) |
-| <tt>*string* **operator**+(**char32_t** left, **const** *string* &amp;right)</tt> | (17) |
+| <tt>*string* **operator**+(**const** *string* &amp;left, **const char8_t** \*right)</tt> | (10) |
+| <tt>*string* **operator**+(**const char8_t** \*left, **const** *string* &amp;right)</tt> | (11) |
+| <tt>*string* **operator**+(**const** *string* &amp;left, **char** right)</tt> | (12) |
+| <tt>*string* **operator**+(**const** *string* &amp;left, **wchar_t** right)</tt> | (13) |
+| <tt>*string* **operator**+(**const** *string* &amp;left, **char16_t** right)</tt> | (14) |
+| <tt>*string* **operator**+(**const** *string* &amp;left, **char32_t** right)</tt> | (15) |
+| <tt>*string* **operator**+(**char** left, **const** *string* &amp;right)</tt> | (16) |
+| <tt>*string* **operator**+(**wchar_t** left, **const** *string* &amp;right)</tt> | (17) |
+| <tt>*string* **operator**+(**char16_t** left, **const** *string* &amp;right)</tt> | (18) |
+| <tt>*string* **operator**+(**char32_t** left, **const** *string* &amp;right)</tt> | (19) |
 
 Returns a string which is the concatenation of `left` and `right`.
 
-**Changed in 1.6:** Added overloads 10-17 to concatenate individual characters.
+**Changed in 1.6:** Added overloads 12-19 to concatenate individual characters.
 
 **Changed in 1.7:** Added `const char16_t *` and `const char32_t *` overloads.
+
+**Changed in 2.2:** Added `const char8_t *` overloads.
 
 **See also** [operator+=](#operator_pluseq)()
 
@@ -1672,6 +1835,7 @@ Returns a string which is the concatenation of `left` and `right`.
 | <tt>*ST::string* **operator**"" _st(**const wchar_t** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (2) |
 | <tt>*ST::string* **operator**"" _st(**const char16_t** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (3) |
 | <tt>*ST::string* **operator**"" _st(**const char32_t** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (4) |
+| <tt>*ST::string* **operator**"" _st(**const char8_t** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (5) |
 
 User-defined literal operator to convert string literals to ST::string
 objects efficiently.
@@ -1683,7 +1847,10 @@ objects efficiently.
 2. The string literal should be encoded as either UTF-16
    or UTF-32, depending on your platform's wchar_t support.
 3. The string literal should be encoded as UTF-16.
-4. The string literal should be encoded as UTF-32 / UCS-4.
+4. The string literal should be encoded as UTF-32.
+4. The string literal should be encoded as UTF-8.
+
+**Changed in 2.2:** Added `const char8_t *` overload.
 
 **See also** [ST_LITERAL](#ST_LITERAL)(), [from_utf8](#from_utf8)(),
 [from_wchar](#from_wchar)(), [from_utf16](#from_utf16)(), [from_utf32](#from_utf32)()
