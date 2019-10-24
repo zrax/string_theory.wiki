@@ -5,12 +5,6 @@
 #include <string_theory/char_buffer>
 ~~~
 
-## Macros
-
-| Name | Summary |
-|------|---------|
-| [ST_AUTO_SIZE](#ST_AUTO_SIZE) | Special value to indicate that a size should be calculated automatically |
-
 ## Template Parameters
 
 | Type | Description |
@@ -49,6 +43,7 @@
 | [operator=](#operator_eq) | Assignment operator |
 | [operator==<br />operator!=](#operator_cmp) | Comparison operators |
 | [data](#data) | Access the character buffer data |
+| [c_str](#c_str) | Get a C-style pointer to the character buffer data |
 | [size](#size) | Return the number of characters stored in the buffer |
 | [empty<br>~~is_empty~~](#empty) | Determine if the buffer is empty (`size() == 0`) |
 | [operator\[\]](#operator_index) | Direct character access |
@@ -77,6 +72,17 @@
 |------|---------|
 | [struct null_t](#null_t) | Null type for constructing empty objects efficiently |
 | [operator==<br />operator!=](#operator_cmp_nm) | Comparison operator overloads |
+| [operator"" _stbuf](#operator_stbuf) | ST::buffer user-defined literal operator |
+
+## Macros
+
+| Name | Summary |
+|------|---------|
+| [ST_AUTO_SIZE](#ST_AUTO_SIZE) | Special value to indicate that a size should be calculated automatically |
+| [ST_CHAR_LITERAL](#ST_CHAR_LITERAL) | Efficient construction of `ST::char_buffer` literals |
+| [ST_UTF16_LITERAL](#ST_UTF16_LITERAL) | Efficient construction of `ST::utf16_buffer` literals |
+| [ST_UTF32_LITERAL](#ST_UTF32_LITERAL) | Efficient construction of `ST::utf16_buffer` literals |
+| [ST_WCHAR_LITERAL](#ST_WCHAR_LITERAL) | Efficient construction of `ST::wchar_buffer` literals |
 
 ## Details
 
@@ -103,25 +109,6 @@ This means that buffers smaller than the buffer size (currently 15 `char_T`
 code units, plus one for the nul-terminator) will exist purely on the stack
 with no associated heap data.
 
-
-## Macro Documentation
-
-<a name="ST_AUTO_SIZE"></a>
-### ST_AUTO_SIZE
-~~~c++
-#define ST_AUTO_SIZE (static_cast<size_t>(-1))
-~~~
-
-This value is used specially by a variety of string_theory functions to
-indicate that a size should be determined automatically instead of by the
-caller.
-
-For example, when passing arguments to functions that take a C-style
-string, the `ST_AUTO_SIZE` parameter will instruct the function to
-determine the length of the string with `::strlen` or equivalent.  For
-functions that take a range of characters, this may indicate to use the
-remainder of the string after the specified start point rather than the
-requiring the caller to determine the length.
 
 ## Member Documentation
 
@@ -252,6 +239,27 @@ Return an iterator to the beginning of the buffer.
 
 ------
 
+<a name="c_str"></a>
+### ST::buffer::c_str
+
+| Signature |   |
+|-----------|---|
+| <tt>**const** char_T \*c_str() **const** **noexcept**</tt> | (1) |
+| <tt>**const** char_T \*c_str(**const** char_T \*substitute) **const** **noexcept**</tt> | (2) |
+
+Returns a pointer to the stored character data.  This buffer should always
+be nul-terminated, so it's safe to use in functions which require C-style
+string buffers.
+
+For variant #2, If this buffer is empty, the pointer provided in `substitute`
+will be returned instead.
+
+**Since** string_theory 2.3.
+
+**See also** [data](#data)()
+
+------
+
 <a name="create_writable_buffer"></a>
 ### ST::buffer::create_writable_buffer
 
@@ -278,6 +286,8 @@ with the provided accessors.**
 Returns a pointer to the first stored character in the buffer.
 
 **Changed in 2.0**: Added non-const method.
+
+**See also** [c_str](#c_str)()
 
 ------
 
@@ -534,3 +544,102 @@ void bar(const ST::string &s = ST::null);
 2. Returns true if `right` is not empty.
 
 **See also** [operator==](#operator_cmp)(), [operator!=](#operator_cmp)()
+
+------
+
+<a name="operator_stbuf"></a>
+### operator"" _stbuf
+
+| Signature |   |
+|-----------|---|
+| <tt>*ST::char_buffer* **operator**"" _stbuf(**const char** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (1) |
+| <tt>*ST::wchar_buffer* **operator**"" _stbuf(**const wchar_t** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (2) |
+| <tt>*ST::utf16_buffer* **operator**"" _stbuf(**const char16_t** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (3) |
+| <tt>*ST::utf32_buffer* **operator**"" _stbuf(**const char32_t** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (4) |
+| <tt>*ST::char_buffer* **operator**"" _stbuf(**const char8_t** \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (5) |
+
+User-defined literal operator to convert string literals to `ST::buffer<T>`
+objects efficiently.
+
+**Since:** string_theory 2.3.
+
+**See also** [ST_CHAR_LITERAL](#ST_CHAR_LITERAL)(), [ST_UTF16_LITERAL](#ST_UTF16_LITERAL)(),
+[ST_UTF32_LITERAL](#ST_UTF32_LITERAL)(), [ST_WCHAR_LITERAL](#ST_WCHAR_LITERAL)()
+
+------
+
+
+## Macro Documentation
+
+<a name="ST_AUTO_SIZE"></a>
+### ST_AUTO_SIZE
+~~~c++
+#define ST_AUTO_SIZE (static_cast<size_t>(-1))
+~~~
+
+This value is used specially by a variety of string_theory functions to
+indicate that a size should be determined automatically instead of by the
+caller.
+
+For example, when passing arguments to functions that take a C-style
+string, the `ST_AUTO_SIZE` parameter will instruct the function to
+determine the length of the string with `::strlen` or equivalent.  For
+functions that take a range of characters, this may indicate to use the
+remainder of the string after the specified start point rather than the
+requiring the caller to determine the length.
+
+------
+
+<a name="ST_CHAR_LITERAL"></a>
+### ST_CHAR_LITERAL(str)
+~~~c++
+#define ST_CHAR_LITERAL(str)  ...
+~~~
+
+Construct a `ST::char_literal` from static string data in an efficient manner.
+
+**Since** string_theory 2.3.
+
+**See also** [operator"" _stbuf](#operator_stbuf)()
+
+------
+
+<a name="ST_UTF16_LITERAL"></a>
+### ST_UTF16_LITERAL(str)
+~~~c++
+#define ST_UTF16_LITERAL(str)  ...
+~~~
+
+Construct a `ST::utf16_literal` from static string data in an efficient manner.
+
+**Since** string_theory 2.3.
+
+**See also** [operator"" _stbuf](#operator_stbuf)()
+
+------
+
+<a name="ST_UTF32_LITERAL"></a>
+### ST_UTF32_LITERAL(str)
+~~~c++
+#define ST_UTF32_LITERAL(str)  ...
+~~~
+
+Construct a `ST::utf32_literal` from static string data in an efficient manner.
+
+**Since** string_theory 2.3.
+
+**See also** [operator"" _stbuf](#operator_stbuf)()
+
+------
+
+<a name="ST_WCHAR_LITERAL"></a>
+### ST_WCHAR_LITERAL(str)
+~~~c++
+#define ST_WCHAR_LITERAL(str)  ...
+~~~
+
+Construct a `ST::wchar_literal` from static string data in an efficient manner.
+
+**Since** string_theory 2.3.
+
+**See also** [operator"" _stbuf](#operator_stbuf)()
