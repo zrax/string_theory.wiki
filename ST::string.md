@@ -47,6 +47,7 @@
 | [to_utf32](#to_utf32) | Convert a string to UTF-32 |
 | [to_wchar](#to_wchar) | Convert a string to a platform's wchar_t buffer type |
 | [to_latin_1](#to_latin_1) | Convert a string to Latin-1 |
+| [to_buffer](#to_buffer) | Convert a string to an `ST::buffer<T>` |
 | [to_std_string<br />to_std_wstring<br />to_std_u16string<br />to_std_u32string<br />to_std_u8string](#to_std_string) | Get a `std::string` copy of the string data |
 | [to_path](#to_path) | Convert a string to a `std::filesystem::path` object |
 | [view](#view) | Create a `std::string_view` of all or part of this string |
@@ -1413,6 +1414,35 @@ Note that variant #1 has no way of reporting errors.  An empty string will
 return `false`, as will any string which cannot be converted to based on the
 rules described above.  For variant #2, The result of the conversion is
 stored in `result`.
+
+------
+
+<a name="to_buffer"></a>
+### ST::string::to_buffer
+
+| Signature |   |
+|-----------|---|
+| <tt>**void** to_buffer([ST::char_buffer](ST%3A%3Abuffer) &amp;result, **bool** utf8 = **true**, [ST::utf_validation_t](#utf_validation_t) validation = [substitute_invalid](#utf_validation_t)) **const**</tt> | (1) |
+| <tt>**void** to_buffer([ST::wchar_buffer](ST%3A%3Abuffer) &amp;result) **const** | (2) |
+| <tt>**void** to_buffer([ST::utf16_buffer](ST%3A%3Abuffer) &amp;result) **const** | (3) |
+| <tt>**void** to_buffer([ST::utf32_buffer](ST%3A%3Abuffer) &amp;result) **const** | (4) |
+
+Conversion helpers for easier use in templates:
+1. Convert the string content to a `char_buffer`.  If `utf8` is true, the buffer
+   will be a copy of the string's internal UTF-8 buffer; otherwise, it will be
+   converted to Latin-1.
+2. Convert the string content to a `wchar_buffer`.  The string will be encoded
+   as either UTF-16 or UTF-32 depending on your platform's wchar_t support.
+   This is equivalent to `result = to_wchar()`.
+3. Convert the string content to a `ST::utf16_buffer`.  This is equivalent to
+   `result = to_utf16()`.
+4. Convert the string content to a `ST::utf32_buffer`.  This is equivalent to
+   `result = to_utf32()`.
+
+**Since** string_theory 2.4.
+
+**See also** [to_utf8](#to_utf8)(), [to_latin_1](#to_latin_1)(),
+[to_wchar](#to_wchar)(), [to_utf16](#to_utf16)(), [to_utf32](#to_utf32)()
 
 ------
 
