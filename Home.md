@@ -32,6 +32,8 @@
 - [ST::utf32_buffer](ST%3A%3Abuffer#public-types)
 - [ST::wchar_buffer](ST%3A%3Abuffer#public-types)
 - [std::hash](ST%3A%3Astring#hash)
+- [std::logic_error](http://en.cppreference.com/w/cpp/error/logic_error)
+  - [ST::bad_format](ST%3A%3Abad_format)
 - [std::runtime_error](http://en.cppreference.com/w/cpp/error/runtime_error)
   - [ST::unicode_error](ST%3A%3Aunicode_error)
   - [ST::codec_error](ST%3A%3Acodec_error)
