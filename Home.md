@@ -32,7 +32,7 @@
 - [ST::utf32_buffer](ST%3A%3Abuffer#public-types)
 - [ST::wchar_buffer](ST%3A%3Abuffer#public-types)
 - [std::hash](ST%3A%3Astring#hash)
-- [std::logic_error](http://en.cppreference.com/w/cpp/error/logic_error)
+- [std::invalid_argument](http://en.cppreference.com/w/cpp/error/invalid_argument)
   - [ST::bad_format](ST%3A%3Abad_format)
 - [std::runtime_error](http://en.cppreference.com/w/cpp/error/runtime_error)
   - [ST::unicode_error](ST%3A%3Aunicode_error)
