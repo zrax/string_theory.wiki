@@ -563,7 +563,11 @@ void bar(const ST::string &s = ST::null);
 ------
 
 <a name="operator_stbuf"></a>
-### operator"" _stbuf
+### ST::literals::operator"" _stbuf
+
+~~~c++
+using namespace ST::literals;
+~~~
 
 | Signature |   |
 |-----------|---|
@@ -577,6 +581,9 @@ User-defined literal operator to convert string literals to `ST::buffer<T>`
 objects efficiently.
 
 **Since:** string_theory 2.3.
+
+**Changed in 3.0:** Moved these to the `ST::literals` namespace to avoid
+polluting the global namespace.
 
 **See also** [ST_CHAR_LITERAL](#ST_CHAR_LITERAL)(), [ST_UTF16_LITERAL](#ST_UTF16_LITERAL)(),
 [ST_UTF32_LITERAL](#ST_UTF32_LITERAL)(), [ST_WCHAR_LITERAL](#ST_WCHAR_LITERAL)()
