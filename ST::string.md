@@ -484,7 +484,7 @@ the first variant.
 ------
 
 <a name="char_at"></a>
-### ST::string::char_at [deprecated]
+### ST::string::char_at [removed]
 
 | Signature |
 |-----------|
@@ -499,6 +499,8 @@ position is not bounds-checked, so accessing positions outside the range
 [0, [size](#size)()+1] will result in undefined behavior.
 
 **Deprecated in** string_theory 2.0.
+
+**Removed in** string_theory 3.0.
 
 **See also** [at](#at)(), [operator\[\]](#operator_index)()
 
@@ -591,7 +593,9 @@ Returns `true` if this string is empty (i.e. its size is `0`).  Note that even
 for an empty string, the first character pointed to by [c_str](#c_str)() can
 be accessed, and should be the nul character (`'\0'`).
 
-**Changed in 2.0:** Added `empty()` and deprecated `is_empty()`.
+**Changed in 2.0:**  Added `empty()` and deprecated `is_empty()`.
+
+**Changed in 3.0:**  Removed `is_empty()`.
 
 **See also** [size](#size)()
 
