@@ -22,7 +22,7 @@
 ## Type Documentation
 
 <a name="assert_handler_t"></a>
-### ST::assert_handler_t
+### ST::assert_handler_t [removed]
 
 | Definition |
 |------------|
@@ -52,7 +52,7 @@ even unusual and unexpected results.
 ## Function Documentation
 
 <a name="set_assert_handler"></a>
-### ST::set_assert_handler
+### ST::set_assert_handler [removed]
 
 | Signature |
 |-----------|
@@ -77,7 +77,7 @@ and unexpected results.
 ------
 
 <a name="set_default_assert_handler"></a>
-### ST::set_default_assert_handler
+### ST::set_default_assert_handler [removed]
 
 | Signature |
 |-----------|
