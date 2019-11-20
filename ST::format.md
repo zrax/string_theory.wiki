@@ -46,3 +46,29 @@ formatting and data.  This function assumes Latin-1 data, which means that
 no validation is done on the input.
 
 **Changed in 3.0:**  The arguments in `args` are now forwarded to reduce copying.
+
+------
+
+<a name="operator_stfmt"></a>
+### ST::literals::operator"" _stfmt
+
+~~~c++
+using namespace ST::literals;
+~~~
+
+| Signature |
+|-----------|
+| <tt>*opaque-type* **operator**"" _stfmt(**const char** \*fmt_str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> |
+
+User-defined literal operator to invoke `ST::format` on a literal string.
+The returned object is opaque, but provides an `operator()` overload to
+conveniently invoke `ST::format`.
+
+~~~c++
+auto str = "The answer is {}"_stfmt(42);
+
+// Equivalent to:
+auto str = ST::format("The answer is {}", 42);
+~~~
+
+**Since:** string_theory 3.0.
