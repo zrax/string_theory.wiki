@@ -19,8 +19,8 @@
 ### ST::format
 | Signature |   |
 |-----------|---|
-| <tt>**template** &lt;**typename**... args_T&gt;</tt><br /><tt>[ST::string](ST%3A%3Astring) ST::format(**const char** \*fmt_str, args_T ...args) | (1) |
-| <tt>**template** &lt;**typename**... args_T&gt;</tt><br /><tt>[ST::string](ST%3A%3Astring) ST::format([ST::utf_validation_t](ST%3A%3Astring#utf_validation_t) validation, **const char** \*fmt_str, args_T ...args)</tt> | (2) |
+| ~~<tt>**template** &lt;**typename**... args_T&gt;</tt><br /><tt>[ST::string](ST%3A%3Astring) ST::format(**const char** \*fmt_str, args_T ...args)~~<br /><tt>**template** &lt;**typename**... args_T&gt;</tt><br /><tt>[ST::string](ST%3A%3Astring) ST::format(**const char** \*fmt_str, args_T &&...args) | (1) |
+| ~~<tt>**template** &lt;**typename**... args_T&gt;</tt><br /><tt>[ST::string](ST%3A%3Astring) ST::format([ST::utf_validation_t](ST%3A%3Astring#utf_validation_t) validation, **const char** \*fmt_str, args_T ...args)</tt>~~<br /><tt>**template** &lt;**typename**... args_T&gt;</tt><br /><tt>[ST::string](ST%3A%3Astring) ST::format([ST::utf_validation_t](ST%3A%3Astring#utf_validation_t) validation, **const char** \*fmt_str, args_T &&...args)</tt> | (2) |
 
 Creates a formatted [ST::string](ST%3A%3Astring) object with the specified
 formatting and data.
@@ -31,14 +31,18 @@ formatting and data.
 2. This function assumes UTF-8 and uses the `validation` parameter to control
    how the resulting string data is validated.
 
+**Changed in 3.0:**  The arguments in `args` are now forwarded to reduce copying.
+
 ------
 
 <a name="format_latin_1"></a>
 ### ST::format_latin_1
 | Signature |
 |-----------|
-| <tt>**template** &lt;**typename**... args_T&gt;</tt><br /><tt>[ST::string](ST%3A%3Astring) ST::format_latin_1(**const char** \*fmt_str, args_T ...args)</tt> |
+| ~~<tt>**template** &lt;**typename**... args_T&gt;</tt><br /><tt>[ST::string](ST%3A%3Astring) ST::format_latin_1(**const char** \*fmt_str, args_T ...args)</tt>~~<br /><tt>**template** &lt;**typename**... args_T&gt;</tt><br /><tt>[ST::string](ST%3A%3Astring) ST::format_latin_1(**const char** \*fmt_str, args_T &&...args)</tt> |
 
 Creates a formatted [ST::string](ST%3A%3Astring) object with the specified
 formatting and data.  This function assumes Latin-1 data, which means that
 no validation is done on the input.
+
+**Changed in 3.0:**  The arguments in `args` are now forwarded to reduce copying.
