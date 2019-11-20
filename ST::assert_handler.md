@@ -9,14 +9,14 @@
 
 | Type | Definition |
 |------|------------|
-| [ST::assert_handler_t](#assert_handler_t) | Callback object for handling asserts with custom behavior |
+| ~~[ST::assert_handler_t](#assert_handler_t)~~ | Callback object for handling asserts with custom behavior |
 
 ## Public Functions
 
 | Name | Summary |
 |------|---------|
-| [ST::set_assert_handler](#set_assert_handler) | Set a custom assert handler for assertion failures |
-| [ST::set_default_assert_handler](#set_default_assert_handler) | Reset the default assert handler for assertion failures |
+| ~~[ST::set_assert_handler](#set_assert_handler)~~ | Set a custom assert handler for assertion failures |
+| ~~[ST::set_default_assert_handler](#set_default_assert_handler)~~ | Reset the default assert handler for assertion failures |
 
 
 ## Type Documentation
@@ -26,7 +26,7 @@
 
 | Definition |
 |------------|
-| <tt>**typedef** [std::function](http://en.cppreference.com/w/cpp/utility/functional/function)&lt;**void** (**const char** \*condition_str, **const char** \*filename, **int** line, **const char** \*message)&gt; ST::assert_handler_t</tt> |
+| ~~<tt>**typedef** [std::function](http://en.cppreference.com/w/cpp/utility/functional/function)&lt;**void** (**const char** \*condition_str, **const char** \*filename, **int** line, **const char** \*message)&gt; ST::assert_handler_t</tt>~~ |
 
 C++ function object to be called when the string_theory assert handler is
 called for a failed assertion.  This may either hold a function pointer or
@@ -43,6 +43,8 @@ is not strictly necessary, failing to do so may cause parts of string_theory
 to execute with undefined behavior, potentially leading to other crashes or
 even unusual and unexpected results.
 
+**Removed in** String Theory 3.0.
+
 **See also** [ST::set_assert_handler](#set_assert_handler)()
 
 ------
@@ -54,7 +56,7 @@ even unusual and unexpected results.
 
 | Signature |
 |-----------|
-| <tt>**void** ST::set_assert_handler([assert_handler_t](#assert_handler_t) handler) **noexcept**</tt> |
+| ~~<tt>**void** ST::set_assert_handler([assert_handler_t](#assert_handler_t) handler) **noexcept**</tt>~~ |
 
 Sets the assert handler to `handler`.  This function will be called whenever a
 string_theory assertion fails for any reason.
@@ -68,6 +70,8 @@ it is not recommended as doing so may cause parts of string_theory to execute
 with undefined behavior, potentially leading to other crashes or even unusual
 and unexpected results.
 
+**Removed in** String Theory 3.0.
+
 **See also** [ST::assert_handler_t](#assert_handler_t)
 
 ------
@@ -77,8 +81,10 @@ and unexpected results.
 
 | Signature |
 |-----------|
-| <tt>**void** ST::set_default_assert_handler() **noexcept**</tt> |
+| ~~<tt>**void** ST::set_default_assert_handler() **noexcept**</tt>~~ |
 
 Reset the string_theory assert handler back to its default implementation.
 The default implementation simply writes the filename, line number, and
 message text to stderr, and then calls `abort()`.
+
+**Removed in** String Theory 3.0.
