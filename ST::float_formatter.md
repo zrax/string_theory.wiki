@@ -46,6 +46,8 @@ Constructs an empty float_formatter.
 
 **Since** string_theory 3.0.
 
+------
+
 <a name="format"></a>
 ### ST::float_formatter::format
 
@@ -60,6 +62,8 @@ The only supported format characters are `e`, `f`, `g`, `E`, `F`, and `G`,
 which have the same meaning as in [snprintf](https://en.cppreference.com/w/cpp/io/c/fprintf)().
 
 **Since** string_theory 3.0.
+
+------
 
 <a name="size"></a>
 ### ST::float_formatter::size
@@ -77,6 +81,8 @@ has been called) is undefined behavior.
 **Since** string_theory 3.0.
 
 **See also** [text](#text)()
+
+------
 
 <a name="text"></a>
 ### ST::float_formatter::text
