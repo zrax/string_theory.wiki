@@ -48,7 +48,7 @@
 | <tt>[ST::string](ST%3A%3Astring) ST::hex_encode(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;data)</tt> | (2) |
 
 1. Encode the first `size` bytes of `data` to a lower-case hexadecimal string
-   representation.  If `size` is `0`, data may be NULL; otherwise, `data` must
-   be non-NULL.
+   representation.  If `size` is `0`, `data` may be NULL; otherwise, `data`
+   must be non-NULL.
 2. Encode all data stored in `data` to a lower-case hexadecimal string
    representation.
