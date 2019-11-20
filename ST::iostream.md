@@ -21,11 +21,13 @@
 
 | Signature |
 |-----------|
-| <tt>**template** &lt;**class** char_T, **class** traits_T, **typename**... args_T&gt;</tt><br /><tt>**void** ST::writef([std::basic_ostream](http://en.cppreference.com/w/cpp/io/basic_ostream)&lt;char_T, traits_T&gt; &amp;stream, **const char** \*fmt_str, args_T ...args)</tt> |
+| ~~<tt>**template** &lt;**class** char_T, **class** traits_T, **typename**... args_T&gt;</tt><br /><tt>**void** ST::writef([std::basic_ostream](http://en.cppreference.com/w/cpp/io/basic_ostream)&lt;char_T, traits_T&gt; &amp;stream, **const char** \*fmt_str, args_T ...args)</tt>~~<br /><tt>**template** &lt;**class** char_T, **class** traits_T, **typename**... args_T&gt;</tt><br /><tt>**void** ST::writef([std::basic_ostream](http://en.cppreference.com/w/cpp/io/basic_ostream)&lt;char_T, traits_T&gt; &amp;stream, **const char** \*fmt_str, args_T &&...args)</tt> |
 
 Writes formatted text to the stream using string_theory formatters.
 
 **Since** string_theory 2.0.
+
+**Changed in 3.0:**  The arguments in `args` are now forwarded to reduce copying.
 
 ------
 
