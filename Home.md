@@ -66,3 +66,4 @@
 - [operator&lt;&lt; (std::ostream)](ST%3A%3Aiostream#operator_shl)
 - [operator&gt;&gt; (std::istream)](ST%3A%3Aiostream#operator_shr)
 - [operator"" _st](ST%3A%3Astring#operator_st)
+- [operator"" _stbuf](ST%3A%3Abuffer#operator_stbuf)
