@@ -176,8 +176,7 @@ exception will be thrown.
 | Signature |   |
 |-----------|---|
 | <tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (1) |
-| ~~<tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size, **int** fill)</tt>~~ | (2) |
-| <tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size, [char_T](#template-parameters) fill)</tt> | (2) |
+| ~~<tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size, **int** fill)</tt>~~<br /><tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size, [char_T](#template-parameters) fill)</tt> | (2) |
 
 1. Allocate (uninitialized) storage for `size` `char_T` characters, plus one
    space for the terminating nul character.
