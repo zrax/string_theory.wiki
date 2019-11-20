@@ -122,6 +122,7 @@ with no associated heap data.
 | <tt>buffer(**const** *buffer*&lt;char_T&gt; &amp;copy)</tt> | (3) |
 | <tt>buffer(*buffer*&lt;char_T&gt; &amp;&amp;move) **noexcept**</tt> | (4) |
 | <tt>buffer(**const** char_T \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (5) |
+| <tt>buffer([size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [char_T](#template-parameters) fill)</tt> | (6) |
 
 1. Default constructor for character buffers.  Creates an empty buffer.
 2. Shortcut constructor for empty character buffers.  This is equivalent to the
@@ -131,6 +132,11 @@ with no associated heap data.
 5. Creates a new buffer with a copy of the first `size` characters pointed to by
    `data`.  This will make a *copy* of the data buffer, so the original is safe
    to delete or modify after the object is constructed.
+6. Create a buffer of size `count` and pre-fill it with the specified `fill`
+   character.
+
+**Changed in 3.0:**  Added overload #6 to construct a buffer with a fill
+character.
 
 **See also** [operator=](#operator_eq)()
 
@@ -170,10 +176,12 @@ exception will be thrown.
 | Signature |   |
 |-----------|---|
 | <tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (1) |
-| <tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size, **int** fill)</tt> | (2) |
+| ~~<tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size, **int** fill)</tt>~~ | (2) |
+| <tt>**void** allocate([size_t](http://en.cppreference.com/w/cpp/types/size_t) size, [char_T](#template-parameters) fill)</tt> | (2) |
 
-1. Allocate (uninitialized) storage for `size` + 1 `char_T` characters.
-2. Allocate storage for `size` + 1 `char_T` characters and initialize it with
+1. Allocate (uninitialized) storage for `size` `char_T` characters, plus one
+   space for the terminating nul character.
+2. Allocate storage for `size` `char_T` characters and initialize it with
    the specified `fill` character.
 
 This method will allocate a new storage buffer within the `ST::buffer` object,
@@ -204,6 +212,9 @@ ST::string read_string(FILE *stream)
 ~~~
 
 **Since** string_theory 2.0.
+
+**Changed in 3.0:**  Change type of `fill` parameter in overload #2 to
+[char_T](#template-parameters).
 
 ------
 
