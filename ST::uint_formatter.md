@@ -23,8 +23,9 @@
 ## Details
 
 `ST::uint_formatter` is a helper class for fast conversion of unsigned
-integer values to 7-bit ASCII text.  It is used internally by `ST::string`
-and `ST::format` to provide the textual representation of integers.
+integer values to 7-bit ASCII text.  It is used internally by
+[ST::string](ST%3A%3Astring) and [ST::format](ST%3A%3Aformat) to provide
+the textual representation of integers.
 
 Note that `ST::uint_formatter` does not support signed integers.  In order
 to format a signed integer, one should format the absolute value of the input
