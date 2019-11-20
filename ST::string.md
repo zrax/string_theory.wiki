@@ -1166,8 +1166,8 @@ Return a reverse iterator to the reverse-end of the buffer.
 | <tt>*string* replace(**const char** \*from, **const char** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (1) |
 | <tt>*string* replace(**const** *string* &amp;from, **const char** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (2) |
 | <tt>*string* replace(**const char** \*from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (3) |
-| <tt>*string* replace(**const** *string* &amp;from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (4) |
-| ~~<tt>*string* replace(**const** *string* &amp;from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt>~~ | (5) |
+| ~~<tt>*string* replace(**const** *string* &amp;from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt>~~ | (4) |
+| <tt>*string* replace(**const** *string* &amp;from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (5) |
 | <tt>*string* replace(**const char8_t** \*from, **const char8_t** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (6) |
 | <tt>*string* replace(**const** *string* &amp;from, **const char8_t** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (7) |
 | <tt>*string* replace(**const char8_t** \*from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (8) |
@@ -1177,7 +1177,7 @@ the string in `to`.
 
 **Changed in 2.2:** Added `const char8_t *` overloads.
 
-**Changed in 3.0:** Added overload #4 and deprecated #5.
+**Changed in 3.0:** Added overload #5 and deprecated #4.
 
 ------
 
