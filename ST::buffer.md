@@ -261,7 +261,7 @@ will be returned instead.
 ------
 
 <a name="create_writable_buffer"></a>
-### ST::buffer::create_writable_buffer
+### ST::buffer::create_writable_buffer [removed]
 
 | Signature |
 |-----------|
@@ -305,9 +305,9 @@ Returns true if this buffer is empty (has no characters).  Note that even
 for an empty buffer, the first character pointed to by [data](#data)() can
 be accessed, and should be the nul character (`'\0'`).
 
-**Changed in 2.0**:  Added `empty()` and deprecated `is_empty()`.
+**Changed in 2.0:**  Added `empty()` and deprecated `is_empty()`.
 
-**Changed in 3.0**:  Removed `is_empty()`.
+**Changed in 3.0:**  Removed `is_empty()`.
 
 **See also** [size](#size)()
 
