@@ -265,7 +265,7 @@ will be returned instead.
 
 | Signature |
 |-----------|
-| <tt>char_T \*create_writable_buffer([size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> |
+| ~~<tt>char_T \*create_writable_buffer([size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt>~~ |
 
 **NOTE: This method is deprecated in 2.0 and should not be used in new code.
 Instead, use [allocate](#allocate)() and directly fill in the buffer
