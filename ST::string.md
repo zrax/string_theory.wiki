@@ -180,10 +180,6 @@ char *bad_input = "...";
 // the conversion encounters any sequences it can't decode.
 ST::string str1(bad_input, ST_AUTO_SIZE, ST::check_validity);
 
-// This will call ST_ASSERT() with a message about what was wrong if
-// the conversion encounters any sequences it can't decode.
-ST::string str2(bad_input, ST_AUTO_SIZE, ST::assert_validity);
-
 // This will replace any character sequences it can't decode with the Unicode
 // substitute character (U+FFFD).
 ST::string str3(bad_input, ST_AUTO_SIZE, ST::substitute_invalid);
@@ -226,8 +222,7 @@ enum utf_validation_t
 {
     assume_valid,
     substitute_invalid,
-    check_validity,
-    assert_validity
+    check_validity
 };
 ~~~
 
@@ -242,8 +237,10 @@ operations.
 - **check_validity:** Throw a [ST::unicode_error](ST%3A%3Aunicode_error)
   exception if any invalid sequences are encountered in the source data.  This
   is the default for most conversions.
-- **assert_validity:** Call the string_theory assert handler if any invalid
-  sequences are encountered in the source data.
+- ~~**assert_validity:** Call the string_theory assert handler if any invalid
+  sequences are encountered in the source data.~~
+
+**Changed in 3.0:**  Removed `assert_validity`.
 
 ------
 
