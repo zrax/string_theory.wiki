@@ -273,6 +273,8 @@ the provided accessors.
 
 **Deprecated in** string_theory 2.0.
 
+**Removed in** string_theory 3.0.
+
 ------
 
 <a name="data"></a>
@@ -297,13 +299,15 @@ Returns a pointer to the first stored character in the buffer.
 | Signature |   |
 |-----------|---|
 | <tt>**bool** empty() **const** **noexcept**</tt> | (1) |
-| <tt>**bool** is_empty() **const** **noexcept**</tt> | (2) |
+| ~~<tt>**bool** is_empty() **const** **noexcept**</tt>~~ | (2) |
 
 Returns true if this buffer is empty (has no characters).  Note that even
 for an empty buffer, the first character pointed to by [data](#data)() can
 be accessed, and should be the nul character (`'\0'`).
 
 **Changed in 2.0**:  Added `empty()` and deprecated `is_empty()`.
+
+**Changed in 3.0**:  Removed `is_empty()`.
 
 **See also** [size](#size)()
 
