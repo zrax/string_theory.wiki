@@ -48,7 +48,7 @@ example on the Getting Started guide.
 
 | Signature |
 |-----------|
-| <tt>format_writer(**const char** \*format) **noexcept**</tt> |
+| <tt>format_writer(**const char** \*format)</tt> |
 
 Constructs the format_writer with the specified format string.  This will
 start the formatter at the beginning of `format`, but will not yet write
