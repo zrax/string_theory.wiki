@@ -152,8 +152,8 @@ Destroys the buffer, freeing any associated memory.
 
 | Signature |   |
 |-----------|---|
-| <tt>char_T &amp;at([size_t](http://en.cppreference.com/w/cpp/types/size_t) index)</tt> | (1) |
-| <tt>**const** char_T &amp;at([size_t](http://en.cppreference.com/w/cpp/types/size_t) index) **const**</tt> | (2) |
+| <tt>[char_T](#template-parameters) &amp;at([size_t](http://en.cppreference.com/w/cpp/types/size_t) index)</tt> | (1) |
+| <tt>**const** [char_T](#template-parameters) &amp;at([size_t](http://en.cppreference.com/w/cpp/types/size_t) index) **const**</tt> | (2) |
 
 Returns a reference to the character at position `index` with bounds checking.
 If the provided `index` is &gt;= the buffer's `size()`, a
@@ -212,8 +212,8 @@ ST::string read_string(FILE *stream)
 
 | Signature |   |
 |-----------|---|
-| <tt>char_T &amp;back() **noexcept**</tt> | (1) |
-| <tt>**const** char_T &amp;back() **const** **noexcept**</tt> | (2) |
+| <tt>[char_T](#template-parameters) &amp;back() **noexcept**</tt> | (1) |
+| <tt>**const** [char_T](#template-parameters) &amp;back() **const** **noexcept**</tt> | (2) |
 
 Returns a reference to the last character in the buffer.  If the buffer is
 empty, this will be a reference to the terminating nul character.
@@ -244,8 +244,8 @@ Return an iterator to the beginning of the buffer.
 
 | Signature |   |
 |-----------|---|
-| <tt>**const** char_T \*c_str() **const** **noexcept**</tt> | (1) |
-| <tt>**const** char_T \*c_str(**const** char_T \*substitute) **const** **noexcept**</tt> | (2) |
+| <tt>**const** [char_T](#template-parameters) \*c_str() **const** **noexcept**</tt> | (1) |
+| <tt>**const** [char_T](#template-parameters) \*c_str(**const** [char_T](#template-parameters) \*substitute) **const** **noexcept**</tt> | (2) |
 
 Returns a pointer to the stored character data.  This buffer should always
 be nul-terminated, so it's safe to use in functions which require C-style
@@ -265,11 +265,11 @@ will be returned instead.
 
 | Signature |
 |-----------|
-| ~~<tt>char_T \*create_writable_buffer([size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt>~~ |
+| ~~<tt>[char_T](#template-parameters) \*create_writable_buffer([size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt>~~ |
 
-**NOTE: This method is deprecated in 2.0 and should not be used in new code.
-Instead, use [allocate](#allocate)() and directly fill in the buffer
-with the provided accessors.**
+**NOTE:** This method is deprecated in 2.0 and should not be used in new code.
+Instead, use [allocate](#allocate)() and directly fill in the buffer with
+the provided accessors.
 
 **Deprecated in** string_theory 2.0.
 
@@ -280,8 +280,8 @@ with the provided accessors.**
 
 | Signature |   |
 |-----------|---|
-| <tt>char_T \*data() **noexcept**</tt> | (1) |
-| <tt>**const** char_T \*data() **const** **noexcept**</tt> | (2) |
+| <tt>[char_T](#template-parameters) \*data() **noexcept**</tt> | (1) |
+| <tt>**const** [char_T](#template-parameters) \*data() **const** **noexcept**</tt> | (2) |
 
 Returns a pointer to the first stored character in the buffer.
 
@@ -331,8 +331,8 @@ Return an iterator to the end of the buffer.
 
 | Signature |   |
 |-----------|---|
-| <tt>char_T &amp;front() **noexcept**</tt> | (1) |
-| <tt>**const** char_T &amp;front() **const** **noexcept**</tt> | (2) |
+| <tt>[char_T](#template-parameters) &amp;front() **noexcept**</tt> | (1) |
+| <tt>**const** [char_T](#template-parameters) &amp;front() **const** **noexcept**</tt> | (2) |
 
 Returns a reference to the first character in the buffer.  If the buffer is
 empty, this will be a reference to the terminating nul character.
@@ -346,9 +346,9 @@ empty, this will be a reference to the terminating nul character.
 
 | Signature |   |
 |-----------|---|
-| <tt>*buffer*&lt;char_T&gt; &amp;**operator**=(**const** [null_t](#null_t) &amp;) **noexcept**</tt> | (1) |
-| <tt>*buffer*&lt;char_T&gt; &amp;**operator**=(**const** *buffer*&lt;char_T&gt; &amp;copy)</tt> | (2) |
-| <tt>*buffer*&lt;char_T&gt; &amp;**operator**=(*buffer*&lt;char_T&gt; &amp;&amp;) **noexcept**</tt> | (3) |
+| <tt>*buffer*&lt;[char_T](#template-parameters)&gt; &amp;**operator**=(**const** [null_t](#null_t) &amp;) **noexcept**</tt> | (1) |
+| <tt>*buffer*&lt;[char_T](#template-parameters)&gt; &amp;**operator**=(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;copy)</tt> | (2) |
+| <tt>*buffer*&lt;[char_T](#template-parameters)&gt; &amp;**operator**=(*buffer*&lt;[char_T](#template-parameters)&gt; &amp;&amp;) **noexcept**</tt> | (3) |
 
 1. Assigns an empty buffer to this object.  Equivalent to:
    ~~~c++
@@ -368,9 +368,9 @@ empty, this will be a reference to the terminating nul character.
 | Signature |   |
 |-----------|---|
 | <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (1) |
-| <tt>**bool** **operator**==(**const** *buffer*&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (2) |
+| <tt>**bool** **operator**==(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;other) **const** **noexcept**</tt> | (2) |
 | <tt>**bool** ST::buffer::**operator**!=(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (3) |
-| <tt>**bool** ST::buffer::**operator**!=(**const** *ST::buffer*&lt;char_T&gt; &amp;other) **const** **noexcept**</tt> | (4) |
+| <tt>**bool** ST::buffer::**operator**!=(**const** *ST::buffer*&lt;[char_T](#template-parameters)&gt; &amp;other) **const** **noexcept**</tt> | (4) |
 
 1. Returns true if this buffer is empty.
 2. Returns true if the contents of this buffer are identical to the contents of
@@ -388,8 +388,8 @@ empty, this will be a reference to the terminating nul character.
 
 | Signature |   |
 |-----------|---|
-| <tt>char_T &amp;**operator**\[\]([size_t](http://en.cppreference.com/w/cpp/types/size_t) index) **noexcept**</tt> | (1) |
-| <tt>**const** char_T &amp;**operator**\[\]([size_t](http://en.cppreference.com/w/cpp/types/size_t) index) **const** **noexcept**</tt> | (2) |
+| <tt>[char_T](#template-parameters) &amp;**operator**\[\]([size_t](http://en.cppreference.com/w/cpp/types/size_t) index) **noexcept**</tt> | (1) |
+| <tt>**const** [char_T](#template-parameters) &amp;**operator**\[\]([size_t](http://en.cppreference.com/w/cpp/types/size_t) index) **const** **noexcept**</tt> | (2) |
 
 Returns a reference to the character at position `index` with NO bounds checking.
 
@@ -398,11 +398,11 @@ Returns a reference to the character at position `index` with NO bounds checking
 ------
 
 <a name="operator_string_view"></a>
-### ST::buffer::operator std::basic_string_view<char_T>
+### ST::buffer::operator std::basic_string_view&lt;char_T&gt;
 
 | Signature |
 |-----------|
-| <tt>**operator** [std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;char_T&gt;() **const**</tt> |
+| <tt>**operator** [std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;[char_T](#template-parameters)&gt;() **const**</tt> |
 
 This operator overload allows implicit conversion of a `ST::buffer` to a
 [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) into
@@ -463,7 +463,7 @@ including the terminating nul (`'\0'`) character.
 
 | Signature |
 |-----------|
-| <tt>**static** [size_t](http://en.cppreference.com/w/cpp/types/size_t) strlen(**const** char_T \*buffer)</tt> |
+| <tt>**static** [size_t](http://en.cppreference.com/w/cpp/types/size_t) strlen(**const** [char_T](#template-parameters) \*buffer)</tt> |
 
 Returns the number of characters up to but not including the first
 nul-terminator pointed to by `buffer`.  This is equivalent to the C standard
@@ -476,7 +476,7 @@ function `strlen()`, except that it works on arbitrary character types.
 
 | Signature |
 |-----------|
-| <tt>[std::basic_string](http://en.cppreference.com/w/cpp/string/basic_string)&lt;char_T&gt; to_std_string() **const**</tt> |
+| <tt>[std::basic_string](http://en.cppreference.com/w/cpp/string/basic_string)&lt;[char_T](#template-parameters)&gt; to_std_string() **const**</tt> |
 
 Convert this buffer to a [std::basic_string](http://en.cppreference.com/w/cpp/string/basic_string)
 type compatible with the buffer's `char_T` character type.  Note that this
@@ -492,7 +492,7 @@ the buffer data.
 
 | Signature |
 |-----------|
-| <tt>[std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;char_T&gt; view([size_t](http://en.cppreference.com/w/cpp/types/size_t) start = 0, [size_t](http://en.cppreference.com/w/cpp/types/size_t) length = [ST_AUTO_SIZE](#ST_AUTO_SIZE)) **const**</tt> |
+| <tt>[std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;[char_T](#template-parameters)&gt; view([size_t](http://en.cppreference.com/w/cpp/types/size_t) start = 0, [size_t](http://en.cppreference.com/w/cpp/types/size_t) length = [ST_AUTO_SIZE](#ST_AUTO_SIZE)) **const**</tt> |
 
 Return a [std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)
 into the buffer's character data.
@@ -537,8 +537,8 @@ void bar(const ST::string &s = ST::null);
 
 | Signature |   |
 |-----------|---|
-| <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> | (1) |
-| <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;char_T&gt; &amp;right) **noexcept**</tt> | (2) |
+| <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;[char_T](#template-parameters)&gt; &amp;right) **noexcept**</tt> | (1) |
+| <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;[char_T](#template-parameters)&gt; &amp;right) **noexcept**</tt> | (2) |
 
 1. Returns true if `right` is empty.
 2. Returns true if `right` is not empty.
