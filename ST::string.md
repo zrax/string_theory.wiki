@@ -1861,7 +1861,11 @@ Returns a string which is the concatenation of `left` and `right`.
 ------
 
 <a name="operator_st"></a>
-### operator"" _st
+### ST::literals::operator"" _st
+
+~~~c++
+using namespace ST::literals;
+~~~
 
 | Signature |   |
 |-----------|---|
@@ -1885,6 +1889,9 @@ objects efficiently.
 4. The string literal should be encoded as UTF-8.
 
 **Changed in 2.2:** Added `const char8_t *` overload.
+
+**Changed in 3.0:** Moved these to the `ST::literals` namespace to avoid
+polluting the global namespace.
 
 **See also** [ST_LITERAL](#ST_LITERAL)(), [from_utf8](#from_utf8)(),
 [from_wchar](#from_wchar)(), [from_utf16](#from_utf16)(), [from_utf32](#from_utf32)()
