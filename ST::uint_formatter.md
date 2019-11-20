@@ -67,6 +67,8 @@ Constructs an empty uint_formatter.
 
 **Since** string_theory 3.0.
 
+------
+
 <a name="format"></a>
 ### ST::uint_formatter::format
 
@@ -87,6 +89,8 @@ and will produce undefined behavior.
 
 **Since** string_theory 3.0.
 
+------
+
 <a name="size"></a>
 ### ST::uint_formatter::size
 
@@ -103,6 +107,8 @@ has been called) is undefined behavior.
 **Since** string_theory 3.0.
 
 **See also** [text](#text)()
+
+------
 
 <a name="text"></a>
 ### ST::uint_formatter::text
