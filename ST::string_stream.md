@@ -217,7 +217,8 @@ Returns the size of the data currently stored in the stream, in bytes.
 
 | Signature |
 |-----------|
-| <tt>[ST::string](ST%3A%3Astring) to_string(**bool** utf8_encoded = **true**, [ST::utf_validation_t](ST%3A%3Astring#utf_validation_t) validation = [ST::assert_validity](ST%3A%3Astring#utf_validation_t)) **const**</tt> |
+| ~~<tt>[ST::string](ST%3A%3Astring) to_string(**bool** utf8_encoded = **true**, [ST::utf_validation_t](ST%3A%3Astring#utf_validation_t) validation = [ST::assert_validity](ST%3A%3Astring#utf_validation_t)) **const**</tt>~~ |
+| <tt>[ST::string](ST%3A%3Astring) to_string(**bool** utf8_encoded = **true**, [ST::utf_validation_t](ST%3A%3Astring#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Astring#ST_DEFAULT_VALIDATION)) **const**</tt> |
 
 Construct an [ST::string](ST%3A%3Astring) object from the string data.  This will
 return a copy of the data in the string (properly nul-terminated), so you can
@@ -228,6 +229,9 @@ If `utf8_encoded` is `true`, the data in the stream is converted with
 `validation`.  If `false`, the data is converted as Latin-1 with
 [ST::string::from_latin_1](ST%3A%3Astring#from_latin_1), and `validation` is
 ignored.
+
+**Changed in 3.0:** The default value for the `validation` parameter is
+changed to `ST_DEFAULT_VALIDATION`
 
 **See also** [raw_buffer](#raw_buffer)()
 
