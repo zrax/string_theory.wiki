@@ -51,7 +51,7 @@
 | [to_std_string<br />to_std_wstring<br />to_std_u16string<br />to_std_u32string<br />to_std_u8string](#to_std_string) | Get a `std::string` copy of the string data |
 | [to_path](#to_path) | Convert a string to a `std::filesystem::path` object |
 | [view](#view) | Create a `std::string_view` of all or part of this string |
-| [operator std::string_view](#operator_string_view) | Implicit cast to `std::string_view` of this string |
+| [~~operator std::string_view~~](#operator_string_view) | Implicit cast to `std::string_view` of this string |
 | [size](#size) | Return the number of UTF-8 bytes contained in the string |
 | [empty<br />~~is_empty~~](#empty) | Return whether the string is empty |
 | [to_int<br />to_uint](#to_int) | Convert a string to an integer |
@@ -1112,17 +1112,19 @@ terminating nul character will result in undefined behavior.
 ------
 
 <a name="operator_string_view"></a>
-### ST::string::operator std::string_view
+### ST::string::operator std::string_view [removed]
 
 | Signature |
 |-----------|
-| <tt>**operator** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)() **const**</tt> |
+| ~~<tt>**operator** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)() **const**</tt>~~ |
 
 This operator overload allows implicit conversion of an `ST::string` to a
 [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)
 into the entire contents of the string.
 
 **Since** string_theory 2.0.
+
+**Removed in** string_theory 3.0.
 
 ------
 
