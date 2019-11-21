@@ -101,7 +101,7 @@ For an example of creating and using custom formatters, see the
 ### ST_DECL_FORMAT_TYPE [deprecated]
 ~~~c++
 #define ST_DECL_FORMAT_TYPE(type_T) \
-    void format_type(const ST::format_spec &, ST::formwat_writer &, type_T)
+    void format_type(const ST::format_spec &, ST::format_writer &, type_T)
 ~~~
 
 **Note:** This is deprecated as of string_theory 3.0 and should not be used
