@@ -4,6 +4,8 @@
 - [Building string_theory](Getting-Started#building-string_theory)
 - [Using string_theory in your project](Getting-Started#using-string_theory-in-your-project)
 - [Format string reference](Format-String-Reference)
+- [Built-in formatters](ST%3A%3Aformatter#details)
+- [Defining custom formatters](ST%3A%3Aformatter#defining-custom-formatters)
 - [Examples](Getting-Started#examples)
 
 ## API Reference
@@ -74,7 +76,3 @@
 - [operator"" _st](ST%3A%3Astring#operator_st)
 - [operator"" _stbuf](ST%3A%3Abuffer#operator_stbuf)
 - [operator"" _stfmt](ST%3A%3Aformat#operator_stfmt)
-
-### Other Topics
-- [Built-in formatters](ST%3A%3Aformatter#details)
-- [Defining custom formatters](ST%3A%3Aformatter#defining-custom-formatters)
