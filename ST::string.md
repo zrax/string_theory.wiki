@@ -887,8 +887,8 @@ Construct a string from a filesystem path, using the system's default encoding.
 
 | Signature |   |
 |-----------|---|
-| <tt>**static** *string* from_wchar(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validatoin_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (1) |
-| <tt>**static** *string* from_wchar(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;wstr, [ST::utf_validation_t](#utf_validatoin_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (2) |
+| <tt>**static** *string* from_wchar(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (1) |
+| <tt>**static** *string* from_wchar(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;wstr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (2) |
 
 1. Construct a string from the first `size` wide characters of the wide string
    data in `wstr`.  If `size` is `ST_AUTO_SIZE`, the length of the input will be
@@ -1512,12 +1512,16 @@ will get partially converted, up to the first invalid character.  For variants
 <a name="to_latin_1"></a>
 ### ST::string::to_latin_1
 
-| Signature |
-|-----------|
-| <tt>[ST::char_buffer](ST%3A%3Abuffer) to_latin_1([ST::utf_validation_t](#utf_validation_t) validation = [substitute_invalid](#utf_validation_t)) **const**</tt> |
+| Signature |   |
+|-----------|---|
+| ~~<tt>[ST::char_buffer](ST%3A%3Abuffer) to_latin_1([ST::utf_validation_t](#utf_validation_t) validation) **const**</tt>~~ | (1) |
+| <tt>[ST::char_buffer](ST%3A%3Abuffer) to_latin_1(**bool** substitute_out_of_range = **true**) **const**</tt> | (2) |
 
 Convert the string content to Latin-1 / ISO-8859-1.  Any characters outside
 of the Latin-1 range will be handled according to `validation`.
+
+**Changed in 3.0:**  Deprecated the overload taking `utf_validation_t`
+and added the **bool** overload as a replacement.
 
 ------
 
@@ -1538,38 +1542,46 @@ to lower-case.
 
 | Signature |   |
 |-----------|---|
-| <tt>[std::string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_string(**bool** utf8 = **true**, [ST::utf_validation_t](#utf_validation_t) validation = [substitute_invalid](#utf_validation_t)) **const**</tt> | (1) |
-| <tt>[std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) to_std_wstring() **const**</tt> | (2) |
-| <tt>[std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u16string() **const**</tt> | (3) |
-| <tt>[std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u32string() **const**</tt> | (4) |
-| <tt>[std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u8string() **const**</tt> | (5) |
-| <tt>**void** to_std_string([std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result, **bool** utf8 = **true**, [ST::utf_validation_t](#utf_validation_t) validation = [substitute_invalid](#utf_validation_t)) **const**</tt> | (6) |
-| <tt>**void** to_std_string([std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (7) |
-| <tt>**void** to_std_string([std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (8) |
-| <tt>**void** to_std_string([std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (9) |
-| <tt>**void** to_std_string([std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (10) |
+| ~~<tt>[std::string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_string(**bool** utf8, [ST::utf_validation_t](#utf_validation_t) validation) **const**</tt>~~ | (1) |
+| <tt>[std::string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_string(**bool** utf8 = **true**, **bool** substitute_out_of_range = **true**) **const**</tt> | (2) |
+| <tt>[std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) to_std_wstring() **const**</tt> | (3) |
+| <tt>[std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u16string() **const**</tt> | (4) |
+| <tt>[std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u32string() **const**</tt> | (5) |
+| <tt>[std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u8string() **const**</tt> | (6) |
+| ~~<tt>**void** to_std_string([std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result, **bool** utf8, [ST::utf_validation_t](#utf_validation_t) validation) **const**</tt>~~ | (7) |
+| <tt>**void** to_std_string([std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result, **bool** utf8 = **true**, **bool** substitute_out_of_range = **true**) **const**</tt> | (8) |
+| <tt>**void** to_std_string([std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (9) |
+| <tt>**void** to_std_string([std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (10) |
+| <tt>**void** to_std_string([std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (11) |
+| <tt>**void** to_std_string([std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (12) |
 
 1. Convert the string content to a `std::string`.  If `utf8` is true, the data will
    be converted as UTF-8; otherwise, it will be converted as Latin-1.
-2. Convert the string content to a `std::wstring`.  The string will be encoded
+2. Convert the string content to a `std::string`.  If `utf8` is true, the data will
+   be converted as UTF-8; otherwise, it will be converted as Latin-1.
+3. Convert the string content to a `std::wstring`.  The string will be encoded
    as either UTF-16 or UTF-32 depending on your platform's wchar_t support.
-3. Convert the string content to a UTF-16 encoded `std::u16string`.
-4. Convert the string content to a UTF-32 encoded `std::u32string`.
-5. Convert the string content to a UTF-8 encoded `std::u8string`.
-6. Convenience wrapper for #1 for easier use in templates.
-7. Convenience wrapper for #2 for easier use in templates.
-8. Convenience wrapper for #3 for easier use in templates.
-9. Convenience wrapper for #4 for easier use in templates.
-10. Convenience wrapper for #5 for easier use in templates.
+4. Convert the string content to a UTF-16 encoded `std::u16string`.
+5. Convert the string content to a UTF-32 encoded `std::u32string`.
+6. Convert the string content to a UTF-8 encoded `std::u8string`.
+7. Convenience wrapper for #1 for easier use in templates.
+8. Convenience wrapper for #2 for easier use in templates.
+9. Convenience wrapper for #3 for easier use in templates.
+10. Convenience wrapper for #4 for easier use in templates.
+11. Convenience wrapper for #5 for easier use in templates.
+12. Convenience wrapper for #6 for easier use in templates.
 
 **Since** string_theory 1.1.
 
 **Changed in 1.7:** Added `std::u16string` and `std::u32string` variants.
 
-**Changed in 2.0:** Added variants 6-9 for easier use within templates and
-other generic code.
+**Changed in 2.0:** Added variants taking an output reference for easier use
+within templates and other generic code.
 
 **Changed in 2.2:** Added `std::u8string` variants.
+
+**Changed in 3.0:** Deprecated `std::string` overloads taking a
+`utf_validation_t` and added the **bool** overloads as a replacement.
 
 ------
 
