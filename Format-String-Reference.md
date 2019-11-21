@@ -37,7 +37,7 @@ Note:  These options may come in any order
 | `+` | Force a sign for positive integers (including unsigned integers) in the output |
 | `x` | Format integers as hexadecimal with lower-case digits `a` through `f` |
 | `X` | Format integers as hexadecimal with upper-case digits `A` through `F` |
-| `d` | Format integers as decimal (default except for character types) |
+| `d` | Format integers as decimal (default for numeric and character types) |
 | `o` | Format integers as octal |
 | `b` | Format integers as binary |
 | `c` | Format integers as unicode characters in UTF-8 |
