@@ -40,8 +40,10 @@
 |------|---------|
 | [*(constructor)*](#ctor) | Constructor for character buffers |
 | [*(destructor)*](#dtor) | Destructor for character buffers |
+| [compare](#compare) | Compare buffer content lexicographically |
+| [compare_n](#compare_n) | Compare N characters of buffer content lexicographically |
 | [operator=](#operator_eq) | Assignment operator |
-| [operator==<br />operator!=](#operator_cmp) | Comparison operators |
+| [operator==<br />operator!=<br />operator&lt;](#operator_cmp) | Comparison operators |
 | [data](#data) | Access the character buffer data |
 | [c_str](#c_str) | Get a C-style pointer to the character buffer data |
 | [size](#size) | Return the number of characters stored in the buffer |
@@ -105,9 +107,9 @@ immutable or re-entrant.  It is not recommended to share buffer objects across
 multiple threads without locking.
 
 **Implementation Note:** `ST::buffer` is a short-string optimized data type.
-This means that buffers smaller than the buffer size (currently 15 `char_T`
-code units, plus one for the nul-terminator) will exist purely on the stack
-with no associated heap data.
+This means that buffers smaller than the buffer size (currently 11-15 `char_T`
+code units depending on the size of `char_T`, plus one for the nul-terminator)
+will exist purely on the stack with no associated heap data.
 
 
 ## Member Documentation
@@ -119,9 +121,9 @@ with no associated heap data.
 |-----------|---|
 | <tt>buffer() **noexcept**</tt> | (1) |
 | <tt>buffer(**const** [ST::null_t](#null_t) &amp;) **noexcept**</tt> | (2) |
-| <tt>buffer(**const** *buffer*&lt;char_T&gt; &amp;copy)</tt> | (3) |
-| <tt>buffer(*buffer*&lt;char_T&gt; &amp;&amp;move) **noexcept**</tt> | (4) |
-| <tt>buffer(**const** char_T \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (5) |
+| <tt>buffer(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;copy)</tt> | (3) |
+| <tt>buffer(*buffer*&lt;[char_T](#template-parameters)&gt; &amp;&amp;move) **noexcept**</tt> | (4) |
+| <tt>buffer(**const** [char_T](#template-parameters) \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (5) |
 | <tt>buffer([size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [char_T](#template-parameters) fill)</tt> | (6) |
 
 1. Default constructor for character buffers.  Creates an empty buffer.
@@ -147,7 +149,7 @@ character.
 
 | Signature |
 |-----------|
-| <tt>~buffer&lt;char_T&gt;() **noexcept**</tt> |
+| <tt>~buffer&lt;[char_T](#template-parameters)&gt;() **noexcept**</tt> |
 
 Destroys the buffer, freeing any associated memory.
 
@@ -270,6 +272,59 @@ will be returned instead.
 
 ------
 
+<a name="compare"></a>
+### ST::buffer::compare
+
+| Signature |   |
+|-----------|---|
+| <tt>**static** **int** compare(**const** [char_T](#template-parameters) \*left, [size_t](http://en.cppreference.com/w/cpp/types/size_t) lsize, **const** [char_T](#template-parameters) \*right, [size_t](http://en.cppreference.com/w/cpp/types/size_t) rsize) **noexcept**</tt> | (1) |
+| <tt>**static** **int** compare(**const** [char_T](#template-parameters) \*left, [size_t](http://en.cppreference.com/w/cpp/types/size_t) lsize, **const** [char_T](#template-parameters) \*right, [size_t](http://en.cppreference.com/w/cpp/types/size_t) rsize, [size_t](http://en.cppreference.com/w/cpp/types/size_t) maxlen) **noexcept**</tt> | (2) |
+| <tt>**int** compare(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;other) **const** **noexcept**</tt> | (3) |
+| <tt>**int** compare(**const** [char_T](#template-parameters) \*str) **const** **noexcept**</tt> | (4) |
+
+1. Compare two `char_T` strings lexicographically, in a manner similar to
+   `strcmp`.  The size of both input strings must be known and specified.
+   This function returns a value less than, equal to or greater than `0`
+   depending on the ordering or equality of the inputs.  This comparison is
+   safe on strings with embedded nul characters.
+2. Compare two `char_T` strings lexicographically.  This is similar to
+   overload #1, but also takes a maximum number of characters to compare,
+   which may be less than the length of both input strings.  This comparison
+   is safe on strings with embedded nul characters.
+3. Compare this buffer to `other` lexicographically in a manner similar
+   to `strcmp`.  This comparison is safe on buffers with embedded nul
+   characters.
+4. Compare this buffer to `str` lexicographically in a manner similar to
+   `strcmp`.  The array pointed to by `str` must be nul-terminated.
+
+**Since** string_theory 3.0
+
+**See also** [operator==](#operator_cmp)(), [operator&lt;](#operator_cmp)(),
+[compare_n](#compare_n)()
+
+------
+
+<a name="compare_n"></a>
+### ST::buffer::compare_n
+
+| Signature |   |
+|-----------|---|
+| <tt>**int** compare_n(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;other, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count) **const** **noexcept**</tt> | (1) |
+| <tt>**int** compare_n(**const** [char_T](#template-parameters) \*str, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count) **const** **noexcept**</tt> | (2) |
+
+1. Compare up to the first `count` characters of this buffer to `other`
+   lexicographically in a manner similar to `strncmp`.  This comparison is
+   safe on buffers with embedded nul characters.
+2. Compare up to the first `count` characters of this buffer to `str`
+   lexicographically in a manner similar to `strncmp`.  The array pointed to
+   by `str` must be nul-terminated.
+
+**Since** string_theory 3.0
+
+**See also** [compare](#compare)()
+
+------
+
 <a name="create_writable_buffer"></a>
 ### ST::buffer::create_writable_buffer [removed]
 
@@ -383,8 +438,9 @@ empty, this will be a reference to the terminating nul character.
 |-----------|---|
 | <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (1) |
 | <tt>**bool** **operator**==(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;other) **const** **noexcept**</tt> | (2) |
-| <tt>**bool** ST::buffer::**operator**!=(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (3) |
-| <tt>**bool** ST::buffer::**operator**!=(**const** *ST::buffer*&lt;[char_T](#template-parameters)&gt; &amp;other) **const** **noexcept**</tt> | (4) |
+| <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (3) |
+| <tt>**bool** **operator**!=(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;other) **const** **noexcept**</tt> | (4) |
+| <tt>**bool** **operator**&lt;(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;other) **const** **noexcept**</tt> | (5) |
 
 1. Returns true if this buffer is empty.
 2. Returns true if the contents of this buffer are identical to the contents of
@@ -392,8 +448,14 @@ empty, this will be a reference to the terminating nul character.
 3. Returns true if this buffer is not empty.
 4. Returns true if the contents of this buffer are different from the contents of
    `other`.  This comparison is safe on buffers with embedded nul characters.
+5. Returns true if the contents of this buffer are lexicographically sorted
+   before `other`.  This comparison is safe on buffers with embedded nul
+   characters.
 
-**See also** [operator==](#operator_cmp_nm)(), [operator!=](#operator_cmp_nm)()
+**Changed in 3.0:**  Added <tt>**operator**&lt;()</tt> overload.
+
+**See also** [operator==](#operator_cmp_nm)(), [operator!=](#operator_cmp_nm)(),
+[compare](#compare)()
 
 ------
 
