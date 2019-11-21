@@ -210,10 +210,13 @@ public:
     my_log_writer(const char *format_str, my_logger *logger)
         : ST::format_writer(format_str), m_logger(logger) { }
 
-    my_log_writer &append(const char *data, size_t size = ST_AUTO_SIZE) override
+    my_log_writer &append(const char *data, size_t size) override
     {
-        if (size == ST_AUTO_SIZE)
-            size = std::char_traits<char>::length(data);
+        // NOTE: Prior to string_theory 3.0, you MUST check for
+        // ST_AUTO_SIZE.  In string_theory 3.0 and later, formatters
+        // should not call append() with ST_AUTO_SIZE any more.
+        // if (size == ST_AUTO_SIZE)
+        //     size = std::char_traits<char>::length(data);
         m_logger->write_log(data, size);
         return *this;
     }
