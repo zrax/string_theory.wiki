@@ -160,6 +160,17 @@ Move operator.  Moves the string content from `move` into this string_stream.
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**double** num)</tt> | (9) |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**char** num)</tt> | (10) |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [ST::string](ST%3A%3Astring) &amp;text)</tt> | (11) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | (12) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | (13) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | (14) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | (15) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | (16) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;path) | (17) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | (18) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | (19) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | (20) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | (21) |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | (22) |
 
 1. Append the C-string `text` to the end of this stream.  The length of `text`
    is determined with `strlen`, so it must be nul-terminated.
@@ -181,6 +192,27 @@ Move operator.  Moves the string content from `move` into this string_stream.
    (using the `"%g"` printf-style formatting rules) to the end of this stream.
 10. Append the 7-bit ASCII character `ch` to the end of this stream.
 11. Append the contents of `text` to the end of this stream.
+12. Append the contents of `text` to the end of this stream.  The string is
+    expected to be encoded as UTF-8.
+13. Convert `text` to UTF-8 and append the result to the end of this stream.
+    The string is expected to be encoded as either UTF-16 or UTF-32, depending
+    on your platform's `wchar_t` support.
+14. Append the contents of `text` to the end of this stream.
+15. Convert `text` to UTF-8 and append the result to the end of this stream.
+16. Convert `text` to UTF-8 and append the result to the end of this stream.
+17. Convert `path` to a UTF-8 string and append the result to the end of
+    this stream.
+18. Append the contents of `text` to the end of this stream.  The string is
+    expected to be encoded as UTF-8.
+19. Convert `text` to UTF-8 and append the result to the end of this stream.
+    The string is expected to be encoded as either UTF-16 or UTF-32, depending
+    on your platform's `wchar_t` support.
+20. Append the contents of `text` to the end of this stream.
+21. Convert `text` to UTF-8 and append the result to the end of this stream.
+22. Convert `text` to UTF-8 and append the result to the end of this stream.
+
+**Changed in 3.0:**  Added the `std::*string`, `std::*string_view`, and
+`std::filesystem::path` overloads.
 
 ------
 
