@@ -23,9 +23,6 @@ command line or from the CMake GUI:
 (Open the generated .sln file and build the Release target)
 ~~~
 
-If you want to build string_theory as a static library, you can also add
-`-DST_BUILD_STATIC=ON` to the CMake command line (or set it in the GUI).
-
 
 ## Using string_theory in your project
 
@@ -165,30 +162,31 @@ struct Point3D { double x, y, z; };
 
 // This version will apply the specified floating point formatting rules
 // to each of the rendered values x,y,z
-inline ST_FORMAT_TYPE(const Point3D &)
+inline void format_type(const ST::format_spec &format, ST::format_writer &output,
+                        const Point3D &value)
 {
     output.append("Point3D{");
-    ST_FORMAT_FORWARD(value.x);
+    ST::format_type(format, output, value.x);
     output.append(",");
-    ST_FORMAT_FORWARD(value.y);
+    ST::format_type(format, output, value.y);
     output.append(",");
-    ST_FORMAT_FORWARD(value.z);
+    ST::format_type(format, output, value.z);
     output.append("}");
 }
 
 // Could also format recursively.  This will instead treat the upper-level
 // formatting rules as a single string formatter.  For example:
-inline ST_FORMAT_TYPE(const Point3D &)
+inline void format_type(const ST::format_spec &format, ST::format_writer &output,
+                        const Point3D &value)
 {
-    ST_FORMAT_FORWARD(ST::format("Point3D{{{.2f},{.2f},{.2f}}", value.x, value.y, value.z));
+    using namespace ST;   // Use ADL if necessary
+    format_type(ST::format("Point3D{{{.2f},{.2f},{.2f}}", value.x, value.y, value.z));
 }
 ~~~
 
 ~~~c++
-// Note:  Include order is important here.  Custom formatters MUST be declared
-// before the format or stdio header is included!
-#include "point3d.h"
 #include <string_theory/stdio>
+#include "point3d.h"
 
 int main(int argc, char *argv[])
 {
@@ -215,12 +213,12 @@ public:
     my_log_writer &append(const char *data, size_t size = ST_AUTO_SIZE) override
     {
         if (size == ST_AUTO_SIZE)
-            size = data ? ::strlen(data) : 0;
+            size = std::char_traits<char>::length(data);
         m_logger->write_log(data, size);
         return *this;
     }
 
-    my_log_writer &append_char(char ch, size_t count = 1) ST_OVERRIDE
+    my_log_writer &append_char(char ch, size_t count = 1) override
     {
         ST::string buffer = ST::string::fill(count, ch);
         m_logger->write_log(buffer.c_str(), count);
@@ -229,10 +227,10 @@ public:
 };
 
 template <typename... args_T>
-void log_format(my_logger *logger, const char *fmt_str, args_T ...args)
+void log_format(my_logger *logger, const char *fmt_str, args_T &&...args)
 {
     my_log_writer data(fmt_str, logger);
-    ST::apply_format(data, args...);
+    ST::apply_format(data, std::forward<args_T>(args)...);
 }
 
 int main(int argc, char *argv[])
