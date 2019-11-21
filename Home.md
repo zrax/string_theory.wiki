@@ -11,7 +11,7 @@
 ### Public Types
 - [ST_ssize_t](ST%3A%3Aconfig#public-types)
 - [ST::alignment_t](ST%3A%3Aformat_spec#alignment_t)
-- ~~[ST::assert_handler_t](ST%3A%3Aassert_handler#assert_handler_t)~~
+- [~~ST::assert_handler_t~~](ST%3A%3Aassert_handler#assert_handler_t)
 - [ST::buffer&lt;char_T&gt;](ST%3A%3Abuffer)
 - [ST::case_sensitivity_t](ST%3A%3Astring#case_sensitivity_t)
 - [ST::char_buffer](ST%3A%3Abuffer#public-types)
@@ -50,16 +50,16 @@
 - [ST::hex_decode](ST%3A%3Ahex#hex_decode)
 - [ST::hex_encode](ST%3A%3Ahex#hex_encode)
 - [ST::printf](ST%3A%3Aprintf#printf)
-- ~~[ST::set_assert_handler](ST%3A%3Aassert_handler#set_assert_handler)~~
-- ~~[ST::set_default_assert_handler](ST%3A%3Aassert_handler#set_default_assert_handler)~~
+- [~~ST::set_assert_handler~~](ST%3A%3Aassert_handler#set_assert_handler)
+- [~~ST::set_default_assert_handler~~](ST%3A%3Aassert_handler#set_default_assert_handler)
 - [ST::writef](ST%3A%3Aiostream#writef)
 - [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE)
 - [ST_CHAR_LITERAL](ST%3A%3Abuffer#ST_CHAR_LITERAL)
-- [ST_DECL_FORMAT_TYPE](ST%3A%3Aformatter#ST_DECL_FORMAT_TYPE)
+- [~~ST_DECL_FORMAT_TYPE~~](ST%3A%3Aformatter#ST_DECL_FORMAT_TYPE)
 - [ST_DEFAULT_VALIDATION](ST%3A%3Astring#ST_DEFAULT_VALIDATION)
-- [ST_FORMAT_TYPE](ST%3A%3Aformatter#ST_FORMAT_TYPE)
-- [ST_FORMAT_FORWARD](ST%3A%3Aformatter#ST_FORMAT_FORWARD)
-- [ST_INVOKE_FORMATTER](ST%3A%3Aformatter#ST_INVOKE_FORMATTER)
+- [~~ST_FORMAT_TYPE~~](ST%3A%3Aformatter#ST_FORMAT_TYPE)
+- [~~ST_FORMAT_FORWARD~~](ST%3A%3Aformatter#ST_FORMAT_FORWARD)
+- [~~ST_INVOKE_FORMATTER~~](ST%3A%3Aformatter#ST_INVOKE_FORMATTER)
 - [ST_LITERAL](ST%3A%3Astring#ST_LITERAL)
 - [ST_MAJOR_VERSION](ST%3A%3Aconfig#ST_MAJOR_VERSION)
 - [ST_MINOR_VERSION](ST%3A%3Aconfig#ST_MINOR_VERSION)
@@ -74,3 +74,7 @@
 - [operator"" _st](ST%3A%3Astring#operator_st)
 - [operator"" _stbuf](ST%3A%3Abuffer#operator_stbuf)
 - [operator"" _stfmt](ST%3A%3Aformat#operator_stfmt)
+
+### Other Topics
+- [Built-in formatters](ST%3A%3Aformatter#details)
+- [Defining custom formatters](ST%3A%3Aformatter#defining-custom-formatters)
