@@ -32,8 +32,8 @@ Note:  These options may come in any order
 | `<` | Align values to the left, adding padding characters on the right if the format width is wider than the actual formatted text. |
 | `>` | Align values to the right, adding padding characters on the left if the format width is wider than the actual formatted text |
 | `_` *&lt;char&gt;* | Use the character *&lt;char&gt;* as padding.  Note that any (single) 7-bit character can be used here, including curly braces and other "special" characters. |
-| `0` | Use numeric padding.  This overrides the `<`, `>` and `_` options, and uses `0` for padding on the right, with special semantics for formatting numbers.  See [ST::format_spec::numeric_pad](st_format_spec.md#numeric_pad) for details |
-| `#` | Use a numeric base-specific prefix for non-decimal number formatting.  See [ST::format_spec::class_prefix](st_format_spec.md#class_prefix) for details. |
+| `0` | Use numeric padding.  This overrides the `<`, `>` and `_` options, and uses `0` for padding on the right, with special semantics for formatting numbers.  See [ST::format_spec::numeric_pad](ST%3A%3Aformat_spec#numeric_pad) for details |
+| `#` | Use a numeric base-specific prefix for non-decimal number formatting.  See [ST::format_spec::class_prefix](ST%3A%3Aformat_spec#class_prefix) for details. |
 | `+` | Force a sign for positive integers (including unsigned integers) in the output |
 | `x` | Format integers as hexadecimal with lower-case digits `a` through `f` |
 | `X` | Format integers as hexadecimal with upper-case digits `A` through `F` |
