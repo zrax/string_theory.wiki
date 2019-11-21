@@ -20,7 +20,7 @@ Otherwise, any other characters outside of curly braces are literal text to
 put directly into the output.
 
 For details on how these format options get passed to the individual formatters,
-see the [ST::format_spec](st_format_spec.md) structure documentation.
+see the [ST::format_spec](ST%3A%3Aformat_spec) structure documentation.
 
 
 ## Formatting options
