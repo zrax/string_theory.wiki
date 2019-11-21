@@ -60,7 +60,7 @@
 | [~~create_writable_buffer~~](#create_writable_buffer) | Create and return a writable pointer to the buffer |
 | [to_std_string](#to_std_string) | Convert the buffer to a `std::basic_string<char_T>` |
 | [view](#view) | Create a `std::string_view` of all or part of the buffer |
-| [operator std::basic_string_view<char_T>](#operator_string_view) | Implicit conversion to `std::string_view` |
+| [~~operator std::basic_string_view<char_T>~~](#operator_string_view) | Implicit conversion to `std::string_view` |
 
 ## Static Public Members
 
@@ -474,17 +474,19 @@ Returns a reference to the character at position `index` with NO bounds checking
 ------
 
 <a name="operator_string_view"></a>
-### ST::buffer::operator std::basic_string_view&lt;char_T&gt;
+### ST::buffer::operator std::basic_string_view&lt;char_T&gt; [removed]
 
 | Signature |
 |-----------|
-| <tt>**operator** [std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;[char_T](#template-parameters)&gt;() **const**</tt> |
+| ~~<tt>**operator** [std::basic_string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)&lt;[char_T](#template-parameters)&gt;() **const**</tt>~~ |
 
 This operator overload allows implicit conversion of a `ST::buffer` to a
 [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) into
 the entire contents of the buffer.
 
 **Since** string_theory 2.0.
+
+**Removed in** string_theory 3.0.
 
 ------
 
