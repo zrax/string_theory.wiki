@@ -9,25 +9,25 @@
 
 | Name | Summary |
 |------|---------|
-| [ST_DECL_FORMAT_TYPE](#ST_DECL_FORMAT_TYPE) | Forward-declare a formatter for a given type |
-| [ST_FORMAT_TYPE](#ST_FORMAT_TYPE) | Declare and/or define a formatter for a given type |
-| [ST_FORMAT_FORWARD](#ST_FORMAT_FORWARD) | Forward formatting to another formatter |
-| [ST_INVOKE_FORMATTER](#ST_INVOKE_FORMATTER) | Invoke the formatter for a given type |
+| [~~ST_DECL_FORMAT_TYPE~~](#ST_DECL_FORMAT_TYPE) | Forward-declare a formatter for a given type |
+| [~~ST_FORMAT_TYPE~~](#ST_FORMAT_TYPE) | Declare and/or define a formatter for a given type |
+| [~~ST_FORMAT_FORWARD~~](#ST_FORMAT_FORWARD) | Forward formatting to another formatter |
+| [~~ST_INVOKE_FORMATTER~~](#ST_INVOKE_FORMATTER) | Invoke the formatter for a given type |
 
 ## Details
 
-This header provides the necessary macros and types for defining custom formatters.
-It must be included before any [ST_DECL_FORMAT_TYPE](#ST_DECL_FORMAT_TYPE) or
-[ST_FORMAT_TYPE](#ST_FORMAT_TYPE) definitions are created, but the definitions must
-not include `<string_theory/format>` or other consumers of the formatters until all
-custom formatters are declared.
+This header provides the built in formatters below, as well as the necessary
+declarations and types for declaring custom formatters.
 
 Formatters for the following types are provided with string_theory:
 
 | Type | Comments |
 |------|----------|
-| <tt>**char**</tt> | Single 7-bit ASCII character |
-| <tt>**wchar_t**</tt> | Single wide character |
+| <tt>**char**</tt> | Single 7-bit ASCII character.<br /><br />**Changed in 3.0:** Treated as numeric by default!  Use `{c}` to format as a character. |
+| <tt>**char8_t**</tt> | Single UTF-8 code point. Treated as numeric by default!  Use `{c}` to format as a character.<br /><br />**Since** string_theory 3.0. |
+| <tt>**char16_t**</tt> | Single UTF-16 code point. Treated as numeric by default!  Use `{c}` to format as a character.<br /><br />**Since** string_theory 3.0. |
+| <tt>**char32_t**</tt> | Single UTF-32 code point. Treated as numeric by default!  Use `{c}` to format as a character.<br /><br />**Since** string_theory 3.0. |
+| <tt>**wchar_t**</tt> | Single wide character.<br /><br />**Changed in 3.0:** Treated as numeric by default!  Use `{c}` to format as a character. |
 | <tt>**signed char**</tt> | Treated as a numeric type by default |
 | <tt>**unsigned char**</tt> | Treated as a numeric type by default |
 | <tt>**short**</tt> | |
@@ -42,41 +42,91 @@ Formatters for the following types are provided with string_theory:
 | <tt>**double**</tt> | |
 | <tt>**bool**</tt> | Formats as the literal string `"true"` or `"false"` |
 | <tt>**const char \***</tt> | |
+| <tt>**const char8_t \***</tt> | **Since** string_theory 3.0 |
+| <tt>**const char16_t \***</tt> | **Since** string_theory 3.0 |
+| <tt>**const char32_t \***</tt> | **Since** string_theory 3.0 |
 | <tt>**const wchar_t \***</tt> | |
 | <tt>[ST::string](ST%3A%3Astring)</tt> | |
 | <tt>[std::complex](http://en.cppreference.com/w/cpp/numeric/complex)</tt> | **Since** string_theory 1.1 |
 | <tt>[std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path)</tt> | **Since** string_theory 1.1 |
 | <tt>[std::string](http://en.cppreference.com/w/cpp/string/basic_string)</tt> | **Since** string_theory 1.1 |
 | <tt>[std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)</tt> | **Since** string_theory 2.0 |
+| <tt>[std::u8string](http://en.cppreference.com/w/cpp/string/basic_string)</tt> | **Since** string_theory 3.0 |
+| <tt>[std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)</tt> | **Since** string_theory 3.0 |
+| <tt>[std::u16string](http://en.cppreference.com/w/cpp/string/basic_string)</tt> | **Since** string_theory 3.0 |
+| <tt>[std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)</tt> | **Since** string_theory 3.0 |
+| <tt>[std::u32string](http://en.cppreference.com/w/cpp/string/basic_string)</tt> | **Since** string_theory 3.0 |
+| <tt>[std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view)</tt> | **Since** string_theory 3.0 |
 | <tt>[std::wstring](http://en.cppreference.com/w/cpp/string/basic_string)</tt> | **Since** string_theory 1.1 |
 | <tt>[std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view)</tt> | **Since** string_theory 2.0 |
 
-For details on creating custom formatters, see the
+Note that as of string_theory 3.0, individual characters are treated as
+numeric types by default, due to the potential for type aliasing in some
+compilers or configurations.  In order to format a single character as a
+character type, you must use the `{c}` format.  See the
+[Format String Reference](Format-String-Reference) guide for details.
+
+## Defining Custom Formatters
+
+As of string_theory 3.0, formatters use argument dependent lookup, so they
+do not need to live in the `ST` namespace.  To create a formatter, you
+should define an overload for format_type matching the interface:
+
+~~~c++
+// Given a formattable object of type MyType
+void format_type(const ST::format_spec &format, ST::format_writer &output,
+                 MyType value)
+{
+    ...
+}
+
+// Another example, using a const reference
+void format_type(const ST::format_spec &format, ST::format_writer &output,
+                 const MyType &value)
+{
+    ...
+}
+~~~
+
+The format function can also call other `format_type` overloads if necessary
+to pass along formatting to another formatter.  Note that all formatters
+provided by string_theory are in the `ST` namespace.
+
+For an example of creating and using custom formatters, see the
 [Custom formatter example](Getting-Started#custom-formatter).
 
 ## Macro Documentation
 
 <a name="ST_DECL_FORMAT_TYPE"></a>
-### ST_DECL_FORMAT_TYPE
+### ST_DECL_FORMAT_TYPE [deprecated]
 ~~~c++
-#define ST_DECL_FORMAT_TYPE(type_T) ...
+#define ST_DECL_FORMAT_TYPE(type_T) \
+    void format_type(const ST::format_spec &, ST::formwat_writer &, type_T)
 ~~~
 
-Forward-declare a custom formatter.  Note that this macro should be in the
-include chain AFTER `<string_theory/formatter>` is included, but BEFORE
-any format implementations (like `<string_theory/format>`) are included.
-However, it only needs to appear in the include chain if a caller needs to
-format the specified `type_T`.
+**Note:** This is deprecated as of string_theory 3.0 and should not be used
+in new code.  It is maintained for backwards compatibility, but may be
+removed in a future release of string_theory.  Instead, you should define
+a [format_type](#defining-custom-formatters) overload directly.
 
-**See also** [ST_FORMAT_TYPE](#ST_FORMAT_TYPE)(type_T)
+Forward-declare a custom formatter.
+
+**Deprecated in** string_theory 3.0.
+
+**See also** [Defining Custom Formatters](#defining-custom-formatters)
 
 ------
 
 <a name="ST_FORMAT_FORWARD"></a>
-### ST_FORMAT_FORWARD
+### ST_FORMAT_FORWARD [deprecated]
 ~~~c++
-#define ST_FORMAT_FORWARD(fwd_value) ...
+#define ST_FORMAT_FORWARD(fwd_value) \
+    format_type(format, output, (fwd_value))
 ~~~
+
+**Note:** This is deprecated as of string_theory 3.0 and should not be used
+in new code.  It is maintained for backwards compatibility, but may be
+removed in a future release of string_theory.
 
 Forward a value to another formatter.  Note that the type of `fwd_value` must
 resolve to only one formatter, so a cast may be needed.
@@ -90,43 +140,42 @@ ST_FORMAT_TYPE(const my_type &)
 }
 ~~~
 
+**Deprecated in** string_theory 3.0.
+
+**See also** [Defining Custom Formatters](#defining-custom-formatters)
+
 ------
 
 <a name="ST_FORMAT_TYPE"></a>
-### ST_FORMAT_TYPE
+### ST_FORMAT_TYPE [deprecated]
 ~~~c++
-#define ST_FORMAT_TYPE(type_T) ...
+#define ST_FORMAT_TYPE(type_T) \
+    void format_type(const ST::format_spec &format, ST::format_writer &output, type_T value)
 ~~~
 
-Provides the necessary function header for implementing a custom formatter for
-the type `type_T`.  Note that `type_T` should be a fully specified type, but
-should not include the variable name.
+**Note:** This is deprecated as of string_theory 3.0 and should not be used
+in new code.  It is maintained for backwards compatibility, but may be
+removed in a future release of string_theory.  Instead, you should define
+a [format_type](#defining-custom-formatters) overload directly.
 
-When writing a custom formatter using this header, the following parameters
-are available for use:
-- <tt>**const** [ST::format_spec](ST%3A%3Aformat_spec) &amp;format</tt>:  The
-  format spec to be used for formatting the object.
-- <tt>[ST::format_writer](ST%3A%3Aformat_writer) &amp;output</tt>:  The output
-  object for writing formatted text data.
-- <tt>*type_T* value</tt>:  The value object to format.
+Declare or define a custom formatter with the specified parameters.
 
-If this macro is used in a source file, there should be a matching
-[ST_DECL_FORMAT_TYPE](#ST_DECL_FORMAT_TYPE)(type_T) in a header somewhere
-in order for it to be used by format engines.  Alternatively, if you wish to
-declare the whole formatter in a header, this can be used directly with the
-`inline` specifier.
+**Deprecated in** string_theory 3.0.
 
-**See also** [ST_DECL_FORMAT_TYPE](#ST_DECL_FORMAT_TYPE)(),
-[Custom formatter example](Getting-Started#custom-formatter)
+**See also** [Defining Custom Formatters](#defining-custom-formatters)
 
 ------
 
 <a name="ST_INVOKE_FORMATTER"></a>
-### ST_INVOKE_FORMATTER
+### ST_INVOKE_FORMATTER [deprecated]
 ~~~c++
-#define ST_INVOKE_FORMATTER(format, output, value) ...
+#define ST_INVOKE_FORMATTER format_type
 ~~~
 
-This macro should be called by custom format engines to invoke the formatter
-for a given object.  It evaluates to the function call defined by either
-[ST_DECL_FORMAT_TYPE](#ST_DECL_FORMAT_TYPE)() or [ST_FORMAT_TYPE](#ST_FORMAT_TYPE)().
+**Note:** This is deprecated as of string_theory 3.0 and should not be used
+in new code.  It is maintained for backwards compatibility, but may be
+removed in a future release of string_theory.
+
+**Deprecated in** string_theory 3.0.
+
+**See also** [Defining Custom Formatters](#defining-custom-formatters)
