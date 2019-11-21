@@ -40,7 +40,7 @@ Note:  These options may come in any order
 | `d` | Format integers as decimal (default except for character types) |
 | `o` | Format integers as octal |
 | `b` | Format integers as binary |
-| `c` | Format integers as unicode characters in UTF-8 (default for character types) |
+| `c` | Format integers as unicode characters in UTF-8 |
 | `f` | Format floating-point numbers in fixed-point format |
 | `e` | Format floating-point numbers in exponential format |
 | `E` | Format floating-point numbers in exponential format using an upper-case `'E'` separator |
