@@ -1,5 +1,7 @@
 # string_theory assert handlers
 
+**Removed in** string_theory 3.0.
+
 ## Headers
 ~~~c++
 #include <string_theory/assert>
