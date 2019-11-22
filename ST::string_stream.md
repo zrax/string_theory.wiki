@@ -193,7 +193,8 @@ ss << "Formatted: " << ST::format("{#x}", 42) << "\n";
 ~~~
 
 **Changed in 3.0:**  Added the `std::*string`, `std::*string_view`, and
-`std::filesystem::path` overloads.
+`std::filesystem::path` overloads.  Added C-style string overloads for
+non `const char *` string types.  Removed single `char` overload.
 
 ------
 
