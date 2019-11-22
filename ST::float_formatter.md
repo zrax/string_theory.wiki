@@ -1,5 +1,7 @@
 # ST::float_formatter&lt;float_T&gt;
 
+**Since** string_theory 3.0.
+
 ## Headers
 ~~~c++
 #include <string_theory/format_numeric>
