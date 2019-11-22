@@ -20,7 +20,6 @@
 | Name | Summary |
 |------|---------|
 | [case_sensitivity_t](#case_sensitivity_t) | Enumeration for case sensitivity selection |
-| [utf_validation_t](#utf_validation_t) | Behavior for handling UTF validation in conversions |
 
 ## Public Functions
 
@@ -116,7 +115,6 @@
 
 | Name | Summary |
 |------|---------|
-| [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION) | Default value for [utf_validation_t](#utf_validation_t) values |
 | [ST_LITERAL](#ST_LITERAL) | Efficient construction of ST::string literals |
 | [ST_WHITESPACE](#ST_WHITESPACE) | Default collection of characters to treat as whitespace for `tokenize` |
 
@@ -166,8 +164,8 @@ it with a substitute character (U+FFFD), depending on the conversion options.
 
 It is also possible to tell `ST::string` to skip its checks, if you know the
 input data is already valid UTF-8.  However, passing invalid UTF-8 data into
-an `ST::string` with [ST::assume_valid](#utf_validation_t) is undefined
-behavior, and may cause unexpected results and bugs.
+an `ST::string` with [ST::assume_valid](ST%3A%3Autf_conversion#utf_validation_t)
+is undefined behavior, and may cause unexpected results and bugs.
 
 Finally, it is possible to treat input as Latin-1 (ISO-8859-1) data, which
 always succeeds.  However, passing UTF-8 data as Latin-1 may result in
@@ -215,35 +213,6 @@ Indicates the case sensitivity for various find and comparison operations.
 
 ------
 
-<a name="utf_validation_t"></a>
-### ST::utf_validation_t
-~~~c++
-enum utf_validation_t
-{
-    assume_valid,
-    substitute_invalid,
-    check_validity
-};
-~~~
-
-Options for dealing with invalid character sequences in encoding/decoding
-operations.
-
-- **assume_valid:** Don't do any checking or substitution.  Only use this value
-  if you are certain the data is already correct for the target encoding.
-- **substitute_invalid:** Replace invalid sequences with a substitute.  For
-  conversions to Unicode encodings, this will use the Unicode replacement
-  character (U+FFFD).  For conversions to Latin-1, this will use `'?'`.
-- **check_validity:** Throw a [ST::unicode_error](ST%3A%3Aunicode_error)
-  exception if any invalid sequences are encountered in the source data.  This
-  is the default for most conversions.
-- ~~**assert_validity:** Call the string_theory assert handler if any invalid
-  sequences are encountered in the source data.~~
-
-**Changed in 3.0:**  Removed `assert_validity`.
-
-------
-
 
 ## Member Documentation
 
@@ -254,28 +223,28 @@ operations.
 |-----------|---|
 | <tt>string() **noexcept**</tt> | (1) |
 | <tt>string(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **noexcept**</tt> | (2) |
-| <tt>string(**const char** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (3) |
-| <tt>string(**const char8_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (4) |
-| <tt>string(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (5) |
-| <tt>string(**const char16_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (6) |
-| <tt>string(**const char32_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (7) |
+| <tt>string(**const char** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (3) |
+| <tt>string(**const char8_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (4) |
+| <tt>string(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (5) |
+| <tt>string(**const char16_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (6) |
+| <tt>string(**const char32_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (7) |
 | <tt>string(**const** *string* &amp;copy)</tt> | (8) |
 | <tt>string(*string* &amp;&amp;move) **noexcept**</tt> | (9) |
-| <tt>string(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (10) |
-| <tt>string([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (11) |
-| <tt>string(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (12) |
-| <tt>string(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (13) |
-| <tt>string(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (14) |
-| <tt>string(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (15) |
-| <tt>string(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (16) |
-| <tt>string(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (17) |
-| <tt>string(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (18) |
-| <tt>string(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (19) |
-| <tt>string(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (20) |
-| <tt>string(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (21) |
-| <tt>string(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (22) |
-| <tt>string(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (23) |
-| <tt>string(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (24) |
+| <tt>string(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (10) |
+| <tt>string([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (11) |
+| <tt>string(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (12) |
+| <tt>string(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (13) |
+| <tt>string(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (14) |
+| <tt>string(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (15) |
+| <tt>string(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (16) |
+| <tt>string(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (17) |
+| <tt>string(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (18) |
+| <tt>string(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (19) |
+| <tt>string(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (20) |
+| <tt>string(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (21) |
+| <tt>string(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (22) |
+| <tt>string(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (23) |
+| <tt>string(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (24) |
 | <tt>string(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;init)</tt> | (25) |
 
 1. Default constructor for strings.  Creates an empty string.
@@ -768,18 +737,18 @@ Create a string representation of the 64-bit integer in `value`.
 
 | Signature |   |
 |-----------|---|
-| <tt>**static** *string* from_std_string(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;sstr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (1) |
-| <tt>**static** *string* from_std_string(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;wstr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (2) |
-| <tt>**static** *string* from_std_wstring(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;wstr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (3) |
-| <tt>**static** *string* from_std_string(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;ustr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (4) |
-| <tt>**static** *string* from_std_string(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;ustr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (5) |
-| <tt>**static** *string* from_std_string(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;ustr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (6) |
-| <tt>**static** *string* from_std_string(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (7) |
-| <tt>**static** *string* from_std_string(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (8) |
-| <tt>**static** *string* from_std_wstring(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (9) |
-| <tt>**static** *string* from_std_string(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (10) |
-| <tt>**static** *string* from_std_string(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (11) |
-| <tt>**static** *string* from_std_string(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (12) |
+| <tt>**static** *string* from_std_string(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;sstr, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (1) |
+| <tt>**static** *string* from_std_string(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;wstr, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (2) |
+| <tt>**static** *string* from_std_wstring(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;wstr, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (3) |
+| <tt>**static** *string* from_std_string(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;ustr, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (4) |
+| <tt>**static** *string* from_std_string(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;ustr, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (5) |
+| <tt>**static** *string* from_std_string(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;ustr, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (6) |
+| <tt>**static** *string* from_std_string(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (7) |
+| <tt>**static** *string* from_std_string(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (8) |
+| <tt>**static** *string* from_std_wstring(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (9) |
+| <tt>**static** *string* from_std_string(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (10) |
+| <tt>**static** *string* from_std_string(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (11) |
+| <tt>**static** *string* from_std_string(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;view, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (12) |
 
 Construct a string from a `std::string` or `std::string_view`.  The string
 is expected to be encoded as the appropriate UTF encoding for the string type
@@ -815,9 +784,9 @@ Construct a string from a filesystem path, using the system's default encoding.
 
 | Signature |   |
 |-----------|---|
-| <tt>**static** *string* from_utf8(**const char** \*utf8, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (1) |
-| <tt>**static** *string* from_utf8(**const char8_t** \*utf8, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (2) |
-| <tt>**static** *string* from_utf8(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;utf8, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (3) |
+| <tt>**static** *string* from_utf8(**const char** \*utf8, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (1) |
+| <tt>**static** *string* from_utf8(**const char8_t** \*utf8, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (2) |
+| <tt>**static** *string* from_utf8(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;utf8, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (3) |
 
 1. Construct a string from the first `size` bytes of the UTF-8 string data in
    `utf8`.  If `size` is `ST_AUTO_SIZE`, the length of the input will be
@@ -836,8 +805,8 @@ Construct a string from a filesystem path, using the system's default encoding.
 
 | Signature |   |
 |-----------|---|
-| <tt>**static** *string* from_utf16(**const char16_t** \*utf16, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (1) |
-| <tt>**static** *string* from_utf16(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;utf16, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (2) |
+| <tt>**static** *string* from_utf16(**const char16_t** \*utf16, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (1) |
+| <tt>**static** *string* from_utf16(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;utf16, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (2) |
 
 1. Construct a string from the first `size` characters of the UTF-16 string data
    in `utf16`.  If `size` is `ST_AUTO_SIZE`, the length of the input will be
@@ -851,8 +820,8 @@ Construct a string from a filesystem path, using the system's default encoding.
 
 | Signature |   |
 |-----------|---|
-| <tt>**static** *string* from_utf32(**const char32_t** \*utf32, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (1) |
-| <tt>**static** *string* from_utf32(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;utf32, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (2) |
+| <tt>**static** *string* from_utf32(**const char32_t** \*utf32, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (1) |
+| <tt>**static** *string* from_utf32(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;utf32, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (2) |
 
 1. Construct a string from the first `size` characters of the UTF-32 string data
    in `utf32`.  If `size` is `ST_AUTO_SIZE`, the length of the input will be
@@ -887,8 +856,8 @@ Construct a string from a filesystem path, using the system's default encoding.
 
 | Signature |   |
 |-----------|---|
-| <tt>**static** *string* from_wchar(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (1) |
-| <tt>**static** *string* from_wchar(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;wstr, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (2) |
+| <tt>**static** *string* from_wchar(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (1) |
+| <tt>**static** *string* from_wchar(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;wstr, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (2) |
 
 1. Construct a string from the first `size` wide characters of the wide string
    data in `wstr`.  If `size` is `ST_AUTO_SIZE`, the length of the input will be
@@ -1165,14 +1134,14 @@ Return a reverse iterator to the reverse-end of the buffer.
 
 | Signature |   |
 |-----------|---|
-| <tt>*string* replace(**const char** \*from, **const char** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (1) |
-| <tt>*string* replace(**const** *string* &amp;from, **const char** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (2) |
-| <tt>*string* replace(**const char** \*from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (3) |
-| ~~<tt>*string* replace(**const** *string* &amp;from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt>~~ | (4) |
+| <tt>*string* replace(**const char** \*from, **const char** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION)) **const**</tt> | (1) |
+| <tt>*string* replace(**const** *string* &amp;from, **const char** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION)) **const**</tt> | (2) |
+| <tt>*string* replace(**const char** \*from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION)) **const**</tt> | (3) |
+| ~~<tt>*string* replace(**const** *string* &amp;from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION)) **const**</tt>~~ | (4) |
 | <tt>*string* replace(**const** *string* &amp;from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const**</tt> | (5) |
-| <tt>*string* replace(**const char8_t** \*from, **const char8_t** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (6) |
-| <tt>*string* replace(**const** *string* &amp;from, **const char8_t** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (7) |
-| <tt>*string* replace(**const char8_t** \*from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION)) **const**</tt> | (8) |
+| <tt>*string* replace(**const char8_t** \*from, **const char8_t** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION)) **const**</tt> | (6) |
+| <tt>*string* replace(**const** *string* &amp;from, **const char8_t** \*to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION)) **const**</tt> | (7) |
+| <tt>*string* replace(**const char8_t** \*from, **const** *string* &amp;to, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION)) **const**</tt> | (8) |
 
 Return a string which has all instances of the string `from` replaced with
 the string in `to`.
@@ -1203,28 +1172,28 @@ This is equivalent to [substr](#substr)(-size).
 | Signature |   |
 |-----------|---|
 | <tt>**void** set(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **noexcept**</tt> | (1) |
-| <tt>**void** set(**const char** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (2) |
-| <tt>**void** set(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (3) |
-| <tt>**void** set(**const char16_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (4) |
-| <tt>**void** set(**const char32_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (5) |
-| <tt>**void** set(**const char8_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (6) |
+| <tt>**void** set(**const char** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (2) |
+| <tt>**void** set(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (3) |
+| <tt>**void** set(**const char16_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (4) |
+| <tt>**void** set(**const char32_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (5) |
+| <tt>**void** set(**const char8_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (6) |
 | <tt>**void** set(**const** *string* &amp;copy)</tt> | (7) |
 | <tt>**void** set(*string* &amp;&amp;move) **noexcept**</tt> | (8) |
-| <tt>**void** set(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (9) |
-| <tt>**void** set([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (10) |
-| <tt>**void** set(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (11) |
-| <tt>**void** set(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (12) |
-| <tt>**void** set(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (13) |
-| <tt>**void** set(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (14) |
-| <tt>**void** set(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (15) |
-| <tt>**void** set(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (16) |
-| <tt>**void** set(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (17) |
-| <tt>**void** set(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (18) |
-| <tt>**void** set(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (19) |
-| <tt>**void** set(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (20) |
-| <tt>**void** set(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (21) |
-| <tt>**void** set(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (22) |
-| <tt>**void** set(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](#ST_DEFAULT_VALIDATION))</tt> | (23) |
+| <tt>**void** set(**const** [ST::char_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (9) |
+| <tt>**void** set([ST::char_buffer](ST%3A%3Abuffer) &amp;&amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (10) |
+| <tt>**void** set(**const** [ST::wchar_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (11) |
+| <tt>**void** set(**const** [ST::utf16_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (12) |
+| <tt>**void** set(**const** [ST::utf32_buffer](ST%3A%3Abuffer) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (13) |
+| <tt>**void** set(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (14) |
+| <tt>**void** set(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (15) |
+| <tt>**void** set(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (16) |
+| <tt>**void** set(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (17) |
+| <tt>**void** set(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (18) |
+| <tt>**void** set(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (19) |
+| <tt>**void** set(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (20) |
+| <tt>**void** set(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (21) |
+| <tt>**void** set(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (22) |
+| <tt>**void** set(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (23) |
 | <tt>**void** set(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;init)</tt> | (24) |
 
 1. Shortcut set() overload to reset the string to the empty string.
@@ -1428,13 +1397,15 @@ stored in `result`.
 
 | Signature |   |
 |-----------|---|
-| <tt>**void** to_buffer([ST::char_buffer](ST%3A%3Abuffer) &amp;result, **bool** utf8 = **true**, [ST::utf_validation_t](#utf_validation_t) validation = [substitute_invalid](#utf_validation_t)) **const**</tt> | (1) |
-| <tt>**void** to_buffer([ST::wchar_buffer](ST%3A%3Abuffer) &amp;result) **const** | (2) |
-| <tt>**void** to_buffer([ST::utf16_buffer](ST%3A%3Abuffer) &amp;result) **const** | (3) |
-| <tt>**void** to_buffer([ST::utf32_buffer](ST%3A%3Abuffer) &amp;result) **const** | (4) |
+| ~~<tt>**void** to_buffer([ST::char_buffer](ST%3A%3Abuffer) &amp;result, **bool** utf8, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation) **const**</tt>~~ | (1) |
+| <tt>**void** to_buffer([ST::char_buffer](ST%3A%3Abuffer) &amp; result, **bool** utf8 = **true**, **bool** substitute_out_of_range = **true**) **const**</tt> | (2) |
+| <tt>**void** to_buffer([ST::wchar_buffer](ST%3A%3Abuffer) &amp;result) **const** | (3) |
+| <tt>**void** to_buffer([ST::utf16_buffer](ST%3A%3Abuffer) &amp;result) **const** | (4) |
+| <tt>**void** to_buffer([ST::utf32_buffer](ST%3A%3Abuffer) &amp;result) **const** | (5) |
 
 Conversion helpers for easier use in templates:
-1. Convert the string content to a `char_buffer`.  If `utf8` is true, the buffer
+1. Deprecated alias for #2.
+2. Convert the string content to a `char_buffer`.  If `utf8` is true, the buffer
    will be a copy of the string's internal UTF-8 buffer; otherwise, it will be
    converted to Latin-1.
 2. Convert the string content to a `wchar_buffer`.  The string will be encoded
@@ -1446,6 +1417,9 @@ Conversion helpers for easier use in templates:
    `result = to_utf32()`.
 
 **Since** string_theory 2.4.
+
+**Changed in 3.0:**  Deprecated the `char_buffer` overload taking a
+`utf_validation_t` and added the **bool** overload as a replacement.
 
 **See also** [to_utf8](#to_utf8)(), [to_latin_1](#to_latin_1)(),
 [to_wchar](#to_wchar)(), [to_utf16](#to_utf16)(), [to_utf32](#to_utf32)()
@@ -1516,11 +1490,12 @@ will get partially converted, up to the first invalid character.  For variants
 
 | Signature |   |
 |-----------|---|
-| ~~<tt>[ST::char_buffer](ST%3A%3Abuffer) to_latin_1([ST::utf_validation_t](#utf_validation_t) validation) **const**</tt>~~ | (1) |
+| ~~<tt>[ST::char_buffer](ST%3A%3Abuffer) to_latin_1([ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation) **const**</tt>~~ | (1) |
 | <tt>[ST::char_buffer](ST%3A%3Abuffer) to_latin_1(**bool** substitute_out_of_range = **true**) **const**</tt> | (2) |
 
 Convert the string content to Latin-1 / ISO-8859-1.  Any characters outside
-of the Latin-1 range will be handled according to `validation`.
+of the Latin-1 range will be replaced by `?` if `substitute_out_of_range` is
+`true`, or will throw a [ST::unicode_error](ST%3A%3Aunicode_error) otherwise.
 
 **Changed in 3.0:**  Deprecated the overload taking `utf_validation_t`
 and added the **bool** overload as a replacement.
@@ -1544,21 +1519,20 @@ to lower-case.
 
 | Signature |   |
 |-----------|---|
-| ~~<tt>[std::string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_string(**bool** utf8, [ST::utf_validation_t](#utf_validation_t) validation) **const**</tt>~~ | (1) |
+| ~~<tt>[std::string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_string(**bool** utf8, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation) **const**</tt>~~ | (1) |
 | <tt>[std::string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_string(**bool** utf8 = **true**, **bool** substitute_out_of_range = **true**) **const**</tt> | (2) |
 | <tt>[std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) to_std_wstring() **const**</tt> | (3) |
 | <tt>[std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u16string() **const**</tt> | (4) |
 | <tt>[std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u32string() **const**</tt> | (5) |
 | <tt>[std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) to_std_u8string() **const**</tt> | (6) |
-| ~~<tt>**void** to_std_string([std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result, **bool** utf8, [ST::utf_validation_t](#utf_validation_t) validation) **const**</tt>~~ | (7) |
+| ~~<tt>**void** to_std_string([std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result, **bool** utf8, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation) **const**</tt>~~ | (7) |
 | <tt>**void** to_std_string([std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result, **bool** utf8 = **true**, **bool** substitute_out_of_range = **true**) **const**</tt> | (8) |
 | <tt>**void** to_std_string([std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (9) |
 | <tt>**void** to_std_string([std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (10) |
 | <tt>**void** to_std_string([std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (11) |
 | <tt>**void** to_std_string([std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;result) **const** | (12) |
 
-1. Convert the string content to a `std::string`.  If `utf8` is true, the data will
-   be converted as UTF-8; otherwise, it will be converted as Latin-1.
+1. Deprecated alias for #2.
 2. Convert the string content to a `std::string`.  If `utf8` is true, the data will
    be converted as UTF-8; otherwise, it will be converted as Latin-1.
 3. Convert the string content to a `std::wstring`.  The string will be encoded
@@ -1566,7 +1540,7 @@ to lower-case.
 4. Convert the string content to a UTF-16 encoded `std::u16string`.
 5. Convert the string content to a UTF-32 encoded `std::u32string`.
 6. Convert the string content to a UTF-8 encoded `std::u8string`.
-7. Convenience wrapper for #1 for easier use in templates.
+7. Deprecated alias for #8.
 8. Convenience wrapper for #2 for easier use in templates.
 9. Convenience wrapper for #3 for easier use in templates.
 10. Convenience wrapper for #4 for easier use in templates.
@@ -1914,24 +1888,6 @@ polluting the global namespace.
 
 
 ## Macro Documentation
-
-<a name="ST_DEFAULT_VALIDATION"></a>
-### ST_DEFAULT_VALIDATION
-~~~c++
-#ifndef ST_DEFAULT_VALIDATION
-#   define ST_DEFAULT_VALIDATION ST::check_validity
-#endif
-~~~
-
-The default checking type for methods which do validity checking.  It is
-possible to override the default by defining an alternate ST_DEFAULT_VALIDATION
-before including `<string_theory/string>`, however it is generally recommended
-to leave the default and explicitly set other values in method calls that need
-different behavior.
-
-**See also** enum [utf_validation_t](#utf_validation_t)
-
-------
 
 <a name="ST_LITERAL"></a>
 ### ST_LITERAL(str)
