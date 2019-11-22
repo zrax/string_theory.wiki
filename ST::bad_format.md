@@ -1,5 +1,7 @@
 # ST::bad_format
 
+**Since** string_theory 3.0.
+
 ## Headers
 ~~~c++
 #include <string_theory/exceptions>
@@ -33,3 +35,5 @@ parsed or does not conform to the supported format specifications.
 | <tt>**explicit** bad_format(**const char** \*message) **noexcept**</tt> |
 
 Sets the exception message (returned by `what()`) to `message`.
+
+**Since** string_theory 3.0.
