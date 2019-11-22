@@ -147,69 +147,50 @@ Move operator.  Moves the string content from `move` into this string_stream.
 <a name="operator_shl"></a>
 ### ST::string_stream::operator&lt;&lt;
 
-| Signature |   |
-|-----------|---|
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const char** \*text)</tt> | (1) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**int** num)</tt> | (2) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned int** num)</tt> | (3) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**long** num)</tt> | (4) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned long** num)</tt> | (5) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**long long** num)</tt> | (6) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned long long** num)</tt> | (7) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**float** num)</tt> | (8) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**double** num)</tt> | (9) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**char** num)</tt> | (10) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [ST::string](ST%3A%3Astring) &amp;text)</tt> | (11) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | (12) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | (13) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | (14) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | (15) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | (16) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;path) | (17) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | (18) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | (19) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | (20) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | (21) |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | (22) |
+| Signature | Notes |
+|-----------|-------|
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const char** \*text)</tt> | Expected to be encoded as UTF-8.  Must be nul-terminated. |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const wchar_t** \*text)</tt> | Must be nul-terminated.<br /><br />**Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const char8_t** \*text)</tt> | Must be nul-terminated.<br /><br />**Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const char16_t** \*text)</tt> | Must be nul-terminated.<br /><br />**Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const char32_t** \*text)</tt> | Must be nul-terminated.<br /><br />**Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**int** num)</tt> | |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned int** num)</tt> | |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**long** num)</tt> | |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned long** num)</tt> | |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**long long** num)</tt> | |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned long long** num)</tt> | |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**float** num)</tt> | |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**double** num)</tt> | |
+| ~~<tt>*string_stream* &amp;**operator**&lt;&lt;(**char** ch)</tt>~~ | 7-bit ASCII character or UTF-8 code point<br /><br />**Removed in** string_theory 3.0, due to potential type aliasing.  Use [append_char](#append_char)() instead. |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [ST::string](ST%3A%3Astring) &amp;text)</tt> | |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | Expected to be encoded as UTF-8<br /><br />**Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | **Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u8string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | **Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u16string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | **Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u32string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | **Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;path) | **Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | Expected to be encoded as UTF-8<br /><br />**Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::wstring_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | **Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | **Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u16string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | **Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::u32string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;text) | **Since** string_theory 3.0 |
 
-1. Append the C-string `text` to the end of this stream.  The length of `text`
-   is determined with `strlen`, so it must be nul-terminated.
-2. Append a string representation of `num` in signed decimal notation to the end
-   of this stream.
-3. Append a string representation of `num` in unsigned decimal notation to the
-   end of this stream.
-4. Append a string representation of `num` in signed decimal notation to the end
-   of this stream.
-5. Append a string representation of `num` in unsigned decimal notation to the
-   end of this stream.
-6. Append a string representation of `num` in signed decimal notation to the end
-   of this stream.
-7. Append a string representation of `num` in unsigned decimal notation to the
-   end of this stream.
-8. Append a string representation of `num` in floating-point decimal notation
-   (using the `"%g"` printf-style formatting rules) to the end of this stream.
-9. Append a string representation of `num` in floating-point decimal notation
-   (using the `"%g"` printf-style formatting rules) to the end of this stream.
-10. Append the 7-bit ASCII character `ch` to the end of this stream.
-11. Append the contents of `text` to the end of this stream.
-12. Append the contents of `text` to the end of this stream.  The string is
-    expected to be encoded as UTF-8.
-13. Convert `text` to UTF-8 and append the result to the end of this stream.
-    The string is expected to be encoded as either UTF-16 or UTF-32, depending
-    on your platform's `wchar_t` support.
-14. Append the contents of `text` to the end of this stream.
-15. Convert `text` to UTF-8 and append the result to the end of this stream.
-16. Convert `text` to UTF-8 and append the result to the end of this stream.
-17. Convert `path` to a UTF-8 string and append the result to the end of
-    this stream.
-18. Append the contents of `text` to the end of this stream.  The string is
-    expected to be encoded as UTF-8.
-19. Convert `text` to UTF-8 and append the result to the end of this stream.
-    The string is expected to be encoded as either UTF-16 or UTF-32, depending
-    on your platform's `wchar_t` support.
-20. Append the contents of `text` to the end of this stream.
-21. Convert `text` to UTF-8 and append the result to the end of this stream.
-22. Convert `text` to UTF-8 and append the result to the end of this stream.
+Append a UTF-8 representation of the object to the end of this stream.
+`ST::string_stream` is designed to be *fast*, so it does not support the
+formatting options of `ST::format` nor any I/O manipulators like those used
+by `std::stringstream`.
+
+Numeric types are formatted in signed decimal notation, and floating point
+values are formatted as if by printf's `%g` format specifier.  For more
+advanced formatting, you can use `ST::format` and append the result to the
+string_stream:
+
+~~~c++
+ST::string_stream ss;
+ss << "Unformatted: " << 42 << "\n";
+ss << "Formatted: " << ST::format("{#x}", 42) << "\n";
+~~~
 
 **Changed in 3.0:**  Added the `std::*string`, `std::*string_view`, and
 `std::filesystem::path` overloads.
