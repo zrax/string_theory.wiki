@@ -163,8 +163,8 @@ Move operator.  Moves the string content from `move` into this string_stream.
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**float** num)</tt> | |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**double** num)</tt> | |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**char** ch)</tt> | 7-bit ASCII character or UTF-8 code point |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**signed char** ch) = **delete**</tt> | Disabled to to potential type aliasing.  Cast to `int` instead. |
-| <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned char** ch) = **delete**</tt> | Disabled to to potential type aliasing.  Cast to `unsigned int` instead. |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**signed char** ch) = **delete**</tt> | Disabled to to potential type aliasing.  Cast to `int` instead.<br /><br />**Since** string_theory 3.0 |
+| <tt>*string_stream* &amp;**operator**&lt;&lt;(**unsigned char** ch) = **delete**</tt> | Disabled to to potential type aliasing.  Cast to `unsigned int` instead.<br /><br />**Since** string_theory 3.0 |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [ST::string](ST%3A%3Astring) &amp;text)</tt> | |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::string](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | Expected to be encoded as UTF-8<br /><br />**Since** string_theory 3.0 |
 | <tt>*string_stream* &amp;**operator**&lt;&lt;(**const** [std::wstring](http://en.cppreference.com/w/cpp/string/basic_string) &amp;text) | **Since** string_theory 3.0 |
