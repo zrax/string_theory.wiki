@@ -53,9 +53,9 @@
 | [~~operator std::string_view~~](#operator_string_view) | Implicit cast to `std::string_view` of this string |
 | [size](#size) | Return the number of UTF-8 bytes contained in the string |
 | [empty<br />~~is_empty~~](#empty) | Return whether the string is empty |
-| [to_int<br />to_uint](#to_int) | Convert a string to an integer |
+| [to_short<br />to_int<br />to_long<br />to_long_long<br />to_ushort<br />to_uint<br />to_ulong<br />to_ulong_long](#to_int) | Convert a string to an integer |
 | [to_float<br />to_double](#to_float) | Convert a string to a floating point number |
-| [to_int64<br />to_uint64](#to_int64) | Convert a string to a 64-bit integer |
+| [~~to_int64<br />to_uint64~~](#to_int64) | Convert a string to a 64-bit integer |
 | [to_bool](#to_bool) | Convert a string to a boolean |
 | [compare<br />compare_i](#compare) | Compare string content lexicographically |
 | [compare_n<br />compare_ni](#compare_n) | Compare N characters of string content lexicographically |
@@ -95,7 +95,7 @@
 | [from_path](#from_path) | Convert `std::filesystem::path` objects to an ST::string |
 | [from_int<br />from_uint](#from_int) | Create a string representation of an integer |
 | [from_float<br />from_double](#from_float) | Create a string representation of floating point numbers |
-| [from_int64<br />from_uint64](#from_int64) | Create a string representation of a 64-bit integer |
+| [~~from_int64<br />from_uint64~~](#from_int64) | Create a string representation of a 64-bit integer |
 | [from_bool](#from_bool) | Create a string representation of a boolean value |
 | [fill](#fill) | Create a string whose contents are filled with a given character |
 
@@ -685,11 +685,14 @@ Creates the string literal `"true"` or `"false"`, depending on `value`.
 | Signature |   |
 |-----------|---|
 | <tt>**static** *string* from_float(**float** value, **char** format = 'g')</tt> | (1) |
-| <tt>**static** *string* from_double(**double** value, **char** format = 'g')</tt> | (2) |
+| <tt>**static** *string* from_float(**double** value, **char** format = 'g')</tt> | (2) |
+| <tt>**static** *string* from_double(**double** value, **char** format = 'g')</tt> | (3) |
 
 Create a string representation of the floating-point number in `value`.
 The format character has the same meaning as printf's floating point formats,
 and should be one of `'e'`, `'f'` or `'g'`.
+
+**Changed in 3.2:** Added `from_float(double, char)` overload.
 
 ------
 
@@ -698,10 +701,18 @@ and should be one of `'e'`, `'f'` or `'g'`.
 
 | Signature |   |
 |-----------|---|
-| <tt>**static** *string* from_int(**int** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (1) |
-| <tt>**static** *string* from_uint(**unsigned int** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (2) |
+| <tt>**static** *string* from_int(**short** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (1) |
+| <tt>**static** *string* from_int(**int** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (2) |
+| <tt>**static** *string* from_int(**long** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (3) |
+| <tt>**static** *string* from_int(**long long** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (4) |
+| <tt>**static** *string* from_uint(**unsigned short** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (5) |
+| <tt>**static** *string* from_uint(**unsigned int** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (6) |
+| <tt>**static** *string* from_uint(**unsigned long** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (7) |
+| <tt>**static** *string* from_uint(**unsigned long long** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (8) |
 
 Create a string representation of the integer in `value`.
+
+**Changed in 3.2:** Added (`unsigned`) `short`, `long`, `long long` overloads.
 
 ------
 
@@ -710,10 +721,12 @@ Create a string representation of the integer in `value`.
 
 | Signature |   |
 |-----------|---|
-| <tt>**static** *string* from_int64(**int64_t** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (1) |
-| <tt>**static** *string* from_uint64(**uint64_t** value, **int** base = 10, **bool** upper_case = **false**)</tt> | (2) |
+| <tt>~~**static** *string* from_int64(**int64_t** value, **int** base = 10, **bool** upper_case = **false**)~~</tt> | (1) |
+| <tt>~~**static** *string* from_uint64(**uint64_t** value, **int** base = 10, **bool** upper_case = **false**)~~</tt> | (2) |
 
 Create a string representation of the 64-bit integer in `value`.
+
+**Deprecated in** string_theory 4.0
 
 ------
 
@@ -1450,18 +1463,33 @@ will get partially converted, up to the first invalid character.  For variants
 
 | Signature |   |
 |-----------|---|
-| <tt>**int** to_int(**int** base = 0) **const** **noexcept**</tt> | (1) |
-| <tt>**int** to_int([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (2) |
-| <tt>**unsigned int** to_uint(**int** base = 0) **const** **noexcept**</tt> | (3) |
-| <tt>**unsigned int** to_uint([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (4) |
+| <tt>**short** to_short(**int** base = 0) **const** **noexcept**</tt> | (1) |
+| <tt>**short** to_short([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (2) |
+| <tt>**int** to_int(**int** base = 0) **const** **noexcept**</tt> | (3) |
+| <tt>**int** to_int([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (4) |
+| <tt>**long** to_long(**int** base = 0) **const** **noexcept**</tt> | (5) |
+| <tt>**long** to_long([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (6) |
+| <tt>**long long** to_long_long(**int** base = 0) **const** **noexcept**</tt> | (7) |
+| <tt>**long long** to_long_long([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (8) |
+| <tt>**unsigned short** to_ushort(**int** base = 0) **const** **noexcept**</tt> | (9) |
+| <tt>**unsigned short** to_ushort([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (10) |
+| <tt>**unsigned int** to_uint(**int** base = 0) **const** **noexcept**</tt> | (11) |
+| <tt>**unsigned int** to_uint([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (12) |
+| <tt>**unsigned long** to_ulong(**int** base = 0) **const** **noexcept**</tt> | (13) |
+| <tt>**unsigned long** to_ulong([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (14) |
+| <tt>**unsigned long long** to_ulong_long(**int** base = 0) **const** **noexcept**</tt> | (15) |
+| <tt>**unsigned long long** to_ulong_long([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (16) |
 
 Convert the string to an integer.  If `base` is `0`, this function will try
-to guess the base in a similar manner to `strtol`.
+to guess the base in a similar manner to `strtol` or `strtoul`.
 
-Note that variants #1 and #3 have no way of reporting errors.  An empty string
-will return `0`, and a string with other characters not in the specified `base`
-will get partially converted, up to the first invalid character.  For variants
-#2 and #4, The result of the conversion is stored in `result`.
+Note that variants without an `ST::conversion_result &` parameter have no way
+of reporting errors.  An empty string will return `0`, and a string with other
+characters not in the specified `base` will get partially converted, up to the
+first invalid character.  For variants with a `conversion_result` parameter,
+the result of the conversion is stored in `result`.
+
+**Changed in 3.2:** Added (`unsigned`) `short`, `long`, `long long` conversions.
 
 ------
 
@@ -1470,18 +1498,21 @@ will get partially converted, up to the first invalid character.  For variants
 
 | Signature |   |
 |-----------|---|
-| <tt>**int64_t** to_int64(**int** base = 0) **const** **noexcept**</tt> | (1) |
-| <tt>**int64_t** to_int64([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (2) |
-| <tt>**uint64_t** to_uint64(**int** base = 0) **const** **noexcept**</tt> | (3) |
-| <tt>**uint64_t** to_uint64([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**</tt> | (4) |
+| <tt>~~**int64_t** to_int64(**int** base = 0) **const** **noexcept**~~</tt> | (1) |
+| <tt>~~**int64_t** to_int64([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**~~</tt> | (2) |
+| <tt>~~**uint64_t** to_uint64(**int** base = 0) **const** **noexcept**~~</tt> | (3) |
+| <tt>~~**uint64_t** to_uint64([ST::conversion_result](ST%3A%3Aconversion_result) &amp;result, **int** base = 0) **const** **noexcept**~~</tt> | (4) |
 
 Convert the string to a 64-bit integer.  If `base` is `0`, this function will
-try to guess the base in a similar manner to `strtoll`.
+try to guess the base in a similar manner to `strtoll` or `strtoull`.
 
-Note that variants #1 and #3 have no way of reporting errors.  An empty string
-will return `0`, and a string with other characters not in the specified `base`
-will get partially converted, up to the first invalid character.  For variants
-#2 and #4, The result of the conversion is stored in `result`.
+Note that variants without an `ST::conversion_result &` parameter have no way
+of reporting errors.  An empty string will return `0`, and a string with other
+characters not in the specified `base` will get partially converted, up to the
+first invalid character.  For variants with a `conversion_result` parameter,
+the result of the conversion is stored in `result`.
+
+**Deprecated in** string_theory 4.0.
 
 ------
 
