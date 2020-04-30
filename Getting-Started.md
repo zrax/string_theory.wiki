@@ -19,8 +19,14 @@ command line or from the CMake GUI:
 ~~~bat
 > cd C:\Path\to\string_theory
 > mkdir build-msvc
-> cmake -G "Visual Studio 14 2015" ..
-(Open the generated .sln file and build the Release target)
+> cd build-msvc
+> cmake -G "Visual Studio 14 2015" -DCMAKE_INSTALL_PREFIX="..\dist-msvc" ..
+
+Open the generated .sln file and build the Release target,
+ - OR -
+Build from the command line:
+> cmake --build . --config Release
+> cmake --build . --config Release --target INSTALL
 ~~~
 
 
@@ -47,7 +53,6 @@ something like:
 ~~~make
 STRING_THEORY_DIR = /usr/local
 CPPFLAGS += -I$(STRING_THEORY_DIR)/include
-LDFLAGS += -L$(STRING_THEORY_DIR)/lib -lstring_theory
 ~~~
 
 If you create a useful module for your favorite build system, you can also
