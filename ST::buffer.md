@@ -47,6 +47,7 @@
 | [data](#data) | Access the character buffer data |
 | [c_str](#c_str) | Get a C-style pointer to the character buffer data |
 | [size](#size) | Return the number of characters stored in the buffer |
+| [clear](#clear) | Reset the buffer to the empty state (`size() == 0`) |
 | [empty<br>~~is_empty~~](#empty) | Determine if the buffer is empty (`size() == 0`) |
 | [operator\[\]](#operator_index) | Direct character access |
 | [at](#at) | Direct character access |
@@ -272,6 +273,21 @@ will be returned instead.
 
 ------
 
+<a name="clear"></a>
+### ST::buffer::clear
+
+| Signature |
+|-----------|
+| <tt>**void** clear() **noexcept**</tt> |
+
+Clear the buffer data, resetting this buffer to the empty state.
+
+**Since** string_theory 3.4
+
+**See also** [empty](#empty)()
+
+------
+
 <a name="compare"></a>
 ### ST::buffer::compare
 
@@ -374,7 +390,7 @@ be accessed, and should be the nul character (`'\0'`).
 
 **Changed in 3.0:**  Removed `is_empty()`.
 
-**See also** [size](#size)()
+**See also** [size](#size)(), [clear](#clear)()
 
 ------
 
@@ -419,11 +435,7 @@ empty, this will be a reference to the terminating nul character.
 | <tt>*buffer*&lt;[char_T](#template-parameters)&gt; &amp;**operator**=(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;copy)</tt> | (2) |
 | <tt>*buffer*&lt;[char_T](#template-parameters)&gt; &amp;**operator**=(*buffer*&lt;[char_T](#template-parameters)&gt; &amp;&amp;) **noexcept**</tt> | (3) |
 
-1. Assigns an empty buffer to this object.  Equivalent to:
-   ~~~c++
-   ST::char_buffer buf;
-   buf = ST::char_buffer();
-   ~~~
+1. Assigns an empty buffer to this object.  Equivalent to calling [clear](#clear)().
 2. Copy the contents of `copy` into the current buffer object.
 3. Move the contents of `move` into the current buffer object.
 
