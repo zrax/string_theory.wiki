@@ -53,6 +53,7 @@
 | [~~operator std::string_view~~](#operator_string_view) | Implicit cast to `std::string_view` of this string |
 | [size](#size) | Return the number of UTF-8 bytes contained in the string |
 | [empty<br />~~is_empty~~](#empty) | Return whether the string is empty |
+| [clear](#clear) | Reset the string to the empty state |
 | [to_short<br />to_int<br />to_long<br />to_long_long<br />to_ushort<br />to_uint<br />to_ulong<br />to_ulong_long](#to_int) | Convert a string to an integer |
 | [to_float<br />to_double](#to_float) | Convert a string to a floating point number |
 | [~~to_int64<br />to_uint64~~](#to_int64) | Convert a string to a 64-bit integer |
@@ -475,6 +476,21 @@ position is not bounds-checked, so accessing positions outside the range
 
 ------
 
+<a name="clear"></a>
+### ST::string::clear
+
+| Signature |
+|-----------|
+| <tt>**void** clear() **noexcept** |
+
+Clear the string data, resetting this string to the empty state.
+
+**Since** string_theory 3.4
+
+**See also** [empty](#empty)()
+
+------
+
 <a name="compare"></a>
 ### ST::string::compare
 
@@ -566,7 +582,7 @@ be accessed, and should be the nul character (`'\0'`).
 
 **Changed in 3.0:**  Removed `is_empty()`.
 
-**See also** [size](#size)()
+**See also** [size](#size)(), [clear](#clear)()
 
 ------
 
@@ -941,6 +957,7 @@ This is equivalent to [substr](#substr)(0, size).
 | <tt>*string* &amp;**operator**=(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;init)</tt> | (24) |
 
 1. Shortcut operator=() overload to reset the string to the empty string.
+   Equivalent to calling [clear](#clear)().
 2. Set the string content to the contents of the string pointed to by `cstr`.
    This is equivalent to [set](#set)(cstr).
 3. Set the string content to the contents of the string pointed to by `cstr`.
