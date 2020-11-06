@@ -73,7 +73,7 @@
 
 | Name | Summary |
 |------|---------|
-| [struct null_t](#null_t) | Null type for constructing empty objects efficiently |
+| ~~[struct null_t](#null_t)~~ | Null type for constructing empty objects efficiently |
 | [operator==<br />operator!=](#operator_cmp_nm) | Comparison operator overloads |
 | [operator"" _stbuf](#operator_stbuf) | ST::buffer user-defined literal operator |
 
@@ -121,7 +121,7 @@ will exist purely on the stack with no associated heap data.
 | Signature |   |
 |-----------|---|
 | <tt>buffer() **noexcept**</tt> | (1) |
-| <tt>buffer(**const** [ST::null_t](#null_t) &amp;) **noexcept**</tt> | (2) |
+| ~~<tt>buffer(**const** [ST::null_t](#null_t) &amp;) **noexcept**</tt>~~ | (2) |
 | <tt>buffer(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;copy)</tt> | (3) |
 | <tt>buffer(*buffer*&lt;[char_T](#template-parameters)&gt; &amp;&amp;move) **noexcept**</tt> | (4) |
 | <tt>buffer(**const** [char_T](#template-parameters) \*data, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size)</tt> | (5) |
@@ -140,6 +140,8 @@ will exist purely on the stack with no associated heap data.
 
 **Changed in 3.0:**  Added overload #6 to construct a buffer with a fill
 character.
+
+**Changed in 3.4:**  Deprecated `null_t` overload.
 
 **See also** [operator=](#operator_eq)()
 
@@ -431,13 +433,15 @@ empty, this will be a reference to the terminating nul character.
 
 | Signature |   |
 |-----------|---|
-| <tt>*buffer*&lt;[char_T](#template-parameters)&gt; &amp;**operator**=(**const** [null_t](#null_t) &amp;) **noexcept**</tt> | (1) |
+| ~~<tt>*buffer*&lt;[char_T](#template-parameters)&gt; &amp;**operator**=(**const** [null_t](#null_t) &amp;) **noexcept**</tt>~~ | (1) |
 | <tt>*buffer*&lt;[char_T](#template-parameters)&gt; &amp;**operator**=(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;copy)</tt> | (2) |
 | <tt>*buffer*&lt;[char_T](#template-parameters)&gt; &amp;**operator**=(*buffer*&lt;[char_T](#template-parameters)&gt; &amp;&amp;) **noexcept**</tt> | (3) |
 
 1. Assigns an empty buffer to this object.  Equivalent to calling [clear](#clear)().
 2. Copy the contents of `copy` into the current buffer object.
 3. Move the contents of `move` into the current buffer object.
+
+**Changed in 3.4:**  Deprecated `null_t` overload.
 
 **See also** [*(constructor)*](#ctor)
 
@@ -448,16 +452,16 @@ empty, this will be a reference to the terminating nul character.
 
 | Signature |   |
 |-----------|---|
-| <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (1) |
+| ~~<tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt>~~ | (1) |
 | <tt>**bool** **operator**==(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;other) **const** **noexcept**</tt> | (2) |
-| <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt> | (3) |
+| ~~<tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;) **const** **noexcept**</tt>~~ | (3) |
 | <tt>**bool** **operator**!=(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;other) **const** **noexcept**</tt> | (4) |
 | <tt>**bool** **operator**&lt;(**const** *buffer*&lt;[char_T](#template-parameters)&gt; &amp;other) **const** **noexcept**</tt> | (5) |
 
-1. Returns true if this buffer is empty.
+1. Returns [empty](#empty)().
 2. Returns true if the contents of this buffer are identical to the contents of
    `other`.  This comparison is safe on buffers with embedded nul characters.
-3. Returns true if this buffer is not empty.
+3. Returns \![empty](#empty)().
 4. Returns true if the contents of this buffer are different from the contents of
    `other`.  This comparison is safe on buffers with embedded nul characters.
 5. Returns true if the contents of this buffer are lexicographically sorted
@@ -465,6 +469,8 @@ empty, this will be a reference to the terminating nul character.
    characters.
 
 **Changed in 3.0:**  Added <tt>**operator**&lt;()</tt> overload.
+
+**Changed in 3.4:**  Deprecated `null_t` overloads.
 
 **See also** [operator==](#operator_cmp_nm)(), [operator!=](#operator_cmp_nm)(),
 [compare](#compare)()
@@ -595,7 +601,7 @@ into the buffer's character data.
 ## Related Non-Member Documentation
 
 <a name="null_t"></a>
-### struct ST::null_t
+### struct ST::null_t [deprecated]
 ~~~c++
 namespace ST
 {
@@ -604,21 +610,12 @@ namespace ST
 }
 ~~~
 
-This is a special type designed to provide a clean and efficient way to
-construct (or default) empty strings and buffers.  Using it is equivalent
-to using the default constructor, but may be shorter to type or more clear
-in some situations.  Note that for [ST::string](ST%3A%3Astring) objects,
-defaulting to `ST::null` or `ST::string{}` will often produce a faster
-construction than defaulting to `""`.
+This tag structure is deprecated, and should not be used in new code.
+Instead of using this object, use the empty constructors (e.g.
+`ST::char_buffer{}` or `ST::string{}`), or the appropriate methods (e.g.
+`ST::string::empty()` or `ST::string::clear()`) for the object.
 
-**Examples**
-~~~c++
-// The following two declarations are equivalent:
-ST::string foo = ST::null;
-ST::string foo;
-
-void bar(const ST::string &s = ST::null);
-~~~
+**Deprecated in** string_theory 3.4.
 
 ------
 
@@ -627,11 +624,13 @@ void bar(const ST::string &s = ST::null);
 
 | Signature |   |
 |-----------|---|
-| <tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;[char_T](#template-parameters)&gt; &amp;right) **noexcept**</tt> | (1) |
-| <tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;[char_T](#template-parameters)&gt; &amp;right) **noexcept**</tt> | (2) |
+| ~~<tt>**bool** **operator**==(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;[char_T](#template-parameters)&gt; &amp;right) **noexcept**</tt>~~ | (1) |
+| ~~<tt>**bool** **operator**!=(**const** [null_t](#null_t) &amp;, **const** *ST::buffer*&lt;[char_T](#template-parameters)&gt; &amp;right) **noexcept**</tt>~~ | (2) |
 
-1. Returns true if `right` is empty.
-2. Returns true if `right` is not empty.
+1. Returns `right.empty()`.
+2. Returns `!right.empty()`.
+
+**Changed in 3.4:**  Deprecated `null_t` overloads.
 
 **See also** [operator==](#operator_cmp)(), [operator!=](#operator_cmp)()
 
