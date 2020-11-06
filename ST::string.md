@@ -223,7 +223,7 @@ Indicates the case sensitivity for various find and comparison operations.
 | Signature |   |
 |-----------|---|
 | <tt>string() **noexcept**</tt> | (1) |
-| <tt>string(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **noexcept**</tt> | (2) |
+| ~~<tt>string(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **noexcept**</tt>~~ | (2) |
 | <tt>string(**const char** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (3) |
 | <tt>string(**const char8_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (4) |
 | <tt>string(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (5) |
@@ -304,6 +304,8 @@ and `std::u32string` constructors.
 **Changed in 2.0:** Added `std::*string_view` constructors.
 
 **Changed in 2.2:** Added `const char8_t *` and `std::u8string*` overloads.
+
+**Changed in 3.4:** Deprecated `null_t` overload.
 
 **See also** [operator=](#operator_eq)(), [set](#set)(), [from_utf8](#from_utf8)(),
 [from_utf16](#from_utf16)(), [from_utf32](#from_utf32)(), [from_wchar](#from_wchar)(),
@@ -931,7 +933,7 @@ This is equivalent to [substr](#substr)(0, size).
 
 | Signature |   |
 |-----------|---|
-| <tt>*string* &amp;**operator**=(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **noexcept**</tt> | (1) |
+| ~~<tt>*string* &amp;**operator**=(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **noexcept**</tt>~~ | (1) |
 | <tt>*string* &amp;**operator**=(**const char** \*cstr)</tt> | (2) |
 | <tt>*string* &amp;**operator**=(**const char8_t** \*cstr)</tt> | (3) |
 | <tt>*string* &amp;**operator**=(**const wchar_t** \*wstr)</tt> | (4) |
@@ -1008,6 +1010,8 @@ and `std::u32string` overloads.
 
 **Changed in 2.2:** Added `const char8_t *` and `std::u8string*` overloads.
 
+**Changed in 3.4:** Deprecated `null_t` overload.
+
 **See also** [*(constructor)*](#ctor), [set](#set)()
 
 ------
@@ -1056,24 +1060,24 @@ and `std::u32string` overloads.
 
 | Signature |   |
 |-----------|---|
-| <tt>**bool** **operator**==(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **const** **noexcept**</tt> | (1) |
+| ~~<tt>**bool** **operator**==(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **const** **noexcept**</tt>~~ | (1) |
 | <tt>**bool** **operator**==(**const** *string* &amp;other) **const** **noexcept**</tt> | (2) |
 | <tt>**bool** **operator**==(**const char** \*other) **const** **noexcept**</tt> | (3) |
 | <tt>**bool** **operator**==(**const char8_t** \*other) **const** **noexcept**</tt> | (4) |
-| <tt>**bool** **operator**!=(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **const** **noexcept**</tt> | (5) |
+| ~~<tt>**bool** **operator**!=(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **const** **noexcept**</tt>~~ | (5) |
 | <tt>**bool** **operator**!=(**const** *string* &amp;other) **const** **noexcept**</tt> | (6) |
 | <tt>**bool** **operator**!=(**const char** \*other) **const** **noexcept**</tt> | (7) |
 | <tt>**bool** **operator**!=(**const char8_t** \*other) **const** **noexcept**</tt> | (8) |
 | <tt>**bool** **operator**&lt;(**const** *string* &amp;other) **const** **noexcept**</tt> | (9) |
 
-1. Returns true if this string is empty.
+1. Returns [empty](#empty)().
 2. Convenience operator.  This is equivalent to checking
    [compare](#compare)(other, ST::case_sensitive) == `0`
 3. Convenience operator.  This is equivalent to checking
    [compare](#compare)(other, ST::case_sensitive) == `0`
 4. Convenience operator.  This is equivalent to checking
    [compare](#compare)(other, ST::case_sensitive) == `0`
-5. Returns true if this string is not empty.
+5. Returns \![empty](#empty)().
 6. Convenience operator.  This is equivalent to checking
    [compare](#compare)(other, ST::case_sensitive) != `0`
 7. Convenience operator.  This is equivalent to checking
@@ -1087,6 +1091,8 @@ For more control over string comparisons, see the [compare](#compare)()
 family of functions.
 
 **Changed in 2.2:** Added `const char8_t *` overloads.
+
+**Changed in 3.4:** Deprecated `null_t` overloads.
 
 **See also** [compare](#compare)(), struct [less_i](#less_i)
 
@@ -1201,7 +1207,7 @@ This is equivalent to [substr](#substr)(-size).
 
 | Signature |   |
 |-----------|---|
-| <tt>**void** set(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **noexcept**</tt> | (1) |
+| ~~<tt>**void** set(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;) **noexcept**</tt>~~ | (1) |
 | <tt>**void** set(**const char** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (2) |
 | <tt>**void** set(**const wchar_t** \*wstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (3) |
 | <tt>**void** set(**const char16_t** \*cstr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) size = [ST_AUTO_SIZE](ST%3A%3Abuffer#ST_AUTO_SIZE), [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (4) |
@@ -1226,7 +1232,7 @@ This is equivalent to [substr](#substr)(-size).
 | <tt>**void** set(**const** [std::u8string_view](http://en.cppreference.com/w/cpp/string/basic_string_view) &amp;init, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation = [ST_DEFAULT_VALIDATION](ST%3A%3Autf_conversion#ST_DEFAULT_VALIDATION))</tt> | (23) |
 | <tt>**void** set(**const** [std::filesystem::path](http://en.cppreference.com/w/cpp/filesystem/path) &amp;init)</tt> | (24) |
 
-1. Shortcut set() overload to reset the string to the empty string.
+1. Reset the string to the empty string.  Equivalent to calling [clear](#clear)().
 2. Set the string content to the first `size` bytes of the string pointed to by
    `cstr`.  The data pointed to by `cstr` is expected to be encoded as UTF-8.
 3. Set the string content from the first `size` wide characters of the string
@@ -1281,6 +1287,8 @@ and `std::u32string` overloads.
 **Changed in 2.0:** Added `std::*string_view` overloads.
 
 **Changed in 2.2:** Added `const char8_t *` and `std::u8string*` overloads.
+
+**Changed in 3.4:** Deprecated `null_t` overload.
 
 **See also** [*(constructor)*](#ctor)(), [set_validated](#set_validated)(), [operator=](#operator_eq)(),
 [from_utf8](#from_utf8)(), [from_utf16](#from_utf16)(), [from_utf32](#from_utf32)(),
@@ -1886,11 +1894,13 @@ Returns a string which is the concatenation of `left` and `right`.
 
 | Signature |   |
 |-----------|---|
-| <tt>**bool** **operator**==(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;, **const** *string* &amp;right) **noexcept**</tt> | (1) |
-| <tt>**bool** **operator**!=(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;, **const** *string* &amp;right) **noexcept**</tt> | (1) |
+| ~~<tt>**bool** **operator**==(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;, **const** *string* &amp;right) **noexcept**</tt>~~ | (1) |
+| ~~<tt>**bool** **operator**!=(**const** [ST::null_t](ST%3A%3Abuffer#null_t) &amp;, **const** *string* &amp;right) **noexcept**</tt>~~ | (2) |
 
-1. Return true if `right` is empty.
-2. Return true if `right` is not empty.
+1. Returns `right.empty()`.
+2. Returns `!right.empty()`.
+
+**Changed in 3.4:** Deprecated `null_t` overloads.
 
 **See also** [operator==](#operator_cmp)()
 
