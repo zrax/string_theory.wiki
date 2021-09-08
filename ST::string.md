@@ -32,6 +32,7 @@
 | [operator+=](#operator_pluseq) | Append additional content to a string |
 | [c_str](#c_str) | Get a C-style string pointer to the string's internal UTF-8 data |
 | [u8_str](#u8_str) | Get a C-style string pointer to the string's internal UTF-8 data |
+| [data](#data) | Return a pointer to the string's internal UTF-8 data |
 | [at](#at) | Return a reference to a specific byte in the string |
 | [operator\[\]](#operator_index) | Return a reference to a specific byte in the string |
 | [~~char_at~~](#char_at) | Return a specific byte in the string |
@@ -559,12 +560,33 @@ The `compare_ni()` variants (4-6) are provided as convenience shortcuts for
 | <tt>**bool** contains(**const char** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (2) |
 | <tt>**bool** contains(**const char8_t** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (3) |
 | <tt>**bool** contains(**const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (4) |
+| <tt>**bool** contains(**const char** \*substr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (5) |
+| <tt>**bool** contains(**const char8_t** \*substr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (6) |
 
 Returns `true` if `ch` (1) or `substr` (2-4) is contained anywhere in this string.
 
+For variants 5 and 6, no more than `count` bytes are matched from the `substr`.
+
 **Changed in 2.2:** Added `const char8_t *` overload.
 
+**Changed in 3.5:** Added overloads 5-6 with an explicit count.
+
 **See also** [find](#find)()
+
+------
+
+<a name="data"></a>
+### ST::string::data
+
+| Signature |   |
+|-----------|---|
+| <tt>**const char** \*data() **const** **noexcept**</tt> |
+
+Returns a pointer to the stored UTF-8 string data.  This buffer should always
+be nul-terminated, so it's safe to use in functions which require C-style
+string buffers.
+
+**Since** string_theory 3.5.
 
 ------
 
@@ -646,6 +668,10 @@ character in `c`.
 | <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **const char** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (6) |
 | <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **const char8_t** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (7) |
 | <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (8) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find(**const char** \*substr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (9) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find(**const char8_t** \*substr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (10) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **const char** \*substr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (11) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find([size_t](http://en.cppreference.com/w/cpp/types/size_t) start, **const char8_t** \*substr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (12) |
 
 Find the first instance of `ch` (1, 5) or `substr` (2-4, 6-8) within
 the string, and return its byte position.  If `ch` or `substr` isn't
@@ -653,9 +679,13 @@ found, returns `-1`.
 
 For variants 5-8, searching starts at byte position `start`.
 
+For variants 9-12, no more than `count` bytes are matched from the `substr`.
+
 **Changed in 1.6:** Added overloads 5, 6 and 8 to start at a specific position.
 
 **Changed in 2.2:** Added `const char8_t *` overloads.
+
+**Changed in 3.5:** Added overloads 9-12 with an explicit count.
 
 ------
 
@@ -672,6 +702,10 @@ For variants 5-8, searching starts at byte position `start`.
 | <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **const char** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (6) |
 | <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **const char8_t** \*substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (7) |
 | <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **const** *string* &amp;substr, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (8) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last(**const char** \*substr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (9) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last(**const char8_t** \*substr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (10) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **const char** \*substr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (11) |
+| <tt>[ST_ssize_t](ST%3A%3Aconfig#public-types) find_last([size_t](http://en.cppreference.com/w/cpp/types/size_t) max, **const char8_t** \*substr, [size_t](http://en.cppreference.com/w/cpp/types/size_t) count, [ST::case_sensitivity_t](#case_sensitivity_t) cs = [case_sensitive](#case_sensitivity_t)) **const** **noexcept**</tt> | (12) |
 
 Find the last instance of `ch` (1, 5) or `substr` (2-4, 6-8) within
 the string, and return its byte position.  If `ch` or `substr` isn't
@@ -680,9 +714,13 @@ found, returns `-1`.
 For variants 5-8, searching looks only within the first `max` bytes
 of the string.
 
+For variants 9-12, no more than `count` bytes are matched from the `substr`.
+
 **Changed in 1.6:** Added overloads 5, 6 and 8 to search within the first `max` bytes.
 
 **Changed in 2.2:** Added `const char8_t *` overloads.
+
+**Changed in 3.5:** Added overloads 9-12 with an explicit count.
 
 ------
 
