@@ -152,7 +152,7 @@ character.
 
 | Signature |
 |-----------|
-| <tt>~buffer&lt;[char_T](#template-parameters)&gt;() **noexcept**</tt> |
+| <tt>~buffer() **noexcept**</tt> |
 
 Destroys the buffer, freeing any associated memory.
 
