@@ -1474,7 +1474,7 @@ stored in `result`.
 | Signature |   |
 |-----------|---|
 | ~~<tt>**void** to_buffer([ST::char_buffer](ST%3A%3Abuffer) &amp;result, **bool** utf8, [ST::utf_validation_t](ST%3A%3Autf_conversion#utf_validation_t) validation) **const**</tt>~~ | (1) |
-| <tt>**void** to_buffer([ST::char_buffer](ST%3A%3Abuffer) &amp; result, **bool** utf8 = **true**, **bool** substitute_out_of_range = **true**) **const**</tt> | (2) |
+| <tt>**void** to_buffer([ST::char_buffer](ST%3A%3Abuffer) &amp;result, **bool** utf8 = **true**, **bool** substitute_out_of_range = **true**) **const**</tt> | (2) |
 | <tt>**void** to_buffer([ST::wchar_buffer](ST%3A%3Abuffer) &amp;result) **const** | (3) |
 | <tt>**void** to_buffer([ST::utf16_buffer](ST%3A%3Abuffer) &amp;result) **const** | (4) |
 | <tt>**void** to_buffer([ST::utf32_buffer](ST%3A%3Abuffer) &amp;result) **const** | (5) |
